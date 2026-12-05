@@ -1,0 +1,16 @@
+{
+  "name": "Scenario Writing Checker Email Cover Letter",
+  "short_name": "Scenario Writing Checker",
+  "description": "Free cover letter checker and job application email checker. Paste your draft, add the job description, get a score with specific fixes on tone, structure, length and wording.",
+  "start_url": "/",
+  "display": "browser",
+  "background_color": "#eef4f0",
+  "theme_color": "#eef4f0",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "type": "image/svg+xml",
+      "sizes": "any"
+    }
+  ]
+}

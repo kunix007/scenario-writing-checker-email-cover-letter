@@ -1,0 +1,170 @@
+{
+  "title": "Free Cover Letter Checker – Score Your Letter Before You Send",
+  "description": "Paste your cover letter and the job description. This free cover letter checker scores your letter, flags the weak lines, and shows your score climb when you re-check.",
+  "h1": "Free Cover Letter Checker",
+  "heroText": "Paste the cover letter or job application email you've written, plus the job description you're applying to. This free cover letter checker scores it out of 100 and shows exactly which lines lose points — tone, structure, length, wording and keyword match — so you can fix them before you hit send. No sign-up needed for your first checks each day.",
+  "ctas": [
+    {
+      "label": "Check my cover letter",
+      "href": "/",
+      "primary": true
+    },
+    {
+      "label": "See what Pro adds",
+      "href": "/pricing/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "how-it-works",
+      "title": "How the check works",
+      "body": "Two pastes and one click. Every step below runs before you send anything to an employer.",
+      "steps": [
+        {
+          "title": "Paste your letter",
+          "body": "Drop in the cover letter or job application email you've written, including the email subject line if you're sending it as an email."
+        },
+        {
+          "title": "Paste the job description",
+          "body": "The check compares your letter against the actual posting, not a generic template, so the feedback is tailored to the role you want."
+        },
+        {
+          "title": "Get your score",
+          "body": "You get a total score with itemized feedback: the exact lines that weaken your professional tone, your cover letter structure, your cover letter opening, your salutation, and your match with the job description."
+        },
+        {
+          "title": "Fix and re-check",
+          "body": "Edit the weak lines and run the check again to watch your before/after score climb before the letter reaches the hiring manager."
+        }
+      ]
+    },
+    {
+      "id": "what-we-check",
+      "title": "What gets checked",
+      "body": "Five dimensions, each scored, each with the specific lines that cost you points and what to change.",
+      "items": [
+        {
+          "title": "Cover letter structure",
+          "body": "A clear opening, a middle that argues why you fit this job, and a close that asks for the interview. Common cover letter mistakes — buried points, missing paragraphs — get flagged by line."
+        },
+        {
+          "title": "Professional tone",
+          "body": "Overly casual phrasing, stiff corporate filler, and anything a hiring manager would skim past. Fixes are suggested in plain English, ready to paste."
+        },
+        {
+          "title": "Cover letter length",
+          "body": "Checked against what recruiters actually read: long enough to make your case, short enough that they finish it."
+        },
+        {
+          "title": "Keyword match",
+          "body": "The ATS keywords in the job description your letter misses, so the applicant tracking system and the human reader both see the match."
+        },
+        {
+          "title": "Tailored fit",
+          "body": "Whether the letter is tailored to this posting or reads like it went to twenty employers with the name changed."
+        }
+      ]
+    },
+    {
+      "id": "closing",
+      "title": "Score your cover letter now",
+      "body": "Paste your draft, get your score, and fix what loses points."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Is the cover letter checker free?",
+      "answer": "You get 2 full checks a day without an account; signing in with Google raises that to 60 a month, and Pro to 120 for $9 a month. Cancel anytime — the details are on [Refunds & Cancellation](/refunds/)."
+    },
+    {
+      "question": "What happens to the letter I paste?",
+      "answer": "Your draft and the job description are sent to an AI provider for analysis and are not stored after the check. The full data policy is on the [Privacy Policy](/privacy/) page."
+    },
+    {
+      "question": "Will a high score get me the job?",
+      "answer": "No. The score is writing feedback measured against common recruiter expectations. It is assistance, not a guarantee of an interview, an ATS pass or an offer — the exact boundary is in the [Terms of Service](/terms/)."
+    },
+    {
+      "question": "What if a result looks wrong?",
+      "answer": "Send it through the [contact form](/contact/): paste the letter you checked and the score you expected, and we'll look at it. Feature requests and billing questions go there too."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "Scenario Writing Checker Email Cover Letter",
+        "applicationCategory": "BusinessApplication",
+        "operatingSystem": "Web",
+        "description": "Checks a pasted cover letter or job application email against a pasted target job description and returns a total score with itemized feedback on tone, structure, length, wording and keyword match, plus a before/after score on re-check.",
+        "offers": [
+          {
+            "@type": "Offer",
+            "name": "Free",
+            "price": "0",
+            "priceCurrency": "USD"
+          },
+          {
+            "@type": "Offer",
+            "name": "Pro",
+            "price": "9.00",
+            "priceCurrency": "USD",
+            "priceSpecification": {
+              "@type": "UnitPriceSpecification",
+              "price": "9.00",
+              "priceCurrency": "USD",
+              "billingDuration": 1,
+              "billingIncrement": 1,
+              "unitCode": "MON"
+            }
+          },
+          {
+            "@type": "Offer",
+            "name": "Pro annual",
+            "price": "90.00",
+            "priceCurrency": "USD"
+          }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Is the cover letter checker free?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "You get 2 full checks a day without an account; signing in with Google raises that to 60 a month, and Pro to 120 for $9 a month. Cancel anytime."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What happens to the letter I paste?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Your draft and the job description are sent to an AI provider for analysis and are not stored after the check."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Will a high score get me the job?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. The score is writing feedback measured against common recruiter expectations, not a guarantee of an interview, an ATS pass or an offer."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What if a result looks wrong?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Send it through the contact form: paste the letter you checked and the score you expected, and we'll look at it."
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

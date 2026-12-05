@@ -1,0 +1,51 @@
+{
+  "title": "Contact Us",
+  "description": "Questions about a check result, your plan, billing or your data? Write to the Scenario Writing Checker team through the message form on this page.",
+  "h1": "Contact Us",
+  "heroText": "",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "what-to-write",
+      "title": "What to write about",
+      "body": "The message form below reaches the site's owner directly. Most messages fall into one of these.",
+      "items": [
+        {
+          "title": "A result that looks wrong",
+          "body": "Paste the letter you checked and the score you expected, and say which feedback line seemed off."
+        },
+        {
+          "title": "Billing and plans",
+          "body": "A question about Pro, the first-month price, a renewal or a charge. Include the email you signed in with and your order reference."
+        },
+        {
+          "title": "Privacy and deletion",
+          "body": "Ask what we hold about you or ask us to delete your account and its data."
+        },
+        {
+          "title": "A missing feature",
+          "body": "Tell us what you tried to do and what you expected the checker to say."
+        }
+      ]
+    },
+    {
+      "id": "limits",
+      "title": "What we can't help with",
+      "body": "We don't write applications for you — the checker reviews the letter you've written, it doesn't draft one. We also can't advise on a specific employer's hiring decision or contact an employer on your behalf. For how your data is handled, see the [Privacy Policy](/privacy/) page; for what the service does and doesn't promise, see the [Terms of Service](/terms/)."
+    },
+    {
+      "id": "response",
+      "title": "How fast we reply",
+      "body": "Messages are read in order and answered as quickly as the owner can. If your question is about billing, check the [Pricing](/pricing/) page and the refund conditions first — many answers are already there."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Contact Us",
+    "publisher": {
+      "@type": "Organization",
+      "name": "Scenario Writing Checker Email Cover Letter"
+    }
+  }
+}

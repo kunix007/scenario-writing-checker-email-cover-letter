@@ -1,0 +1,38 @@
+{
+  "title": "Cancel subscription refund — Refunds & Cancellation – Cover Letter",
+  "description": "Cancel Pro anytime and keep your plan until the end of the paid period. How the $1.95 first month is treated, and how to request a refund.",
+  "h1": "Refunds & Cancellation",
+  "heroText": "",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "cancelling",
+      "title": "Cancelling your subscription",
+      "body": "Cancel anytime from your account settings. Your plan stays active until the end of the period you already paid for, then it simply ends — no further charge. The 120 monthly checks stay available until that date."
+    },
+    {
+      "id": "refunds",
+      "title": "When you get a refund",
+      "body": "If you were charged in error, or a charge you didn't authorize went through, you get your money back. A used subscription period is otherwise not refunded, because the checks are delivered as the month runs. If a refund is due, it goes back to the original payment method."
+    },
+    {
+      "id": "first-month",
+      "title": "The $1.95 first month",
+      "body": "The $1.95 first month is a new-customer price. It applies once, never again to the same customer, and it does not return after a cancellation — a re-subscription starts at the regular price. It renews at $9 a month unless you cancel before the first month ends."
+    },
+    {
+      "id": "how-to-ask",
+      "title": "How to ask for a refund",
+      "body": "Write through the [contact form](/contact/) with the email you signed in with and your order reference, and say what happened. Billing questions that aren't about refunds are answered on the [Pricing](/pricing/) page, and the legal conditions are in the [Terms of Service](/terms/)."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Refunds & Cancellation",
+    "publisher": {
+      "@type": "Organization",
+      "name": "Scenario Writing Checker Email Cover Letter"
+    }
+  }
+}
