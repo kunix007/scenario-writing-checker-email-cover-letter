@@ -103,7 +103,7 @@
 .ss-body { color: var(--text); margin: 0 0 var(--space-group); max-width: 68ch; }
 .ss-cards {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(420px, 100%), 1fr));
   gap: var(--space-related);
 }
 .ss-card h3 { margin: 0 0 8px; }
@@ -469,12 +469,11 @@
 .ss-faq p { margin: 0; }
 .ss-closing { padding: var(--space-section) 0; }
 .ss-closing-inner {
-  margin: 0;
   display: grid;
   gap: var(--space-related);
   justify-items: start;
-  max-width: 640px;
 }
+.ss-closing-inner > * { max-width: 640px; }
 .ss-closing h2 { color: #f2f7f4; margin: 0; }
 
 /* ---------- Steps ---------- */
