@@ -1,1 +1,8 @@
-{}
+{
+  "/images/hero-applicant-desk.png": {
+    "src": "/images/derived/share/hero-applicant-desk.427d749a.1200x630.jpg",
+    "width": 1200,
+    "height": 630,
+    "sha": "427d749aaf1a4b04095a08e7de559da40ef8eb02d0f789d30a8bad805c3c40b0"
+  }
+}

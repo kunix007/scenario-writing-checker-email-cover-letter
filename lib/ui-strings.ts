@@ -12,13 +12,55 @@
 // that does import it ships only these strings, never lib/site-config.json.
 // A new language is then a data change: add its entry below and its pages
 // under /{code}/, and no component changes.
-//
-// The site's to write and extend: the starter ships it empty.
 
 /** Every string the site's code uses, in the primary language. */
 const primary = {
-  // toolStart: "Start",
-  // toolErrorTooLarge: "This file is over {limit}. Trim it or pick a smaller one.",
+  headerMenu: "Menu",
+  headerClose: "Close menu",
+
+  toolLetterLabel: "Your cover letter or application email",
+  toolLetterPlaceholder: "Dear Hiring Manager, …",
+  toolJobLabel: "The job description you're applying to",
+  toolJobPlaceholder: "Paste the full job posting here…",
+  checkReady: "Check my cover letter",
+  checkNotReady: "Paste your cover letter to check it",
+  checkWorking: "Checking your letter…",
+  progressReading: "Reading your letter",
+  progressComparing: "Comparing it with the job description",
+  progressScoring: "Scoring each dimension",
+
+  errorEmptyLetter: "Paste your cover letter first — the checker needs the draft you want reviewed.",
+  errorTooLong: "The letter and job description together are limited to {limit} characters. Trim them and check again.",
+  errorQuota: "You've used the free checks on this plan. The full AI check needs Pro.",
+  errorNotConnected: "The full AI check isn't connected yet. Your instant pre-check above still ran, entirely in your browser.",
+  errorNetwork: "The check couldn't be completed just now. Try again in a moment.",
+
+  precheckTitle: "Instant pre-check",
+  precheckNote: "Ran in your browser. Nothing was sent anywhere.",
+  findingsTitle: "Fix these lines",
+  matchedTitle: "Job description keywords your letter already uses",
+  missingTitle: "Job description keywords your letter doesn't use",
+  fullTitle: "Full check result",
+  scoreLabel: "Score",
+  summaryTitle: "In short",
+  dimensionHeader: "What the check looked at",
+  beforeAfter: "Re-check: {before} → {after}",
+
+  limitTitle: "You've used your free full checks",
+  limitUnit: "full checks",
+  limitWorkaround: "You can keep running the instant pre-check in your browser as often as you like.",
+
+  contactEmailLabel: "Your email, for the reply",
+  contactMessageLabel: "Your message",
+  contactSend: "Send message",
+  contactSending: "Sending…",
+  contactStored: "Thanks — your message was stored. We'll reply to {email}.",
+  contactError: "The message could not be stored just now. Please try again.",
+
+  footerTop: "Back to top",
+
+  proComingSoon: "Pro sign-up opens soon — purchases aren't live on the site yet.",
+  priceCompareHeading: "Free and Pro, side by side",
 } satisfies Record<string, string>;
 
 export type UiStringKey = keyof typeof primary;
