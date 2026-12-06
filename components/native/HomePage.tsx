@@ -13,6 +13,7 @@ export function HomePage({ content, config }: { content: PageContent; config: Si
   const faq = content.faq ?? [];
   return (
     <>
+      <a className="skip-link" href="#main">Skip to main content</a>
       <SiteHeader config={config} currentPath="/" />
       <main id="main">
         <section className="hero field-band">

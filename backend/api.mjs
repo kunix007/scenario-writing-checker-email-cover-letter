@@ -456,6 +456,17 @@ async function handleContact(request, env) {
   if (message.length < 10) return json({ error: "empty_message", message: "Write your question — a sentence or two is enough." }, 400);
   if (message.length > 5000) return json({ error: "too_long", message: "Please keep messages under 5,000 characters." }, 413);
   const ipHash = await visitorFingerprint(request, env);
+  await runSql(
+    env,
+    `CREATE TABLE IF NOT EXISTS shipsite_contact_messages (
+      id INTEGER PRIMARY KEY AUTOINCREMENT,
+      name TEXT NOT NULL,
+      email TEXT NOT NULL,
+      message TEXT NOT NULL,
+      created_at TEXT NOT NULL,
+      ip_hash TEXT
+    )`,
+  );
   const day = dayKey();
   const todayCount = await firstRow(env, `SELECT count(*) AS n FROM shipsite_contact_messages WHERE ip_hash = ? AND created_at >= ?`, ipHash, `${day}T00:00:00.000Z`);
   if ((todayCount?.n ?? 0) >= 5) {
@@ -471,6 +482,66 @@ async function handleContact(request, env) {
     ipHash,
   );
   return json({ ok: true, message: "Thanks — your message is with us and we read every one." });
+}
+
+// ---- site events ---------------------------------------------------------
+
+// Anonymous event log: page_view, task_start/task_complete/task_error,
+// paywall_shown, cta_click. No letter or job-description text is accepted —
+// props are kept to short scalar values.
+const EVENT_NAMES = new Set([
+  "page_view", "task_start", "task_complete", "task_error", "tool_job",
+  "price_view", "first_paid_use", "paywall_shown", "cta_click", "check_run",
+]);
+
+async function handleEvent(request, env) {
+  if (request.method !== "POST") return json({ error: "method_not_allowed" }, 405);
+  const body = await readJson(request);
+  const name = typeof body?.name === "string" ? body.name : "";
+  if (!EVENT_NAMES.has(name)) return json({ error: "unknown_event", message: "Unsupported event name." }, 400);
+  const path = typeof body?.path === "string" ? body.path.slice(0, 300) : null;
+  const props = body?.props && typeof body.props === "object" && !Array.isArray(body.props)
+    ? Object.fromEntries(
+        Object.entries(body.props)
+          .filter(([, v]) => typeof v === "string" || typeof v === "number" || typeof v === "boolean")
+          .slice(0, 20)
+          .map(([k, v]) => [k.slice(0, 60), typeof v === "string" ? v.slice(0, 200) : v]),
+      )
+    : {};
+  const sid = typeof body?.sid === "string" ? body.sid.slice(0, 64) : null;
+  const visit = typeof body?.visit === "string" ? body.visit.slice(0, 64) : null;
+  // Idempotent: a fresh local/dev D1 without the migration applied still works.
+  await runSql(
+    env,
+    `CREATE TABLE IF NOT EXISTS shipsite_events (
+      id TEXT PRIMARY KEY,
+      name TEXT NOT NULL,
+      path TEXT,
+      props_json TEXT,
+      sid TEXT,
+      visit TEXT,
+      occurred_at TEXT NOT NULL
+    )`,
+  );
+  await runSql(env, `CREATE INDEX IF NOT EXISTS idx_shipsite_events_name_time ON shipsite_events (name, occurred_at)`);
+  await runSql(env, `CREATE INDEX IF NOT EXISTS idx_shipsite_events_visit_time ON shipsite_events (visit, occurred_at)`);
+  await runSql(
+    env,
+    `INSERT INTO shipsite_events (id, name, path, props_json, sid, visit, occurred_at) VALUES (?, ?, ?, ?, ?, ?, ?)`,
+    crypto.randomUUID(),
+    name,
+    path,
+    JSON.stringify(props),
+    sid,
+    visit,
+    new Date().toISOString(),
+  );
+  // Keep the log to 90 days.
+  if (Math.random() < 0.02) {
+    const cutoff = new Date(Date.now() - 90 * DAY_MS).toISOString();
+    await runSql(env, `DELETE FROM shipsite_events WHERE occurred_at < ?`, cutoff);
+  }
+  return json({ ok: true });
 }
 
 // ---- dispatch ------------------------------------------------------------
@@ -504,6 +575,8 @@ export async function handleApi(request, env) {
         return await handlePayPortal(request, env);
       case "/api/_site/contact":
         return await handleContact(request, env);
+      case "/api/_site/events":
+        return await handleEvent(request, env);
       case "/api/pay/status":
         return json({ keysBound: paymentConnected(env), mode: "test" });
       default:

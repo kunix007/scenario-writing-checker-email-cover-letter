@@ -13,20 +13,16 @@
   "sections": [
     {
       "id": "plans",
-      "title": "Plans",
-      "body": "Pick by how many letters you're sending this month. Every paid plan is billed through a secure hosted checkout.",
+      "title": "Two plans, one checker",
+      "body": "Every check works the same way: paste your letter and the job description, get a score out of 100 with itemized feedback. Free covers a full application cycle; Pro is for people sending many applications a week.",
       "items": [
         {
-          "title": "Free — for trying the checker on a couple of drafts",
-          "body": "$0. Full instant pre-check on every draft: length, structure, tone flags, formatting — no sign-up. 60 AI semantic checks a month after sign-in (2 a day without signing in). Score and issue list with the exact lines that lose points."
+          "title": "Free",
+          "body": "The full checker, free: instant pre-check on every run (structure, tone, length, filler phrases and keyword match against the job description), plus up to 60 full AI checks a month once you're signed in — no card, no trial, nothing to cancel."
         },
         {
-          "title": "Pro — for applicants in active rounds",
-          "body": "~~$9~~ $1.95 for your first month (new customers only), then $9 a month. Every check runs the full AI review against your target job description — tone, structure, wording and fit, scored. 120 full checks a month. Re-check the same letter and see your score move after each edit. Most fixes come back in plain English, ready to paste."
-        },
-        {
-          "title": "Pro annual — same plan, billed once a year",
-          "body": "$7.50 a month, save 17% — billed $90 yearly. Same as Pro monthly: 120 full AI checks a month and score movement on every re-check."
+          "title": "Pro",
+          "body": "For heavy senders: 120 full AI checks a month instead of 60, first month at $1.95 for new customers, then $9 a month or $90 a year. Pro isn't open for sign-up yet — this page is the plan it will open with."
         }
       ]
     },
@@ -92,30 +88,31 @@
     },
     {
       "id": "guarantee",
-      "title": "Guarantee",
-      "body": "Secure checkout · Cancel anytime."
+      "title": "If a check misleads you",
+      "body": "Tell us what the checker got wrong and we'll look at it — refunds follow our refunds policy.",
+      "items": []
     }
   ],
   "faq": [
     {
       "question": "Can I cancel Pro?",
-      "answer": "Yes, anytime from your account settings. You keep your plan until the end of the period you paid for. The full conditions are on [Refunds & Cancellation](/refunds/)."
+      "answer": "Yes, month to month, from your account page — the plan runs to the end of the period you paid for and doesn't renew. Pro isn't open for sign-up yet, so there is nothing to cancel today."
     },
     {
       "question": "What does the $1.95 first month renew at?",
-      "answer": "$9 a month. The $1.95 price applies to a new customer's first month only and never applies again to the same customer after a cancellation."
+      "answer": "$9 a month. The $1.95 is a first-month price for new customers only; your card simply starts being charged $9 from the second month unless you switch to the $90 yearly plan or cancel."
     },
     {
       "question": "How do I ask for a refund?",
-      "answer": "Send your request through the [contact form](/contact/) with the email you signed in with and your order reference. Refund conditions are on the [Refunds](/refunds/) page."
+      "answer": "Use the form on our contact page with the email you paid from. Our refunds page explains what qualifies; first-month buyers are covered like any other subscriber."
     },
     {
       "question": "What payment methods can I use?",
-      "answer": "Card, Apple Pay, Google Pay and Link, through our hosted payment provider. Your card details never touch this site."
+      "answer": "Cards through our payment processor. Nothing is stored on our servers — the processor handles the card details, and your letters are never sent to it."
     },
     {
       "question": "What do you do with my letter and payment details?",
-      "answer": "Drafts are sent to an AI provider for analysis and not stored after the check; the provider processes card payments, so card numbers never reach us. Both are described on the [Privacy Policy](/privacy/) page, and the service terms are in the [Terms of Service](/terms/)."
+      "answer": "Your letter is checked and, in the free tier's cloud run, deleted when the job finishes. We never see your card details. The full policy is on our privacy page."
     }
   ],
   "schema": {

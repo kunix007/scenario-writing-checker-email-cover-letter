@@ -10,6 +10,7 @@ import { useState } from "react";
 import { usePathname } from "next/navigation";
 import type { SiteConfig } from "@/lib/site-config";
 import { uiStringsFor } from "@/lib/ui-strings";
+import { EventsReporter } from "@/components/site/EventsReporter";
 
 const join = (...names: Array<string | false | null | undefined>) => names.filter(Boolean).join(" ");
 
@@ -19,20 +20,24 @@ export function SiteHeader({ config, currentPath }: { config: SiteConfig; curren
   const t = uiStringsFor(config.language ?? "en");
   const raw = currentPath ?? pathname ?? "/";
   const normalized = `/${raw.replace(/^\/+|\/$/g, "")}/`;
+  const isCurrent = (href: string) =>
+    href === normalized || (href !== "/" && normalized.startsWith(href));
+  const brandName = config.title.split(" – ")[0];
   return (
     <header className="site-header">
       <div className="ss-container site-header-inner">
         <a className="site-brand" href="/" aria-label={config.title}>
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src={config.brandLogo ?? "/brand/logo.svg"} alt="" width={28} height={28} />
-          <span className="site-brand-name">Cover Letter Checker</span>
+          <span className="site-brand-name">{brandName}</span>
         </a>
+        <EventsReporter analytics={config.runtimePrivacy?.analytics} />
         <nav className="site-nav" aria-label="Main">
           {config.nav.map((item) => (
             <a
               key={item.href}
               href={item.href}
-              aria-current={item.href === normalized || (item.href !== "/" && normalized.startsWith(item.href)) ? "page" : undefined}
+              aria-current={isCurrent(item.href) ? "page" : undefined}
             >
               {item.label}
             </a>
@@ -50,17 +55,20 @@ export function SiteHeader({ config, currentPath }: { config: SiteConfig; curren
           </button>
         </div>
       </div>
-      {open ? (
-        <div id="site-menu" className="site-menu">
-          <div className="ss-container site-menu-inner">
-            {config.nav.map((item) => (
-              <a key={item.href} href={item.href} onClick={() => setOpen(false)}>
-                {item.label}
-              </a>
-            ))}
-          </div>
+      <div id="site-menu" className="site-menu" hidden={!open}>
+        <div className="ss-container site-menu-inner">
+          {config.nav.map((item) => (
+            <a
+              key={item.href}
+              href={item.href}
+              aria-current={isCurrent(item.href) ? "page" : undefined}
+              onClick={() => setOpen(false)}
+            >
+              {item.label}
+            </a>
+          ))}
         </div>
-      ) : null}
+      </div>
     </header>
   );
 }
@@ -71,7 +79,7 @@ export function SiteFooter({ config }: { config: SiteConfig }) {
     <footer className="site-footer">
       <div className="ss-container site-footer-inner">
         <div className="site-footer-brand">
-          <span className="site-brand-name">Cover Letter Checker</span>
+          <span className="site-brand-name">{config.title.split(" – ")[0]}</span>
           {config.footerNote ? <p className="site-footer-note">{config.footerNote}</p> : null}
         </div>
         {(config.footerGroups ?? []).map((group) => (

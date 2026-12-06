@@ -138,6 +138,8 @@ export type ToolSpec = {
 };
 
 export type SiteConfig = {
+  runtimePrivacy?: { analytics: "off" | "aggregate" | "session"; requiresConsent?: boolean };
+  analyticsTags?: string[];
   title: string;
   description: string;
   brandName: string;

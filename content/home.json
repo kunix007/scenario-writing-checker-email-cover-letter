@@ -19,75 +19,53 @@
     {
       "id": "how-it-works",
       "title": "How the check works",
-      "body": "Two pastes and one click. Every step below runs before you send anything to an employer.",
-      "steps": [
+      "body": "Paste your draft into the checker on this page — the cover letter or application email in the first box, the job description in the second. One button, [Check my letter], runs two checks.",
+      "items": [
         {
-          "title": "Paste your letter",
-          "body": "Drop in the cover letter or job application email you've written, including the email subject line if you're sending it as an email."
+          "title": "The instant pre-check",
+          "body": "While the full analysis runs, the tool already shows a pre-check score with the concrete problems it can see in your text — a missing salutation, no closing ask, a letter far under or over the 250–400 word range, casual phrasing like “wanna”, filler claims like “team player” and “responsible for”, and repeated exclamation marks."
         },
         {
-          "title": "Paste the job description",
-          "body": "The check compares your letter against the actual posting, not a generic template, so the feedback is tailored to the role you want."
+          "title": "Keyword match",
+          "body": "It also measures how much of the job description's key vocabulary your letter actually mirrors, listed as matched and missing terms."
         },
         {
-          "title": "Get your score",
-          "body": "You get a total score with itemized feedback: the exact lines that weaken your professional tone, your cover letter structure, your cover letter opening, your salutation, and your match with the job description."
+          "title": "The full check",
+          "body": "Then the full check finishes: a 0–100 score drawn as a bar, a short summary of the letter's overall case, and per-dimension scores with notes for each."
         },
         {
-          "title": "Fix and re-check",
-          "body": "Edit the weak lines and run the check again to watch your before/after score climb before the letter reaches the hiring manager."
+          "title": "Before and after",
+          "body": "Re-run the check after you edit and the tool shows your before-and-after scores side by side, so you can see whether a change actually helped. The two boxes together accept up to 15,000 characters — more than any realistic letter plus posting; paste more and the tool tells you before it starts."
         }
       ]
     },
     {
       "id": "what-we-check",
-      "title": "What gets checked",
-      "body": "Five dimensions, each scored, each with the specific lines that cost you points and what to change.",
-      "items": [
-        {
-          "title": "Cover letter structure",
-          "body": "A clear opening, a middle that argues why you fit this job, and a close that asks for the interview. Common cover letter mistakes — buried points, missing paragraphs — get flagged by line."
-        },
-        {
-          "title": "Professional tone",
-          "body": "Overly casual phrasing, stiff corporate filler, and anything a hiring manager would skim past. Fixes are suggested in plain English, ready to paste."
-        },
-        {
-          "title": "Cover letter length",
-          "body": "Checked against what recruiters actually read: long enough to make your case, short enough that they finish it."
-        },
-        {
-          "title": "Keyword match",
-          "body": "The ATS keywords in the job description your letter misses, so the applicant tracking system and the human reader both see the match."
-        },
-        {
-          "title": "Tailored fit",
-          "body": "Whether the letter is tailored to this posting or reads like it went to twenty employers with the name changed."
-        }
-      ]
+      "title": "What the checker looks at",
+      "body": "The score is built from the five things hiring managers skim for first. Structure: whether the letter opens with a salutation addressed to a reader and closes with a sign-off and an explicit ask. Length: roughly 250–400 words is the range letters get read in — shorter reads as thin, much longer gets skimmed. Tone and wording: chat language (“gonna”, “awesome”), hedge-and-claim filler (“hard worker”, “detail-oriented”, “passionate about”) and shouty punctuation each cost points, with a one-line suggestion for every finding rather than a vague warning. Keyword match: the checker pulls the job description's most frequent meaningful terms and checks which of them your letter uses, so a letter written for a different job shows up immediately. When the full AI check is connected, the same letter is also scored per dimension — tone, structure, length, wording and keyword match — each with specific notes you can act on. Every finding tells you what to do, not just what is wrong: a claim to replace with a result, a phrase to write out, a posting term to work in where it is true of you."
     },
     {
       "id": "closing",
-      "title": "Score your cover letter now",
-      "body": "Paste your draft, get your score, and fix what loses points."
+      "title": "Fix it, then send it",
+      "body": "Scroll back to the checker, paste your latest draft, and check it again — the before-and-after score shows whether your edit moved the letter."
     }
   ],
   "faq": [
     {
       "question": "Is the cover letter checker free?",
-      "answer": "You get 2 full checks a day without an account; signing in with Google raises that to 60 a month, and Pro to 120 for $9 a month. Cancel anytime — the details are on [Refunds & Cancellation](/refunds/)."
+      "answer": "Yes. The pre-check runs in your browser and costs nothing, and the first full checks each day need no sign-up. If you keep checking past the daily free allowance, the tool tells you and asks you to come back tomorrow — the checker itself never hides behind a payment on this page."
     },
     {
       "question": "What happens to the letter I paste?",
-      "answer": "Your draft and the job description are sent to an AI provider for analysis and are not stored after the check. The full data policy is on the [Privacy Policy](/privacy/) page."
+      "answer": "The pre-check runs entirely in your browser — that text never leaves the page. For the full AI check the letter and job description are sent to this site's own Worker for that one job and are not stored afterward. Details are in the privacy policy."
     },
     {
       "question": "Will a high score get me the job?",
-      "answer": "No. The score is writing feedback measured against common recruiter expectations. It is assistance, not a guarantee of an interview, an ATS pass or an offer — the exact boundary is in the [Terms of Service](/terms/)."
+      "answer": "No checker can promise that. The score measures the things a first read judges: structure, length, tone, wording and how well the letter speaks the posting's language. A letter that scores well gives itself the best chance of being read closely; the content — your results and fit — still has to be yours."
     },
     {
       "question": "What if a result looks wrong?",
-      "answer": "Send it through the [contact form](/contact/): paste the letter you checked and the score you expected, and we'll look at it. Feature requests and billing questions go there too."
+      "answer": "The pre-check runs on fixed rules you can verify by reading your own letter, and every finding names the exact phrase or structure it saw. The full check is an AI read, so treat its per-dimension notes as a strong second opinion, not a verdict: if a note misreads something, judge it against the posting and your own facts, and re-run after fixing what does hold."
     }
   ],
   "schema": {

@@ -8,6 +8,7 @@
 import { useEffect, useRef, useState } from "react";
 import type { UiStrings } from "@/lib/ui-strings";
 import { formatMessage } from "@/lib/ui-strings";
+import { nextAttemptId, track } from "@/lib/analytics";
 export type CheckToolProps = {
   t: UiStrings;
 };
@@ -130,6 +131,8 @@ export function CheckTool({ t }: CheckToolProps) {
   const [error, setError] = useState("");
   const [quota, setQuota] = useState(false);
   const resultRef = useRef<HTMLDivElement | null>(null);
+  const attemptRef = useRef<string | null>(null);
+  const statusRef = useRef<"idle" | "working" | "done" | "error">("idle");
   const buttonRef = useRef<HTMLButtonElement | null>(null);
 
   const ready = letter.trim().length > 0 && letter.length + job.length <= MAX_CHARS;
@@ -150,6 +153,11 @@ export function CheckTool({ t }: CheckToolProps) {
     }
     setError("");
     setQuota(false);
+    const firstAttempt = attemptRef.current === null;
+    const attemptId = attemptRef.current ?? nextAttemptId();
+    attemptRef.current = attemptId;
+    track("task_start", firstAttempt ? { attempt_id: attemptId } : { attempt_id: attemptId, retry: true });
+    if (precheck !== null) track("tool_job", { next: "retry", attempt_id: attemptId });
     setStatus("working");
     const pre = runPrecheck(letter, job);
     setPrecheck(pre);
@@ -172,6 +180,8 @@ export function CheckTool({ t }: CheckToolProps) {
       if (res.status === 429) {
         setQuota(true);
         setStatus("done");
+        statusRef.current = "done";
+        track("task_complete", { attempt_id: attemptId, partial: true });
         setProgress(100);
         resultRef.current?.scrollIntoView({ behavior: "smooth", block: "nearest" });
         return;
@@ -208,7 +218,7 @@ export function CheckTool({ t }: CheckToolProps) {
       <div className="tool-field">
         <label htmlFor="letter">{t.toolLetterLabel}</label>
         <textarea
-          id="letter"
+          id="letter" data-tool-input="letter"
           className="textarea"
           value={letter}
           onChange={(e) => setLetter(e.target.value)}
@@ -220,7 +230,7 @@ export function CheckTool({ t }: CheckToolProps) {
       <div className="tool-field">
         <label htmlFor="job-description">{t.toolJobLabel}</label>
         <textarea
-          id="job-description"
+          id="job-description" data-tool-input="job-description"
           className="textarea"
           value={job}
           onChange={(e) => setJob(e.target.value)}
@@ -232,9 +242,9 @@ export function CheckTool({ t }: CheckToolProps) {
       <button
         ref={buttonRef}
         type="button"
-        className="btn btn-primary tool-primary"
-        aria-disabled={status === "working" ? undefined : !ready}
-        onClick={ready || status === "working" ? start : start}
+        className={`btn btn-primary tool-primary${ready ? "" : " btn-not-ready"}`}
+        aria-disabled={!ready ? "true" : undefined}
+        onClick={start}
       >
         {status === "working" ? t.checkWorking : ready ? t.checkReady : t.checkNotReady}
       </button>

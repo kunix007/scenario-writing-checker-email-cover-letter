@@ -24,6 +24,7 @@ export function PricingPage({ content, config, path }: { content: PageContent; c
   const faq = content.faq ?? [];
   return (
     <>
+      <a className="skip-link" href="#main">Skip to main content</a>
       <SiteHeader config={config} currentPath={path ?? "/pricing/"} />
       <main id="main">
         <section className="ss-section" id="plans">
