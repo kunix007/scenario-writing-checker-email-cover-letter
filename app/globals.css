@@ -521,3 +521,9 @@ table + p, p + table { margin-top: var(--space-related); }
 @media (prefers-reduced-motion: reduce) {
   * { animation: none !important; transition: none !important; }
 }
+
+/* ---------- About ---------- */
+
+.about-ctas { display: flex; flex-wrap: wrap; gap: 12px; margin: 0; }
+.about-findings { margin: 0 0 0; padding-left: 20px; }
+.about-findings li { margin-bottom: 8px; color: var(--text); }

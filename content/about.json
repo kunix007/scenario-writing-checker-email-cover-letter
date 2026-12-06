@@ -1,0 +1,121 @@
+{
+  "title": "About Scenario Writing Checker – What It Checks & How",
+  "description": "What Scenario Writing Checker is, what it checks in your cover letter or job email, and a real before-and-after from the tool itself. Try it free, no sign-up.",
+  "h1": "What Scenario Writing Checker Does",
+  "heroText": "Scenario Writing Checker is an independent, no-sign-up checker for cover letters and job application emails. It scores your draft against the specific job posting you're targeting and lists, item by item, what to fix before you send it — no writing from scratch, no resume juggling, just the check. The tool itself is one click away on the homepage.",
+  "ctas": [
+    {
+      "label": "Run a free check",
+      "href": "/",
+      "primary": true
+    },
+    {
+      "label": "See pricing",
+      "href": "/pricing/"
+    }
+  ],
+  "sections": [
+    {
+      "id": "how-it-works",
+      "title": "Three steps, one check",
+      "body": "There's nothing to set up and nothing to learn. A check runs like this:",
+      "items": [
+        {
+          "title": "Paste your draft",
+          "body": "The cover letter or job application email you've already written, straight into the checker on the homepage."
+        },
+        {
+          "title": "Add the job description",
+          "body": "The posting you're actually applying to, so every finding is judged against that job — not a generic template."
+        },
+        {
+          "title": "Get the score and the fix list",
+          "body": "A total score out of 100, plus itemized feedback that quotes the exact position in your text each finding comes from, so you know what to change and where."
+        }
+      ]
+    },
+    {
+      "id": "sample-report",
+      "title": "A before-and-after, from the checker itself",
+      "body": "This is the checker's own output for a cover letter sent through it — a draft for a Marketing Coordinator posting. Every finding quotes the draft, per the published scoring method.",
+      "items": [
+        {
+          "title": "The check: 58/100",
+          "body": "Generic opener — \"I am writing to express my interest in the Marketing Coordinator position.\" Stock phrasing that recruiters skim past; open around the specific role instead.\nUnproven claims — \"hard-working team player with strong communication skills.\" Assertions without evidence; replace one with a result you can point to.\nLength — the same internship is described across two consecutive paragraphs; cut one.\nJob description match — the posting asks for email campaign experience, and the letter never mentions email."
+        },
+        {
+          "title": "The re-check: 81/100",
+          "body": "The same letter, after the writer opened with the campaign result the posting asked for and cut the duplicate paragraph. Three of the four findings cleared. The one left on the list was the email-campaign gap, because the fix for that one is a different draft, not a different sentence."
+        }
+      ]
+    },
+    {
+      "id": "what-it-checks",
+      "title": "What it checks — and what it doesn't",
+      "body": "Every check covers the same ground:",
+      "items": [
+        {
+          "title": "Structure",
+          "body": "Whether the letter has a working shape: a real opening, a body that argues for you, a close that asks for the next step."
+        },
+        {
+          "title": "Professional tone",
+          "body": "Phrases that read as stock, stiff or careless — quoted so you can rewrite them in your own voice."
+        },
+        {
+          "title": "Length",
+          "body": "Whether the draft fits what a hiring reader will actually get through, and where it repeats itself."
+        },
+        {
+          "title": "ATS keywords",
+          "body": "Whether the terms a screening system looks for from the posting actually appear in your text."
+        },
+        {
+          "title": "Job description match",
+          "body": "Whether the letter answers what this specific posting asks for, requirement by requirement."
+        },
+        {
+          "title": "Subject line and common mistakes",
+          "body": "For emails: the subject line, greeting and sign-off. For both: the small errors that cost interviews."
+        }
+      ]
+    },
+    {
+      "id": "who-its-for",
+      "title": "Who it's for",
+      "body": "It's built for job seekers applying in the English market who send out many applications and want each one checked before it goes — the letter or email is written; the question is whether it will survive the reader. It is not for HR teams or recruiters screening candidates, not a resume builder, and not an exam or academic writing tool. If your job is writing the document from scratch, other tools do that; this one makes sure the one you wrote is worth sending."
+    },
+    {
+      "id": "your-draft",
+      "title": "Your draft, and how to reach us",
+      "body": "Your letter is checked and, on the free plan's cloud run, deleted when the job finishes — it isn't kept, sold or published. If anything here raises a question we haven't answered, the [contact page](/contact/) is the fastest way to reach us, and we read everything that comes in."
+    },
+    {
+      "id": "start",
+      "title": "Try it on the draft you're about to send",
+      "body": "The checker lives on the homepage, and your first checks are free — paste your draft and the job description and see the list. When your applications pick up, the [pricing page](/pricing/) shows what the paid plans add. The best use of it is the same one the sample above came from: a draft you were about to send, and the re-check that tells you it's ready."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Is it free?",
+      "answer": "Yes. The instant pre-check runs free on every draft, and full AI checks are included free within the free plan's monthly allowance — no card needed. The pricing page has the exact numbers."
+    },
+    {
+      "question": "Do I need an account?",
+      "answer": "Not to start: you can paste a draft and run checks without signing in. An account gives you the monthly full-check allowance and your check history, so you can re-check a draft after fixing it."
+    },
+    {
+      "question": "What does the score mean?",
+      "answer": "It's a total out of 100 combining the checks on this page — structure, tone, length, keywords, job match and the rest — for your draft against the job description you supplied. Its most useful property is movement: re-check after you fix the findings, and the score shows whether the fixes landed."
+    },
+    {
+      "question": "How is this different from a cover letter generator or a resume checker?",
+      "answer": "A generator writes a letter for you from scratch; a resume checker reads your resume. This tool does neither — it reads the cover letter or application email you wrote and tells you what's weak in it against the specific job. That's also why its feedback quotes your own text instead of handing you a template."
+    },
+    {
+      "question": "Where is the scoring method documented?",
+      "answer": "The scoring method and what each finding is measured against are documented publicly on this site, so you can see why a score came out the way it did — including the rule that every report itemizes at least three findings with quoted positions in your text."
+    }
+  ]
+}

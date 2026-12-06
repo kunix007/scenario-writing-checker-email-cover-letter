@@ -19,7 +19,8 @@ export function SiteHeader({ config, currentPath }: { config: SiteConfig; curren
   const pathname = usePathname();
   const t = uiStringsFor(config.language ?? "en");
   const raw = currentPath ?? pathname ?? "/";
-  const normalized = `/${raw.replace(/^\/+|\/$/g, "")}/`;
+  const stripped = raw.replace(/^\/+|\/$/g, "");
+  const normalized = stripped === "" ? "/" : `/${stripped}/`;
   const isCurrent = (href: string) =>
     href === normalized || (href !== "/" && normalized.startsWith(href));
   const brandName = config.title.split(" – ")[0];

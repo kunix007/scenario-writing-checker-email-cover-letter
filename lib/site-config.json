@@ -184,6 +184,17 @@
       "verdict": "not_applicable",
       "publicExposure": true,
       "lastModified": "2026-12-05"
+    },
+    {
+      "path": "/about/",
+      "contentKey": "about",
+      "role": "about",
+      "title": "About Scenario Writing Checker – What It Checks & How",
+      "description": "What Scenario Writing Checker is, what it checks in your cover letter or job email, and a real before-and-after from the tool itself. Try it free, no sign-up.",
+      "index": true,
+      "navLabel": "About",
+      "lastModified": "2026-12-06",
+      "canonical": "/about/"
     }
   ],
   "nav": [
@@ -194,6 +205,10 @@
     {
       "label": "Pricing",
       "href": "/pricing/"
+    },
+    {
+      "label": "About",
+      "href": "/about/"
     }
   ],
   "navGroups": [],

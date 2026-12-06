@@ -19,6 +19,11 @@
       "id": "response",
       "title": "How fast we answer",
       "body": "Messages are read in order, most days within one or two business days. If your message is about a wrong-looking score, expect a concrete reply — what the rule saw in your text and why — rather than a form letter."
+    },
+    {
+      "id": "new-to-the-tool",
+      "title": "New to the checker?",
+      "body": "If you have not run a check yet, [read what Scenario Writing Checker does](/about/): how the check works, what it looks for in a draft and a sample report."
     }
   ],
   "schema": {
