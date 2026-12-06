@@ -13,7 +13,13 @@ let attemptNo = 0;
 
 declare global {
   interface Window {
-    __shipsiteEvents?: { name: string; path: string; at: string; props?: Record<string, unknown> }[];
+    __shipsiteEvents?: {
+      name: string;
+      path: string;
+      at: string;
+      environment?: string;
+      props?: Record<string, unknown>;
+    }[];
   }
 }
 
@@ -31,9 +37,10 @@ export function track(name: string, props: Record<string, unknown> = {}): void {
   if (typeof window === "undefined" || mode === "off" || RESERVED.has(name)) return;
   const path = typeof window.location === "undefined" ? "/" : window.location.pathname;
   const at = new Date().toISOString();
-  const event = { name, path, at, props };
+  const environment = process.env.NODE_ENV === "production" ? "production" : "development";
+  const event = { name, path, at, environment, props };
   window.__shipsiteEvents = [...(window.__shipsiteEvents ?? []), event];
-  const body: Record<string, unknown> = { name, path, at, props };
+  const body: Record<string, unknown> = { name, path, at, environment, props };
   if (mode === "session" && typeof crypto !== "undefined" && typeof crypto.randomUUID === "function") {
     body.sid = crypto.randomUUID();
   }
