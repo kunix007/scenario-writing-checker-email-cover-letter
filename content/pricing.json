@@ -31,7 +31,7 @@
           "priceStrike": "$9",
           "pricePer": "first month, then $9/mo billed monthly",
           "body": "For heavy senders: 120 full AI checks a month instead of 60, each one comparing your letter with the job description it targets. Everything in Free is included.",
-          "priceTerms": "The intro month is for new customers, once. Sign-up isn't open yet.",
+          "priceTerms": "The intro month is for new customers, once.",
           "cta": { "label": "Coming soon", "soon": true }
         },
         {
@@ -40,8 +40,8 @@
           "featured": true,
           "price": "$7.50",
           "pricePer": "per month, billed $90 yearly — save 17%",
-          "body": "The same plan as monthly Pro at the year's rate: 120 full AI checks a month for a job search that will run longer than three months. Everything in Free is included.",
-          "priceTerms": "Twelve months on monthly billing would cost $108. Sign-up isn't open yet.",
+          "body": "The same plan as monthly Pro at the year's rate: 120 full AI checks a month for a job search that will run longer than three months.",
+          "priceTerms": "Twelve months on monthly billing would cost $108.",
           "cta": { "label": "Coming soon", "soon": true }
         }
       ]
