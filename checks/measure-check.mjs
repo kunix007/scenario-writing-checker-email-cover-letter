@@ -5,8 +5,8 @@ import { chromium } from "playwright";
 
 const URL = process.env.SHIPSITE_URL ?? "http://localhost:8787";
 const checks = [];
-const ok = (name, cond, value, unit, detail) => {
-  checks.push({ name, ok: !!cond, value, unit, detail });
+const ok = (name, cond, value, unit, detail, bounds) => {
+  checks.push({ name, ok: !!cond, value, unit, detail, bounds });
   if (!cond) process.exitCode = 1;
 };
 
@@ -34,9 +34,9 @@ const page = await b.newPage({ viewport: { width: 1440, height: 900 } });
 const job = "Content Producer — Meridian Labs. Write explainers about technical research, run the editorial calendar, edit drafts from contributors, collaborate with engineers. 3+ years of writing experience, strong editing.";
 const s1 = await scoreOf(page, good, job);
 const s2 = await scoreOf(page, good, job);
-ok("deterministic-score", s1 === s2, s1, "score", `second run ${s2}`);
+ok("deterministic-score", s1 === s2, s1, "score", `second run ${s2}`, { min: 0, max: 100 });
 const sBad = await scoreOf(page, bad, job);
-ok("bad-letter-scores-lower", sBad < s1, sBad, "score", `good ${s1} vs bad ${sBad}`);
+ok("bad-letter-scores-lower", sBad < s1, sBad, "score", `good ${s1} vs bad ${sBad}`, { max: s1 });
 // Keyword match: remove every job term from the letter and the tool should
 // flag the mismatch.
 const unrelated = `Dear Hiring Manager,
@@ -50,6 +50,6 @@ await page.locator("#job-description").fill(job);
 await page.locator("section#check button.btn-primary").click();
 await page.locator(".tool-result").waitFor({ state: "visible", timeout: 120000 });
 const findings = (await page.locator(".tool-findings li strong").allTextContents()).join("; ");
-ok("keyword-mismatch-flagged", /job's language|matched|keyword/i.test(findings), /job's language|matched|keyword/i.test(findings) ? 1 : 0, "flag", findings.slice(0, 120));
+ok("keyword-mismatch-flagged", /job's language|matched|keyword/i.test(findings), /job's language|matched|keyword/i.test(findings) ? 1 : 0, "flag", findings.slice(0, 120), { min: 1 });
 await b.close();
-console.log("MEASURE " + JSON.stringify(checks));
+for (const c of checks) console.log("MEASURE " + JSON.stringify(c));
