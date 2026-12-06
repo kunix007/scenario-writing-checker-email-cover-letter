@@ -103,7 +103,7 @@
 .ss-body { color: var(--text); margin: 0 0 var(--space-group); max-width: 68ch; }
 .ss-cards {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr));
   gap: var(--space-related);
 }
 .ss-card h3 { margin: 0 0 8px; }
@@ -226,7 +226,7 @@
 .hero-inner {
   display: grid;
   grid-template-areas: "head tool" "lede tool";
-  grid-template-columns: minmax(320px, 5fr) minmax(0, 7fr);
+  grid-template-columns: minmax(min(320px, 100%), 5fr) minmax(0, 7fr);
   gap: var(--space-group);
   align-items: start;
 }

@@ -198,13 +198,13 @@ export function CheckTool({ t }: CheckToolProps) {
     }
   };
 
-  useEffect(() => () => undefined, []);
+  const rootRef = useRef<HTMLElement>(null);
 
   const scoreValue = full?.score ?? precheck?.score ?? null;
   const scoreSource = full ? t.fullTitle : precheck ? t.precheckTitle : "";
 
   return (
-    <section id="check" className="tool-card" aria-label={t.checkReady}>
+    <section ref={rootRef} id="check" className="tool-card" aria-label={t.checkReady} data-capability="cover-letter-check" data-operation="text-transform">
       <div className="tool-field">
         <label htmlFor="letter">{t.toolLetterLabel}</label>
         <textarea
