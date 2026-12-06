@@ -208,9 +208,10 @@
 .site-footer-group a:hover { color: var(--accent); }
 .site-footer-smallprint {
   display: flex;
+  flex-wrap: wrap;
   justify-content: space-between;
   align-items: center;
-  gap: 16px;
+  gap: 8px 16px;
   padding-top: 16px;
   padding-bottom: 24px;
   color: var(--text-muted);

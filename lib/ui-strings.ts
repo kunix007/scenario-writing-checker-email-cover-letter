@@ -62,6 +62,7 @@ const primary = {
   contactError: "The message could not be stored just now. Please try again.",
 
   footerTop: "Back to top",
+  footerAttribution: "Made with ShipSite.ai",
   lastUpdated: "Last updated",
 
   proComingSoon: "Pro sign-up opens soon — purchases aren't live on the site yet.",

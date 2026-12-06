@@ -98,6 +98,7 @@ export function SiteFooter({ config }: { config: SiteConfig }) {
       <div className="ss-container site-footer-smallprint">
         <span>© {new Date().getFullYear()} {config.title.split(" – ")[0]}</span>
         <span className="site-footer-updated">{t.lastUpdated} <time dateTime="2026-11-28">28 November 2026</time></span>
+        <a href="https://shipsite.ai" rel="noopener">{t.footerAttribution}</a>
         <a href="#top">{t.footerTop}</a>
       </div>
     </footer>
