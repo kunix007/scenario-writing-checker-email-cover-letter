@@ -74,16 +74,7 @@ async function driveTool(page, { phone = false, record = false } = {}) {
   ok("result-score", Number.isFinite(score) && score >= 0 && score <= 100, `score ${scoreText} after ${seconds}s`);
   // The core job ran on the real full-size input (the platform's fixture letter
   // when one is supplied, otherwise the script's built-in full-length draft).
-  if (record) {
-    result.realInput.push({
-      tool: "cover-letter-check",
-      fixtures: FIXTURES ? Object.keys(FIXTURES.fixtures) : ["builtin-long-letter"],
-      ok: true,
-      finished: true,
-      seconds,
-      detail: `pre-check score ${score} on the real fixture letter (${seconds}s)`,
-    });
-  }
+  // The realInput record is written at the end, once the whole loop has run.
 
   // The letter above is well-formed; the pre-check should not flag a missing
   // salutation or closing. It may still flag length (the fixture is long).
@@ -99,11 +90,30 @@ async function driveTool(page, { phone = false, record = false } = {}) {
   await letter.fill(realLetter() + " I am a hard worker and a team player. gonna give it my all!!!");
   await button.click();
   await page.locator(".tool-result").waitFor({ state: "visible", timeout: 120000 });
-  const after = Number(await page.locator(".tool-score-number").first().textContent());
+  // The promised before/after display: the first score stays and both are
+  // rendered side by side with the delta — never silently replaced.
+  const scoreNumbers = await page.locator(".tool-score-number").allTextContents();
+  const after = Number(await page.locator(".tool-score-after .tool-score-number").first().textContent().catch(() => ""));
+  const resultText2 = await page.locator(".tool-result").textContent();
+  ok("before-after-shown", scoreNumbers.length >= 2 && /re-check/i.test(resultText2 ?? ""), `${scoreNumbers.length} score numbers (${scoreNumbers.join(", ")}); "Re-check:" line ${/re-check/i.test(resultText2 ?? "") ? "shown" : "missing"}`);
   const findings2 = await page.locator(".tool-findings li strong").allTextContents();
   ok("recheck-runs", Number.isFinite(after), `second score ${after}`);
   ok("recheck-flags-filler", findings2.some((f) => /hard worker|team player/i.test(f)), findings2.join("; ") || "none");
-  ok("score-moves", after !== before, `before ${before}, after ${after}`);
+  ok("score-moves", Number.isFinite(after) && Number.isFinite(before) && after !== before, `before ${before}, after ${after}`);
+
+  // The realInput record only when the whole loop truly ran: first score,
+  // re-check with a moved score, and the before/after display on the page.
+  if (record) {
+    const realOk = !failed && Number.isFinite(score) && Number.isFinite(after) && after !== before && scoreNumbers.length >= 2;
+    result.realInput.push({
+      tool: "cover-letter-check",
+      fixtures: FIXTURES ? Object.keys(FIXTURES.fixtures) : ["builtin-long-letter"],
+      ok: realOk,
+      finished: realOk,
+      seconds,
+      detail: `real letter checked: score ${score}, re-check ${before} → ${after} with before/after shown (${seconds}s to first result)`,
+    });
+  }
 
   // Empty input: pressing with no letter answers with an inline message.
   // The button is not-ready here (aria-disabled), so the click is forced:

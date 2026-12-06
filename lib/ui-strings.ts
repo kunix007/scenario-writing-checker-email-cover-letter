@@ -30,6 +30,7 @@ const primary = {
   progressScoring: "Scoring each dimension",
 
   errorEmptyLetter: "Paste your cover letter first — the checker needs the draft you want reviewed.",
+  errorEmptyJob: "Paste the job description — the checker needs it to match your letter.",
   errorTooLong: "The letter and job description together are limited to {limit} characters. Trim them and check again.",
   errorQuota: "You've used the free checks on this plan. The full AI check needs Pro.",
   errorNotConnected: "The full AI check isn't connected yet. Your instant pre-check above still ran, entirely in your browser.",
@@ -37,6 +38,7 @@ const primary = {
 
   precheckTitle: "Instant pre-check",
   precheckNote: "Ran in your browser. Nothing was sent anywhere.",
+  precheckNoteSent: "Pre-check ran in your browser; the letter and job description went to this site's server for the full AI check.",
   findingsTitle: "Fix these lines",
   matchedTitle: "Job description keywords your letter already uses",
   missingTitle: "Job description keywords your letter doesn't use",
@@ -44,7 +46,9 @@ const primary = {
   scoreLabel: "Score",
   summaryTitle: "In short",
   dimensionHeader: "What the check looked at",
-  beforeAfter: "Re-check: {before} → {after}",
+  beforeAfter: "Re-check: {before} → {after}, {delta}",
+  scoreBefore: "Before",
+  scoreAfter: "After",
 
   limitTitle: "You've used your free full checks",
   limitUnit: "full checks",

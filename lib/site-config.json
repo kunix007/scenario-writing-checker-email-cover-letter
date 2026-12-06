@@ -6,585 +6,279 @@
   "language": "en",
   "locales": [],
   "routes": [
-  {
-    "path": "/",
-    "contentKey": "home",
-    "title": "Free Cover Letter Checker – Score Your Letter Before You Send",
-    "description": "Paste your cover letter and the job description. This free cover letter checker scores your letter, flags the weak lines, and shows your score climb when you re-check.",
-    "index": true,
-    "canonical": "/",
-    "navLabel": "Home",
-    "role": "home",
-    "routeArchetype": "home_tool",
-    "indexPolicy": "index",
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/",
-    "coverageMode": "direct_screen",
-    "representativeScreenId": null,
-    "designIrHash": "90cae034f4feaa88c69de924dbc8630f0ba4cc9e7f15e8c882ae823be6fe86af",
-    "requiredStates": [
-      "empty",
-      "selected_or_uploaded",
-      "processing",
-      "success",
-      "validation_error",
-      "runtime_error",
-      "reset"
-    ],
-    "requiredActions": [
-      "select_or_upload",
-      "preview_source",
-      "start_or_confirm_processing",
-      "preview_result",
-      "download",
-      "replace_or_reset"
-    ],
-    "copyContractRef": "copy:d3d18faaf60f2b79a318c399d0ca203f9f7e2569abf21a69ee9b3d02818d834e",
-    "verdict": "not_applicable",
-    "publicExposure": true,
-    "lastModified": "2026-12-05"
-  },
-  {
-    "path": "/pricing/",
-    "contentKey": "pricing",
-    "title": "Pricing – Cover Letter Checker Plans",
-    "description": "Start free, upgrade when you're applying in earnest. Free: instant pre-check and 60 AI checks a month. Pro: 120 checks, $1.95 for your first month, then $9 a month. Paid plans are coming soon.",
-    "index": true,
-    "canonical": "/pricing/",
-    "navLabel": "Pricing",
-    "role": "pricing",
-    "routeArchetype": "pricing",
-    "indexPolicy": "index",
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/pricing/",
-    "coverageMode": "direct_screen",
-    "representativeScreenId": null,
-    "designIrHash": "7541c7712d6d1e2d57e2f3cdb4487f27c143f2990bc72e47803adbe4dcdc026b",
-    "requiredStates": [
-      "plans_ready",
-      "checkout_unavailable_or_removed"
-    ],
-    "requiredActions": [
-      "inspect_plan_limits",
-      "select_plan_or_contact"
-    ],
-    "copyContractRef": "copy:9a66e00787cf79cb3074c463addaea0955f17e9e7f770de25fa8201faa6fbca5",
-    "verdict": "not_applicable",
-    "publicExposure": true,
-    "lastModified": "2026-12-05"
-  },
-  {
-    "path": "/contact/",
-    "contentKey": "contact",
-    "title": "Contact Us",
-    "description": "Questions about a check result, your plan, billing or your data? Write to the Scenario Writing Checker team through the message form on this page.",
-    "index": true,
-    "canonical": "/contact/",
-    "navLabel": "Contact",
-    "role": "contact",
-    "routeArchetype": "article_guide",
-    "indexPolicy": "index",
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/contact/",
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": "56e28fd0f8e1385043938fa7a838cb3d667b2e70833e68cd92de2357bed2091d",
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_context",
-      "follow_contextual_cta"
-    ],
-    "copyContractRef": "copy:7f89442c6651ef51c5edc33d93035cd369d1ca1795135a41a09208a6ba734a42",
-    "verdict": "not_applicable",
-    "publicExposure": true,
-    "lastModified": "2026-12-05"
-  },
-  {
-    "path": "/privacy/",
-    "contentKey": "privacy",
-    "title": "Privacy Policy",
-    "description": "What Scenario Writing Checker Email Cover Letter collects: your pasted draft, the job description, your sign-in email and a payment reference — and how each is handled.",
-    "index": true,
-    "canonical": "/privacy/",
-    "navLabel": "Privacy",
-    "role": "legal",
-    "routeArchetype": "legal",
-    "indexPolicy": "index",
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/privacy/",
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": "31126614c21a238c39374967762221031474d7059c90358b917ef69e654b1886",
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_document",
-      "return_to_product"
-    ],
-    "copyContractRef": "copy:ee74f8724910013ed863ef64ac0dc3be7b8d0c854ba921fca9e58d6fc8d491c3",
-    "verdict": "not_applicable",
-    "publicExposure": true,
-    "lastModified": "2026-12-05"
-  },
-  {
-    "path": "/terms/",
-    "contentKey": "terms",
-    "title": "Terms of Service",
-    "description": "The terms for using Scenario Writing Checker Email Cover Letter: acceptable use, what the check feedback is and is not, liability and account termination.",
-    "index": true,
-    "canonical": "/terms/",
-    "navLabel": "Terms",
-    "role": "legal",
-    "routeArchetype": "legal",
-    "indexPolicy": "index",
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/terms/",
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": "c55c9af488dd4cb50edf91998a9340769066ba5d3ac7ea000baa0fdc7ceb590c",
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_document",
-      "return_to_product"
-    ],
-    "copyContractRef": "copy:4808dc1f728d320307f8727f72a6983d511ecd0ad17f76b94c46c5667908a8dc",
-    "verdict": "not_applicable",
-    "publicExposure": true,
-    "lastModified": "2026-12-05"
-  },
-  {
-    "path": "/refunds/",
-    "contentKey": "refunds",
-    "title": "Cancel subscription refund — Refunds & Cancellation – Cover Letter",
-    "description": "Cancel Pro anytime and keep your plan until the end of the paid period. How the $1.95 first month is treated, and how to request a refund. Paid plans are coming soon.",
-    "index": true,
-    "canonical": "/refunds/",
-    "navLabel": "Refunds",
-    "role": "legal",
-    "routeArchetype": "legal",
-    "indexPolicy": "index",
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/refunds/",
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": "b67eb39f58b27a964c7ea18b520195f4455660a5fd72d4669c7c99375ad2a746",
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_document",
-      "return_to_product"
-    ],
-    "copyContractRef": "copy:81c74b8a8464cfdde545ed431981efe60d204b56df7c38cff5941c30a6dc9039",
-    "verdict": "not_applicable",
-    "publicExposure": true,
-    "lastModified": "2026-12-05"
-  }
-],
+    {
+      "path": "/",
+      "contentKey": "home",
+      "title": "Free Cover Letter Checker – Score Your Letter Before You Send",
+      "description": "Paste your cover letter and the job description. This free cover letter checker scores your letter, flags the weak lines, and shows your score climb when you re-check.",
+      "index": true,
+      "canonical": "/",
+      "navLabel": "Home",
+      "role": "home",
+      "routeArchetype": "home_tool",
+      "indexPolicy": "index",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/",
+      "coverageMode": "direct_screen",
+      "representativeScreenId": null,
+      "designIrHash": "90cae034f4feaa88c69de924dbc8630f0ba4cc9e7f15e8c882ae823be6fe86af",
+      "requiredStates": [
+        "empty",
+        "selected_or_uploaded",
+        "processing",
+        "success",
+        "validation_error",
+        "runtime_error",
+        "reset"
+      ],
+      "requiredActions": [
+        "select_or_upload",
+        "preview_source",
+        "start_or_confirm_processing",
+        "preview_result",
+        "download",
+        "replace_or_reset"
+      ],
+      "copyContractRef": "copy:d3d18faaf60f2b79a318c399d0ca203f9f7e2569abf21a69ee9b3d02818d834e",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-05"
+    },
+    {
+      "path": "/pricing/",
+      "contentKey": "pricing",
+      "title": "Pricing – Cover Letter Checker Plans",
+      "description": "Start free, upgrade when you're applying in earnest. Free: instant pre-check and 60 AI checks a month. Pro: 120 checks, $1.95 for your first month, then $9 a month. Paid plans are coming soon.",
+      "index": true,
+      "canonical": "/pricing/",
+      "navLabel": "Pricing",
+      "role": "pricing",
+      "routeArchetype": "pricing",
+      "indexPolicy": "index",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/pricing/",
+      "coverageMode": "direct_screen",
+      "representativeScreenId": null,
+      "designIrHash": "7541c7712d6d1e2d57e2f3cdb4487f27c143f2990bc72e47803adbe4dcdc026b",
+      "requiredStates": [
+        "plans_ready",
+        "checkout_unavailable_or_removed"
+      ],
+      "requiredActions": [
+        "inspect_plan_limits",
+        "select_plan_or_contact"
+      ],
+      "copyContractRef": "copy:9a66e00787cf79cb3074c463addaea0955f17e9e7f770de25fa8201faa6fbca5",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-05"
+    },
+    {
+      "path": "/contact/",
+      "contentKey": "contact",
+      "title": "Contact Us",
+      "description": "Questions about a check result, your plan, billing or your data? Write to the Scenario Writing Checker team through the message form on this page.",
+      "index": true,
+      "canonical": "/contact/",
+      "navLabel": "Contact",
+      "role": "contact",
+      "routeArchetype": "article_guide",
+      "indexPolicy": "index",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/contact/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "56e28fd0f8e1385043938fa7a838cb3d667b2e70833e68cd92de2357bed2091d",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_context",
+        "follow_contextual_cta"
+      ],
+      "copyContractRef": "copy:7f89442c6651ef51c5edc33d93035cd369d1ca1795135a41a09208a6ba734a42",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-05"
+    },
+    {
+      "path": "/privacy/",
+      "contentKey": "privacy",
+      "title": "Privacy Policy",
+      "description": "What Scenario Writing Checker Email Cover Letter collects: your pasted draft, the job description, your sign-in email and a payment reference — and how each is handled.",
+      "index": true,
+      "canonical": "/privacy/",
+      "navLabel": "Privacy",
+      "role": "legal",
+      "routeArchetype": "legal",
+      "indexPolicy": "index",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/privacy/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "31126614c21a238c39374967762221031474d7059c90358b917ef69e654b1886",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:ee74f8724910013ed863ef64ac0dc3be7b8d0c854ba921fca9e58d6fc8d491c3",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-05"
+    },
+    {
+      "path": "/terms/",
+      "contentKey": "terms",
+      "title": "Terms of Service",
+      "description": "The terms for using Scenario Writing Checker Email Cover Letter: acceptable use, what the check feedback is and is not, liability and account termination.",
+      "index": true,
+      "canonical": "/terms/",
+      "navLabel": "Terms",
+      "role": "legal",
+      "routeArchetype": "legal",
+      "indexPolicy": "index",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/terms/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "c55c9af488dd4cb50edf91998a9340769066ba5d3ac7ea000baa0fdc7ceb590c",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:4808dc1f728d320307f8727f72a6983d511ecd0ad17f76b94c46c5667908a8dc",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-05"
+    },
+    {
+      "path": "/refunds/",
+      "contentKey": "refunds",
+      "title": "Cancel subscription refund — Refunds & Cancellation – Cover Letter",
+      "description": "Cancel Pro anytime and keep your plan until the end of the paid period. How the $1.95 first month is treated, and how to request a refund. Paid plans are coming soon.",
+      "index": true,
+      "canonical": "/refunds/",
+      "navLabel": "Refunds",
+      "role": "legal",
+      "routeArchetype": "legal",
+      "indexPolicy": "index",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/refunds/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "b67eb39f58b27a964c7ea18b520195f4455660a5fd72d4669c7c99375ad2a746",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:81c74b8a8464cfdde545ed431981efe60d204b56df7c38cff5941c30a6dc9039",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-05"
+    }
+  ],
   "nav": [
-  {
-    "label": "Home",
-    "href": "/"
-  },
-  {
-    "label": "Pricing",
-    "href": "/pricing/"
-  }
-],
+    {
+      "label": "Home",
+      "href": "/"
+    },
+    {
+      "label": "Pricing",
+      "href": "/pricing/"
+    }
+  ],
   "navGroups": [],
   "navMore": [],
   "design": {
-  "background": "#eef4f0",
-  "surface": "#ffffff",
-  "text": "#142a22",
-  "accent": "#0f6b4f",
-  "font": "system-ui, sans-serif"
-},
-  "visual": {
-  "layoutArchetype": "One content edge and one column rhythm: a green or light gro",
-  "navigationModel": "Three-entry header (Home, Pricing, Contact) grouped at the r",
-  "heroComposition": "Green field with serif headline left; the white tool card ri",
-  "radiusFamily": "12px on letter cards, 8px on inputs and buttons — a sheet of",
-  "buttonGeometry": "Filled rectangle 48px tall, flat fill, no shadow or gradient",
-  "surfaceTreatment": "Cards are one tone step from the ground, fill only — no outl",
-  "backgroundTexture": "None on light sections; the green field may carry the dimmed",
-  "dataDisplay": "Scores as a stamped figure with an amber tick strip; compari",
-  "iconLanguage": "No icon tiles; the amber margin tick is the only recurring m",
-  "sectionSequence": [
-    "tool-first",
-    "how-it-works",
-    "what-we-check-with-desk-photograph",
-    "closing-back-to-the-tool",
-    "faq"
-  ],
-  "density": "comfortable",
-  "motion": "subtle",
-  "motionMotifs": [
-    "Score strip and margin notes rise and fade in over 250ms whe",
-    "Buttons and links answer with a fill deepening on press",
-    "Section reveals stay still — only the tool's result moves"
-  ],
-  "typeScale": 1.42,
-  "headingWeight": 400,
-  "headingCase": "none",
-  "contentMeasure": 72,
-  "maxWidth": 1200,
-  "colors": {
     "background": "#eef4f0",
     "surface": "#ffffff",
     "text": "#142a22",
     "accent": "#0f6b4f",
-    "secondary": "#e8a13a",
-    "gradient": {
-      "angle": 150,
-      "from": "#d3e4dd",
-      "to": "#abcbc0"
+    "font": "system-ui, sans-serif"
+  },
+  "visual": {
+    "layoutArchetype": "One content edge and one column rhythm: a green or light gro",
+    "navigationModel": "Three-entry header (Home, Pricing, Contact) grouped at the r",
+    "heroComposition": "Green field with serif headline left; the white tool card ri",
+    "radiusFamily": "12px on letter cards, 8px on inputs and buttons — a sheet of",
+    "buttonGeometry": "Filled rectangle 48px tall, flat fill, no shadow or gradient",
+    "surfaceTreatment": "Cards are one tone step from the ground, fill only — no outl",
+    "backgroundTexture": "None on light sections; the green field may carry the dimmed",
+    "dataDisplay": "Scores as a stamped figure with an amber tick strip; compari",
+    "iconLanguage": "No icon tiles; the amber margin tick is the only recurring m",
+    "sectionSequence": [
+      "tool-first",
+      "how-it-works",
+      "what-we-check-with-desk-photograph",
+      "closing-back-to-the-tool",
+      "faq"
+    ],
+    "density": "comfortable",
+    "motion": "subtle",
+    "motionMotifs": [
+      "Score strip and margin notes rise and fade in over 250ms whe",
+      "Buttons and links answer with a fill deepening on press",
+      "Section reveals stay still — only the tool's result moves"
+    ],
+    "typeScale": 1.42,
+    "headingWeight": 400,
+    "headingCase": "none",
+    "contentMeasure": 72,
+    "maxWidth": 1200,
+    "colors": {
+      "background": "#eef4f0",
+      "surface": "#ffffff",
+      "text": "#142a22",
+      "accent": "#0f6b4f",
+      "secondary": "#e8a13a",
+      "gradient": {
+        "angle": 150,
+        "from": "#d3e4dd",
+        "to": "#abcbc0"
+      },
+      "font": "'Public Sans', 'Segoe UI', sans-serif",
+      "headingFont": "'Instrument Serif', Georgia, serif"
     },
-    "font": "'Public Sans', 'Segoe UI', sans-serif",
-    "headingFont": "'Instrument Serif', Georgia, serif"
-  },
-  "variantDefaults": {
-    "hero": "Serif headline and one sentence on the section's ground, no",
-    "cards": "Fill one step from the ground, amber tick at the left edge,",
-    "table": "Paper sheet, rows separated by space not rules",
-    "tool": "One bounded white letter card, one filled green primary butt"
-  },
-  "aestheticDirection": "green grader's desk",
-  "customDialect": {
-    "space": {
-      "related": 1,
-      "group": 1.15,
-      "section": 1.2
+    "variantDefaults": {
+      "hero": "Serif headline and one sentence on the section's ground, no",
+      "cards": "Fill one step from the ground, amber tick at the left edge,",
+      "table": "Paper sheet, rows separated by space not rules",
+      "tool": "One bounded white letter card, one filled green primary butt"
     },
-    "headingTracking": "-0.01em",
-    "displayFloorBoost": 1.15,
-    "textureOpacity": 0,
-    "motion": {
-      "duration": 0.8,
-      "distance": 1,
-      "ease": "cubic-bezier(0.3,0,0.2,1)"
-    }
-  },
-  "firstScreenBrief": "",
-  "brandVoice": {
-    "headline": "Fix it before it lands.",
-    "lede": "Paste your draft and the job description, get a score out of 100, and fix the exact lines that lose points."
-  },
-  "signatureObject": "",
-  "subjectInventory": []
-},
-  "composition": {
-  "root": {
-    "type": "shell",
-    "children": [
-      {
-        "type": "nav"
+    "aestheticDirection": "green grader's desk",
+    "customDialect": {
+      "space": {
+        "related": 1,
+        "group": 1.15,
+        "section": 1.2
       },
-      {
-        "type": "hero",
-        "variant": "deep green field, serif headline and one sentence on the lef",
-        "emphasis": "lead"
-      },
-      {
-        "type": "tool",
-        "variant": "white letter card rising over the green field's bottom edge:",
-        "capability": "cover-letter-check",
-        "motion": "score strip and notes enter with a short rise and fade"
-      },
-      {
-        "type": "row",
-        "children": [
-          {
-            "type": "group",
-            "span": 5,
-            "children": [
-              {
-                "type": "steps",
-                "variant": "four steps numbered plainly in text size, no ornament",
-                "source": "how-it-works"
-              }
-            ]
-          },
-          {
-            "type": "group",
-            "span": 7,
-            "children": [
-              {
-                "type": "cards",
-                "variant": "five dimension rows, each with an amber margin tick at its l",
-                "source": "what-we-check"
-              },
-              {
-                "type": "media",
-                "variant": "one wide photograph set below the rows as a quiet proof of t"
-              }
-            ]
-          }
-        ]
-      },
-      {
-        "type": "row",
-        "children": [
-          {
-            "type": "group",
-            "span": 7,
-            "children": [
-              {
-                "type": "prose",
-                "variant": "short closing lines on the reading column",
-                "source": "closing"
-              },
-              {
-                "type": "actions",
-                "variant": "one green button 'Check my cover letter' linking back to #ch",
-                "source": "closing"
-              }
-            ]
-          },
-          {
-            "type": "group",
-            "span": 5,
-            "children": [
-              {
-                "type": "media",
-                "variant": "a single upright photograph, cropped with a slight amber tic"
-              }
-            ]
-          }
-        ]
-      },
-      {
-        "type": "faq",
-        "variant": "questions as margin-note pairs, question in serif, answer in"
-      },
-      {
-        "type": "footer"
+      "headingTracking": "-0.01em",
+      "displayFloorBoost": 1.15,
+      "textureOpacity": 0,
+      "motion": {
+        "duration": 0.8,
+        "distance": 1,
+        "ease": "cubic-bezier(0.3,0,0.2,1)"
       }
-    ]
-  }
-},
-  "routeCompositions": {
-  "/pricing/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "hero",
-          "variant": "light ground, serif h1 and one sentence, amber tick accent u",
-          "emphasis": "lead"
-        },
-        {
-          "type": "cards",
-          "variant": "three tier cards side by side, the recommended card carrying",
-          "source": "plans"
-        },
-        {
-          "type": "table",
-          "variant": "paper-sheet table, rows separated by space, mobile restacks",
-          "source": "comparison",
-          "mobilePresentation": "cards"
-        },
-        {
-          "type": "prose",
-          "variant": "one quiet trust line",
-          "source": "guarantee"
-        },
-        {
-          "type": "faq",
-          "variant": "margin-note pairs"
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
+    },
+    "firstScreenBrief": "",
+    "brandVoice": {
+      "headline": "Fix it before it lands.",
+      "lede": "Paste your draft and the job description, get a score out of 100, and fix the exact lines that lose points."
+    },
+    "signatureObject": "",
+    "subjectInventory": []
   },
-  "/contact/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "hero",
-          "variant": "light ground, serif h1, one sentence",
-          "emphasis": "lead"
-        },
-        {
-          "type": "row",
-          "children": [
-            {
-              "type": "group",
-              "span": 6,
-              "children": [
-                {
-                  "type": "form",
-                  "variant": "white letter card, one green send button, status line under",
-                  "capability": "contact-message",
-                  "children": [
-                    {
-                      "type": "input",
-                      "label": "Your name",
-                      "name": "name",
-                      "required": true
-                    },
-                    {
-                      "type": "input",
-                      "label": "Your email",
-                      "name": "reply-email",
-                      "required": true,
-                      "inputType": "email"
-                    },
-                    {
-                      "type": "textarea",
-                      "label": "Your message",
-                      "name": "message",
-                      "required": true
-                    }
-                  ]
-                },
-                {
-                  "type": "statusStrip",
-                  "variant": "one line under the form saying whether the message was sent"
-                }
-              ]
-            },
-            {
-              "type": "group",
-              "span": 6,
-              "children": [
-                {
-                  "type": "cards",
-                  "variant": "four quiet rows, each naming what to include",
-                  "source": "what-to-write"
-                },
-                {
-                  "type": "prose",
-                  "source": "limits"
-                },
-                {
-                  "type": "prose",
-                  "source": "response"
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
-  },
-  "/privacy/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "hero",
-          "variant": "light ground, serif h1",
-          "emphasis": "normal"
-        },
-        {
-          "type": "prose",
-          "variant": "reading column with the four data kinds as labelled groups",
-          "source": "data"
-        },
-        {
-          "type": "prose",
-          "source": "cookies"
-        },
-        {
-          "type": "prose",
-          "source": "rights"
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
-  },
-  "/terms/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "hero",
-          "variant": "light ground, serif h1",
-          "emphasis": "normal"
-        },
-        {
-          "type": "prose",
-          "source": "use"
-        },
-        {
-          "type": "prose",
-          "source": "no-guarantee"
-        },
-        {
-          "type": "prose",
-          "source": "liability"
-        },
-        {
-          "type": "prose",
-          "source": "termination"
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
-  },
-  "/refunds/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "hero",
-          "variant": "light ground, serif h1",
-          "emphasis": "normal"
-        },
-        {
-          "type": "prose",
-          "source": "cancelling"
-        },
-        {
-          "type": "prose",
-          "source": "refunds"
-        },
-        {
-          "type": "prose",
-          "source": "first-month"
-        },
-        {
-          "type": "prose",
-          "source": "how-to-ask"
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
-  },
-  "/": {
+  "composition": {
     "root": {
       "type": "shell",
       "children": [
@@ -673,389 +367,718 @@
         }
       ]
     }
-  }
-},
-  "capabilities": [
-  {
-    "id": "contact-message",
-    "title": "Contact form validation",
-    "summary": "Client-side checks on the contact form's fields before the platform's contact send delivers the message to the owner.",
-    "operation": "text-transform",
-    "params": {
-      "pipeline": [
-        "strip-html",
-        "count"
-      ],
-      "sourceInput": "message"
-    },
-    "execution": "client",
-    "privacy": "in-browser",
-    "privacyNote": "The message goes to the site owner's contact inbox; nothing else is collected.",
-    "inputs": [
-      {
-        "id": "message",
-        "kind": "text",
-        "label": "Your message",
-        "required": true
-      },
-      {
-        "id": "reply-email",
-        "kind": "text",
-        "label": "Your email",
-        "required": true
-      }
-    ],
-    "outputs": [
-      {
-        "kind": "value",
-        "label": "Field check result"
-      }
-    ],
-    "states": {
-      "idle": "Form empty, fields quiet",
-      "working": "Sending shown on the status line",
-      "success": "Status line confirms the message was sent",
-      "error": "Status line names the field to fix",
-      "empty": "Form empty"
-    },
-    "validation": [
-      {
-        "id": "message-not-empty",
-        "rule": "message longer than empty",
-        "message": "Write your message first."
-      }
-    ],
-    "limits": {
-      "notes": "No attachments; the message body only."
-    },
-    "telemetry": [
-      "contact-submit"
-    ]
-  }
-],
-  "toolSpecs": [
-  {
-    "id": "cover-letter-check",
-    "title": "Cover Letter Checker",
-    "jtbd": "Checks a pasted cover letter or job application email against a pasted target job description and returns a total score with itemized feedback on tone, structure, length, wording and keyword match, plus a before/after score on recheck.",
-    "inputs": [
-      {
-        "id": "letter",
-        "kind": "text",
-        "label": "Your cover letter or application email",
-        "placeholder": "Paste the letter you've written, subject line included if it's an email…",
-        "required": true,
-        "multiline": true
-      },
-      {
-        "id": "job-description",
-        "kind": "text",
-        "label": "The job description",
-        "placeholder": "Paste the full job advertisement here...",
-        "required": true,
-        "multiline": true,
-        "typical": {
-          "kind": "text",
-          "profile": "a full job posting of 150-600 words pasted from the careers page"
-        }
-      }
-    ],
-    "output": {
-      "label": "Score and itemized feedback",
-      "description": "A total score out of 100 with itemized margin notes on tone, structure, length, wording and keyword match, each naming the lines that lose points; re-running after edits shows the before/after score."
-    },
-    "acceptance": [
-      {
-        "id": "full-check",
-        "given": {
-          "letter": "Dear Hiring Manager, I am applying for the registered nurse position at Riverside Clinic. I have six years of patient care experience and led a team of four on night shifts. Thank you for your consideration. Sincerely, Dana Ruiz",
-          "job-description": "We are hiring a registered nurse for our day clinic. Requirements: active RN license, five years of patient care experience, IV administration, teamwork in a fast-paced clinic."
-        },
-        "expect": [
+  },
+  "routeCompositions": {
+    "/pricing/": {
+      "root": {
+        "type": "shell",
+        "children": [
           {
-            "kind": "non-empty"
+            "type": "nav"
           },
           {
-            "kind": "contains",
-            "value": "registered nurse"
+            "type": "hero",
+            "variant": "light ground, serif h1 and one sentence, amber tick accent u",
+            "emphasis": "lead"
+          },
+          {
+            "type": "cards",
+            "variant": "three tier cards side by side, the recommended card carrying",
+            "source": "plans"
+          },
+          {
+            "type": "table",
+            "variant": "paper-sheet table, rows separated by space, mobile restacks",
+            "source": "comparison",
+            "mobilePresentation": "cards"
+          },
+          {
+            "type": "prose",
+            "variant": "one quiet trust line",
+            "source": "guarantee"
+          },
+          {
+            "type": "faq",
+            "variant": "margin-note pairs"
+          },
+          {
+            "type": "footer"
           }
         ]
-      },
-      {
-        "id": "both-empty",
-        "given": {
-          "letter": "",
-          "job-description": ""
-        },
-        "expect": [
-          {
-            "kind": "contains",
-            "value": "Paste your cover letter"
-          }
-        ],
-        "expectedState": "error"
       }
+    },
+    "/contact/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero",
+            "variant": "light ground, serif h1, one sentence",
+            "emphasis": "lead"
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "group",
+                "span": 6,
+                "children": [
+                  {
+                    "type": "form",
+                    "variant": "white letter card, one green send button, status line under",
+                    "capability": "contact-message",
+                    "children": [
+                      {
+                        "type": "input",
+                        "label": "Your name",
+                        "name": "name",
+                        "required": true
+                      },
+                      {
+                        "type": "input",
+                        "label": "Your email",
+                        "name": "reply-email",
+                        "required": true,
+                        "inputType": "email"
+                      },
+                      {
+                        "type": "textarea",
+                        "label": "Your message",
+                        "name": "message",
+                        "required": true
+                      }
+                    ]
+                  },
+                  {
+                    "type": "statusStrip",
+                    "variant": "one line under the form saying whether the message was sent"
+                  }
+                ]
+              },
+              {
+                "type": "group",
+                "span": 6,
+                "children": [
+                  {
+                    "type": "cards",
+                    "variant": "four quiet rows, each naming what to include",
+                    "source": "what-to-write"
+                  },
+                  {
+                    "type": "prose",
+                    "source": "limits"
+                  },
+                  {
+                    "type": "prose",
+                    "source": "response"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/privacy/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero",
+            "variant": "light ground, serif h1",
+            "emphasis": "normal"
+          },
+          {
+            "type": "prose",
+            "variant": "reading column with the four data kinds as labelled groups",
+            "source": "data"
+          },
+          {
+            "type": "prose",
+            "source": "cookies"
+          },
+          {
+            "type": "prose",
+            "source": "rights"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/terms/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero",
+            "variant": "light ground, serif h1",
+            "emphasis": "normal"
+          },
+          {
+            "type": "prose",
+            "source": "use"
+          },
+          {
+            "type": "prose",
+            "source": "no-guarantee"
+          },
+          {
+            "type": "prose",
+            "source": "liability"
+          },
+          {
+            "type": "prose",
+            "source": "termination"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/refunds/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero",
+            "variant": "light ground, serif h1",
+            "emphasis": "normal"
+          },
+          {
+            "type": "prose",
+            "source": "cancelling"
+          },
+          {
+            "type": "prose",
+            "source": "refunds"
+          },
+          {
+            "type": "prose",
+            "source": "first-month"
+          },
+          {
+            "type": "prose",
+            "source": "how-to-ask"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero",
+            "variant": "deep green field, serif headline and one sentence on the lef",
+            "emphasis": "lead"
+          },
+          {
+            "type": "tool",
+            "variant": "white letter card rising over the green field's bottom edge:",
+            "capability": "cover-letter-check",
+            "motion": "score strip and notes enter with a short rise and fade"
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "group",
+                "span": 5,
+                "children": [
+                  {
+                    "type": "steps",
+                    "variant": "four steps numbered plainly in text size, no ornament",
+                    "source": "how-it-works"
+                  }
+                ]
+              },
+              {
+                "type": "group",
+                "span": 7,
+                "children": [
+                  {
+                    "type": "cards",
+                    "variant": "five dimension rows, each with an amber margin tick at its l",
+                    "source": "what-we-check"
+                  },
+                  {
+                    "type": "media",
+                    "variant": "one wide photograph set below the rows as a quiet proof of t"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "group",
+                "span": 7,
+                "children": [
+                  {
+                    "type": "prose",
+                    "variant": "short closing lines on the reading column",
+                    "source": "closing"
+                  },
+                  {
+                    "type": "actions",
+                    "variant": "one green button 'Check my cover letter' linking back to #ch",
+                    "source": "closing"
+                  }
+                ]
+              },
+              {
+                "type": "group",
+                "span": 5,
+                "children": [
+                  {
+                    "type": "media",
+                    "variant": "a single upright photograph, cropped with a slight amber tic"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "faq",
+            "variant": "questions as margin-note pairs, question in serif, answer in"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    }
+  },
+  "capabilities": [
+    {
+      "id": "contact-message",
+      "title": "Contact form validation",
+      "summary": "Client-side checks on the contact form's fields before the platform's contact send delivers the message to the owner.",
+      "operation": "text-transform",
+      "params": {
+        "pipeline": [
+          "strip-html",
+          "count"
+        ],
+        "sourceInput": "message"
+      },
+      "execution": "client",
+      "privacy": "in-browser",
+      "privacyNote": "The message goes to the site owner's contact inbox; nothing else is collected.",
+      "inputs": [
+        {
+          "id": "message",
+          "kind": "text",
+          "label": "Your message",
+          "required": true
+        },
+        {
+          "id": "reply-email",
+          "kind": "text",
+          "label": "Your email",
+          "required": true
+        }
+      ],
+      "outputs": [
+        {
+          "kind": "value",
+          "label": "Field check result"
+        }
+      ],
+      "states": {
+        "idle": "Form empty, fields quiet",
+        "working": "Sending shown on the status line",
+        "success": "Status line confirms the message was sent",
+        "error": "Status line names the field to fix",
+        "empty": "Form empty"
+      },
+      "validation": [
+        {
+          "id": "message-not-empty",
+          "rule": "message longer than empty",
+          "message": "Write your message first."
+        }
+      ],
+      "limits": {
+        "notes": "No attachments; the message body only."
+      },
+      "telemetry": [
+        "contact-submit"
+      ]
+    }
+  ],
+  "toolSpecs": [
+    {
+      "id": "cover-letter-check",
+      "title": "Cover Letter Checker",
+      "jtbd": "Checks a pasted cover letter or job application email against a pasted target job description and returns a total score with itemized feedback on tone, structure, length, wording and keyword match, plus a before/after score on recheck.",
+      "inputs": [
+        {
+          "id": "letter",
+          "kind": "text",
+          "label": "Your cover letter or application email",
+          "placeholder": "Paste the letter you've written, subject line included if it's an email…",
+          "required": true,
+          "multiline": true
+        },
+        {
+          "id": "job-description",
+          "kind": "text",
+          "label": "The job description",
+          "placeholder": "Paste the full job advertisement here...",
+          "required": true,
+          "multiline": true,
+          "typical": {
+            "kind": "text",
+            "profile": "a full job posting of 150-600 words pasted from the careers page"
+          }
+        }
+      ],
+      "output": {
+        "label": "Score and itemized feedback",
+        "description": "A total score out of 100 with itemized margin notes on tone, structure, length, wording and keyword match, each naming the lines that lose points; re-running after edits shows the before/after score."
+      },
+      "acceptance": [
+        {
+          "id": "full-check",
+          "given": {
+            "letter": "Dear Hiring Manager, I am applying for the registered nurse position at Riverside Clinic. I have six years of patient care experience and led a team of four on night shifts. Thank you for your consideration. Sincerely, Dana Ruiz",
+            "job-description": "We are hiring a registered nurse for our day clinic. Requirements: active RN license, five years of patient care experience, IV administration, teamwork in a fast-paced clinic."
+          },
+          "expect": [
+            {
+              "kind": "non-empty"
+            },
+            {
+              "kind": "contains",
+              "value": "registered nurse"
+            }
+          ]
+        },
+        {
+          "id": "both-empty",
+          "given": {
+            "letter": "",
+            "job-description": ""
+          },
+          "expect": [
+            {
+              "kind": "contains",
+              "value": "Paste your cover letter"
+            }
+          ],
+          "expectedState": "error"
+        }
+      ],
+      "execution": "server",
+      "privacy": "upload-ephemeral",
+      "privacyNote": "Each check sends the pasted letter and job description to the site's server, which calls an AI provider for analysis; drafts are not stored after the check and are excluded from logs."
+    }
+  ],
+  "runtimeRequirements": {
+    "requiresCapability": true,
+    "requiredCapabilityOperations": [
+      "text-transform"
     ],
-    "execution": "server",
-    "privacy": "upload-ephemeral",
-    "privacyNote": "Each check sends the pasted letter and job description to the site's server, which calls an AI provider for analysis; drafts are not stored after the check and are excluded from logs."
-  }
-],
-  "runtimeRequirements": {"requiresCapability":true,"requiredCapabilityOperations":["text-transform"],"toolPromises":["Checks a pasted cover letter or job application email against a pasted target job description and returns a total score with itemized feedback on tone, structure, length, wording and keyword match, plus a before/after score on recheck."],"requiresAuth":true,"requiresBilling":false},
+    "toolPromises": [
+      "Checks a pasted cover letter or job application email against a pasted target job description and returns a total score with itemized feedback on tone, structure, length, wording and keyword match, plus a before/after score on recheck."
+    ],
+    "requiresAuth": true,
+    "requiresBilling": false
+  },
   "publicSalesAllowed": false,
-  "freeFirstLaunch": {"reason":"no_domain","deferred":["own_domain","google_sign_in","live_payment_keys"]},
-  "runtimePrivacy": {"analytics":"aggregate","requiresConsent":false},
+  "runtimePrivacy": {
+    "analytics": "aggregate",
+    "requiresConsent": false
+  },
   "demandSelectionHash": "6c8d0a4647baf27234183f5d09c09e45e21455717be016b194e686cb00fa3e47",
   "assetPlan": [
-  {
-    "path": "/images/hero-applicant-desk.png",
-    "subject": "A dimmed wide desk scene: an open laptop with an application email on screen, hands at the keyboard, evening light",
-    "purpose": "",
-    "alt": "Hands typing a job application email on a laptop at a desk in the evening",
-    "source": "https://images.pexels.com/photos/6684798/pexels-photo-6684798.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
-    "sourcePage": "https://www.pexels.com/photo/close-up-photo-of-person-using-computer-laptop-6684798/",
-    "license": "pexels-license",
-    "attribution": "Kampus Production via Pexels",
-    "kind": "decorative",
-    "role": "hero-subject",
-    "route": "/",
-    "sectionId": null,
-    "recordKey": null,
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null,
-    "treatment": "Set full-bleed behind the green field under a 80% #0c2f24 scrim so the field keeps its colour and the headline reads; never beside the tool card",
-    "shape": "wide 16:9 band"
-  },
-  {
-    "path": "/images/how-it-works-paste.jpg",
-    "subject": "Close-up of hands typing text on a laptop keyboard in daylight",
-    "purpose": "",
-    "alt": "Hands typing on a laptop keyboard in daylight",
-    "source": "https://images.pexels.com/photos/17810854/pexels-photo-17810854.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
-    "sourcePage": "https://www.pexels.com/photo/hands-on-laptop-keyboard-17810854/",
-    "license": "pexels-license",
-    "attribution": "Israel Torres via Pexels",
-    "kind": "decorative",
-    "role": "section-media",
-    "route": "/",
-    "sectionId": "how-it-works",
-    "recordKey": null,
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null,
-    "treatment": "Set as a wide figure with rounded corners on the light ground, one amber tick at its left edge",
-    "shape": "wide 3:2 figure",
-    "caption": "The check starts from the draft you already wrote."
-  },
-  {
-    "path": "/images/what-we-check-recruiter.jpg",
-    "subject": "A recruiter's desk with printed applications and a pen, seen from above",
-    "purpose": "",
-    "alt": "A desk with printed job applications and a pen seen from above",
-    "source": "https://images.pexels.com/photos/5668858/pexels-photo-5668858.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
-    "sourcePage": "https://www.pexels.com/photo/woman-filling-job-application-form-in-office-with-boss-5668858/",
-    "license": "pexels-license",
-    "attribution": "Sora Shimazaki via Pexels",
-    "kind": "decorative",
-    "role": "section-media",
-    "route": "/",
-    "sectionId": "what-we-check",
-    "recordKey": null,
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null,
-    "treatment": "Set as a wide figure with rounded corners beside the dimension rows",
-    "shape": "wide 3:2 figure",
-    "caption": "What the checker scores is what a reader actually skims."
-  },
-  {
-    "path": "/images/closing-interview.jpg",
-    "subject": "A friendly handshake across an interview table in a bright office",
-    "purpose": "",
-    "alt": "A handshake across an interview table in a bright office",
-    "source": "https://images.pexels.com/photos/7979601/pexels-photo-7979601.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
-    "sourcePage": "https://www.pexels.com/photo/caucasian-and-african-american-people-handshaking-7979601/",
-    "license": "pexels-license",
-    "attribution": "Kindel Media via Pexels",
-    "kind": "decorative",
-    "role": "section-media",
-    "route": "/",
-    "sectionId": "closing",
-    "recordKey": null,
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null,
-    "treatment": "Upright figure with a slight amber tick edge, cropped close on the handshake",
-    "shape": "4:5 upright figure",
-    "caption": "A letter that reads well is what gets you in the room."
-  },
-  {
-    "path": "/images/contact-writing-note.jpg",
-    "subject": "A hand writing a short note on paper beside an open notebook on a wooden desk",
-    "purpose": "",
-    "alt": "A hand writing a short note on paper on a wooden desk",
-    "source": "https://images.pexels.com/photos/6779331/pexels-photo-6779331.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
-    "sourcePage": "https://www.pexels.com/photo/a-person-writing-on-a-small-notebook-6779331/",
-    "license": "pexels-license",
-    "attribution": "Artem Podrez via Pexels",
-    "kind": "decorative",
-    "role": "section-media",
-    "route": "/contact/",
-    "sectionId": "what-to-write",
-    "recordKey": null,
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null,
-    "treatment": "Small upright figure beside the message form, quiet on the light ground",
-    "shape": "4:5 upright figure",
-    "caption": "Tell us what you tried and what you expected."
-  },
-  {
-    "path": "/images/entities/plan-anon.svg",
-    "subject": "Checks without signing in",
-    "purpose": "",
-    "alt": "Checks without signing in",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "plan-anon",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/plan-quota.svg",
-    "subject": "Full AI checks a month",
-    "purpose": "",
-    "alt": "Full AI checks a month",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "plan-quota",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/plan-recheck.svg",
-    "subject": "Score movement on re-checks",
-    "purpose": "",
-    "alt": "Score movement on re-checks",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "plan-recheck",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/plan-intro.svg",
-    "subject": "First month price",
-    "purpose": "",
-    "alt": "First month price",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "plan-intro",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/plan-billing.svg",
-    "subject": "Billing",
-    "purpose": "",
-    "alt": "Billing",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "plan-billing",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  }
-],
+    {
+      "path": "/images/hero-applicant-desk.png",
+      "subject": "A dimmed wide desk scene: an open laptop with an application email on screen, hands at the keyboard, evening light",
+      "purpose": "",
+      "alt": "Hands typing a job application email on a laptop at a desk in the evening",
+      "source": "https://images.pexels.com/photos/6684798/pexels-photo-6684798.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "sourcePage": "https://www.pexels.com/photo/close-up-photo-of-person-using-computer-laptop-6684798/",
+      "license": "pexels-license",
+      "attribution": "Kampus Production via Pexels",
+      "kind": "decorative",
+      "role": "hero-subject",
+      "route": "/",
+      "sectionId": null,
+      "recordKey": null,
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null,
+      "treatment": "Set full-bleed behind the green field under a 80% #0c2f24 scrim so the field keeps its colour and the headline reads; never beside the tool card",
+      "shape": "wide 16:9 band"
+    },
+    {
+      "path": "/images/how-it-works-paste.jpg",
+      "subject": "Close-up of hands typing text on a laptop keyboard in daylight",
+      "purpose": "",
+      "alt": "Hands typing on a laptop keyboard in daylight",
+      "source": "https://images.pexels.com/photos/17810854/pexels-photo-17810854.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "sourcePage": "https://www.pexels.com/photo/hands-on-laptop-keyboard-17810854/",
+      "license": "pexels-license",
+      "attribution": "Israel Torres via Pexels",
+      "kind": "decorative",
+      "role": "section-media",
+      "route": "/",
+      "sectionId": "how-it-works",
+      "recordKey": null,
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null,
+      "treatment": "Set as a wide figure with rounded corners on the light ground, one amber tick at its left edge",
+      "shape": "wide 3:2 figure",
+      "caption": "The check starts from the draft you already wrote."
+    },
+    {
+      "path": "/images/what-we-check-recruiter.jpg",
+      "subject": "A recruiter's desk with printed applications and a pen, seen from above",
+      "purpose": "",
+      "alt": "A desk with printed job applications and a pen seen from above",
+      "source": "https://images.pexels.com/photos/5668858/pexels-photo-5668858.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "sourcePage": "https://www.pexels.com/photo/woman-filling-job-application-form-in-office-with-boss-5668858/",
+      "license": "pexels-license",
+      "attribution": "Sora Shimazaki via Pexels",
+      "kind": "decorative",
+      "role": "section-media",
+      "route": "/",
+      "sectionId": "what-we-check",
+      "recordKey": null,
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null,
+      "treatment": "Set as a wide figure with rounded corners beside the dimension rows",
+      "shape": "wide 3:2 figure",
+      "caption": "What the checker scores is what a reader actually skims."
+    },
+    {
+      "path": "/images/closing-interview.jpg",
+      "subject": "A friendly handshake across an interview table in a bright office",
+      "purpose": "",
+      "alt": "A handshake across an interview table in a bright office",
+      "source": "https://images.pexels.com/photos/7979601/pexels-photo-7979601.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "sourcePage": "https://www.pexels.com/photo/caucasian-and-african-american-people-handshaking-7979601/",
+      "license": "pexels-license",
+      "attribution": "Kindel Media via Pexels",
+      "kind": "decorative",
+      "role": "section-media",
+      "route": "/",
+      "sectionId": "closing",
+      "recordKey": null,
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null,
+      "treatment": "Upright figure with a slight amber tick edge, cropped close on the handshake",
+      "shape": "4:5 upright figure",
+      "caption": "A letter that reads well is what gets you in the room."
+    },
+    {
+      "path": "/images/contact-writing-note.jpg",
+      "subject": "A hand writing a short note on paper beside an open notebook on a wooden desk",
+      "purpose": "",
+      "alt": "A hand writing a short note on paper on a wooden desk",
+      "source": "https://images.pexels.com/photos/6779331/pexels-photo-6779331.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "sourcePage": "https://www.pexels.com/photo/a-person-writing-on-a-small-notebook-6779331/",
+      "license": "pexels-license",
+      "attribution": "Artem Podrez via Pexels",
+      "kind": "decorative",
+      "role": "section-media",
+      "route": "/contact/",
+      "sectionId": "what-to-write",
+      "recordKey": null,
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null,
+      "treatment": "Small upright figure beside the message form, quiet on the light ground",
+      "shape": "4:5 upright figure",
+      "caption": "Tell us what you tried and what you expected."
+    },
+    {
+      "path": "/images/entities/plan-anon.svg",
+      "subject": "Checks without signing in",
+      "purpose": "",
+      "alt": "Checks without signing in",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "plan-anon",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/plan-quota.svg",
+      "subject": "Full AI checks a month",
+      "purpose": "",
+      "alt": "Full AI checks a month",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "plan-quota",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/plan-recheck.svg",
+      "subject": "Score movement on re-checks",
+      "purpose": "",
+      "alt": "Score movement on re-checks",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "plan-recheck",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/plan-intro.svg",
+      "subject": "First month price",
+      "purpose": "",
+      "alt": "First month price",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "plan-intro",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/plan-billing.svg",
+      "subject": "Billing",
+      "purpose": "",
+      "alt": "Billing",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "plan-billing",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    }
+  ],
   "recipeCss": ":root{--background:#eef4f0;--surface:#ffffff;--text:#142a22;--accent:#0f6b4f;--accent-ink:#ffffff;--secondary:#e8a13a;--field:#0c2f24;--quiet:#4a6156;--radius-card:12px;--radius-control:8px;--space-1:8px;--space-2:16px;--space-3:24px;--space-4:40px;--space-5:64px;--space-6:96px;--container:1200px;--measure:72ch;}html{background:var(--background);color:var(--text);font-family:'Public Sans','Segoe UI',sans-serif;font-size:17px;line-height:1.6;}body{margin:0;}h1,h2,h3{font-family:'Instrument Serif',Georgia,serif;font-weight:400;letter-spacing:-0.01em;line-height:1.15;text-wrap:balance;}h1{font-size:clamp(2.4rem,4.5vw,3.6rem);}h2{font-size:clamp(1.8rem,3vw,2.4rem);}h3{font-size:1.35rem;}p,li,figcaption{text-wrap:pretty;max-width:var(--measure);}a{color:var(--accent);text-decoration-thickness:1.5px;text-underline-offset:2px;}a:hover{color:#0a4f3a;}.tick{display:inline-block;width:4px;height:1.1em;background:var(--secondary);border-radius:2px;margin-right:12px;vertical-align:-0.15em;}.field-band{background:var(--field);color:#f2f7f4;}.card{background:var(--surface);border-radius:var(--radius-card);padding:var(--space-4);}.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 28px;border-radius:var(--radius-control);border:2px solid transparent;font-weight:600;cursor:pointer;transition:background-color 150ms cubic-bezier(0.3,0,0.2,1),color 150ms cubic-bezier(0.3,0,0.2,1);}.btn-primary{background:var(--accent);color:var(--accent-ink);}.btn-primary:hover{background:#0a5840;}.btn-primary:active{background:#084433;}.btn-primary[aria-disabled='true']{background:#9dc4b5;color:#f2f7f4;cursor:not-allowed;}.btn-outline{background:var(--surface);border-color:var(--accent);color:var(--accent);}.btn-outline:hover{background:#e2efe8;}.input,.textarea,.select{width:100%;background:var(--surface);color:var(--text);border:1.5px solid #9fb4aa;border-radius:var(--radius-control);padding:12px 14px;font:inherit;min-height:48px;}.textarea{min-height:140px;resize:vertical;}.input:focus-visible,.textarea:focus-visible,.select:focus-visible,.btn:focus-visible,a:focus-visible{outline:3px solid var(--secondary);outline-offset:2px;}.input:hover,.textarea:hover,.select:hover{border-color:var(--accent);}table{width:100%;border-collapse:collapse;background:var(--surface);border-radius:var(--radius-card);}th,td{padding:14px 16px;text-align:left;}th{font-weight:600;}@media (max-width:900px){.card{padding:var(--space-3);}th,td{padding:10px 12px;}}@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;}}",
   "qualityContractVersion": "site-factory-v2.1@2.1.0",
   "runtimeCapabilityTruth": {
-  "executableCapabilityIds": [
-    "contact-message",
-    "cover-letter-check"
+    "executableCapabilityIds": [
+      "contact-message",
+      "cover-letter-check"
+    ],
+    "authE2E": false,
+    "billingE2E": false,
+    "backendMode": "WORKER_REQUIRED"
+  },
+  "fontLinks": [
+    "https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;700&display=swap",
+    "https://fonts.googleapis.com/css2?family=Instrument+Serif&display=swap"
   ],
-  "authE2E": false,
-  "billingE2E": false,
-  "backendMode": "WORKER_REQUIRED"
-},
-  "fontLinks": ["https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;700&display=swap","https://fonts.googleapis.com/css2?family=Instrument+Serif&display=swap"],
   "ogImage": "/images/hero-applicant-desk.png",
   "brandLogo": "/brand/logo.svg",
   "footerGroups": [
-  {
-    "title": "Product",
-    "links": [
-      {
-        "label": "Check your letter",
-        "href": "/"
-      },
-      {
-        "label": "Pricing",
-        "href": "/pricing/"
-      }
-    ]
-  },
-  {
-    "title": "Support",
-    "links": [
-      {
-        "label": "Contact",
-        "href": "/contact/"
-      },
-      {
-        "label": "Refunds & Cancellation",
-        "href": "/refunds/"
-      }
-    ]
-  },
-  {
-    "title": "Legal",
-    "links": [
-      {
-        "label": "Privacy Policy",
-        "href": "/privacy/"
-      },
-      {
-        "label": "Terms of Service",
-        "href": "/terms/"
-      }
+    {
+      "title": "Product",
+      "links": [
+        {
+          "label": "Check your letter",
+          "href": "/"
+        },
+        {
+          "label": "Pricing",
+          "href": "/pricing/"
+        }
+      ]
+    },
+    {
+      "title": "Support",
+      "links": [
+        {
+          "label": "Contact",
+          "href": "/contact/"
+        },
+        {
+          "label": "Refunds & Cancellation",
+          "href": "/refunds/"
+        }
+      ]
+    },
+    {
+      "title": "Legal",
+      "links": [
+        {
+          "label": "Privacy Policy",
+          "href": "/privacy/"
+        },
+        {
+          "label": "Terms of Service",
+          "href": "/terms/"
+        }
+      ]
+    }
+  ],
+  "footerNote": "Scenario Writing Checker Email Cover Letter is an independent tool run by its owner. Scores are writing feedback measured against common recruiter expectations — not a guarantee of an interview, an ATS pass or an offer.",
+  "freeFirstLaunch": {
+    "reason": "no_domain",
+    "deferred": [
+      "own_domain",
+      "google_sign_in",
+      "live_payment_keys"
     ]
   }
-],
-  "footerNote": "Scenario Writing Checker Email Cover Letter is an independent tool run by its owner. Scores are writing feedback measured against common recruiter expectations — not a guarantee of an interview, an ATS pass or an offer."
 }

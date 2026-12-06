@@ -40,7 +40,22 @@ function tokenize(text: string): string[] {
 
 function keywordList(text: string): string[] {
   const counts = new Map<string, number>();
-  for (const w of tokenize(text)) counts.set(w, (counts.get(w) ?? 0) + 1);
+  const isKeyword = (w: string) => w.length > 2 && !STOPWORDS.has(w);
+  // Walk the raw word sequence: pairs must be truly adjacent in the posting,
+  // so a phrase like "registered nurse" is counted while junk pairs that only
+  // form after stopwords are dropped ("hiring registered", "license five").
+  const raw = text.toLowerCase().match(/[a-z][a-z'+-]*/g) ?? [];
+  for (const w of raw) if (isKeyword(w)) counts.set(w, (counts.get(w) ?? 0) + 1);
+  // The posting's own two-word phrases ("registered nurse", "patient care")
+  // are the terms a letter most needs to echo — weight them above singles so
+  // they always surface in the chips.
+  for (let i = 0; i + 1 < raw.length; i++) {
+    const a = raw[i];
+    const b = raw[i + 1];
+    if (!isKeyword(a) || !isKeyword(b)) continue;
+    const pair = `${a} ${b}`;
+    counts.set(pair, (counts.get(pair) ?? 0) + 3);
+  }
   return [...counts.entries()]
     .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))
     .slice(0, 12)
@@ -105,8 +120,9 @@ function runPrecheck(letter: string, job: string): Precheck {
 
   const keywords = keywordList(job);
   const letterTokens = new Set(tokenize(letter));
-  const matched = keywords.filter((k) => letterTokens.has(k));
-  const missing = keywords.filter((k) => !letterTokens.has(k));
+  const hasKeyword = (k: string) => (k.includes(" ") ? k.split(" ").every((w) => letterTokens.has(w)) : letterTokens.has(k));
+  const matched = keywords.filter(hasKeyword);
+  const missing = keywords.filter((k) => !hasKeyword(k));
   const coverage = keywords.length ? matched.length / keywords.length : 1;
   if (coverage < 0.3 && keywords.length >= 6) {
     findings.push({ title: "Letter doesn't speak the job's language", detail: "Few of the job description's key terms appear in your letter — mirror its words where they're true of you." });
@@ -130,6 +146,7 @@ export function CheckTool({ t }: CheckToolProps) {
   const [beforeScore, setBeforeScore] = useState<number | null>(null);
   const [error, setError] = useState("");
   const [quota, setQuota] = useState(false);
+  const [requested, setRequested] = useState(false);
   const resultRef = useRef<HTMLDivElement | null>(null);
   const attemptRef = useRef<string | null>(null);
   const statusRef = useRef<"idle" | "working" | "done" | "error">("idle");
@@ -138,27 +155,46 @@ export function CheckTool({ t }: CheckToolProps) {
   const ready = letter.trim().length > 0 && letter.length + job.length <= MAX_CHARS;
 
   const start = async () => {
+    const clearResult = () => {
+      setPrecheck(null);
+      setFull(null);
+      setBeforeScore(null);
+      setRequested(false);
+    };
     if (letter.trim().length === 0) {
       setError(t.errorEmptyLetter);
       setStatus("error");
       setQuota(false);
+      clearResult();
       document.getElementById("letter")?.focus();
+      return;
+    }
+    if (job.trim().length === 0) {
+      setError(t.errorEmptyJob);
+      setStatus("error");
+      setQuota(false);
+      clearResult();
+      document.getElementById("job-description")?.focus();
       return;
     }
     if (letter.length + job.length > MAX_CHARS) {
       setError(formatMessage(t.errorTooLong, { limit: MAX_CHARS.toLocaleString() }));
       setStatus("error");
       setQuota(false);
+      clearResult();
       return;
     }
     setError("");
     setQuota(false);
+    const previousScore = full?.score ?? precheck?.score ?? null;
     const firstAttempt = attemptRef.current === null;
     const attemptId = attemptRef.current ?? nextAttemptId();
     attemptRef.current = attemptId;
     track("task_start", firstAttempt ? { attempt_id: attemptId } : { attempt_id: attemptId, retry: true });
     if (precheck !== null) track("tool_job", { next: "retry", attempt_id: attemptId });
     setStatus("working");
+    setRequested(true);
+    setBeforeScore(previousScore);
     const pre = runPrecheck(letter, job);
     setPrecheck(pre);
     setProgress(5);
@@ -194,9 +230,8 @@ export function CheckTool({ t }: CheckToolProps) {
         return;
       }
       if (!res.ok) throw new Error(String(res.status));
-      const data = (await res.json()) as FullCheck;
-      if (full) setBeforeScore(full.score);
-      setFull(data);
+      const data = (await res.json()) as { result?: FullCheck | null };
+      setFull(data?.result ?? null);
       setStatus("done");
       setProgress(100);
       resultRef.current?.scrollIntoView({ behavior: "smooth", block: "nearest" });
@@ -212,9 +247,10 @@ export function CheckTool({ t }: CheckToolProps) {
 
   const scoreValue = full?.score ?? precheck?.score ?? null;
   const scoreSource = full ? t.fullTitle : precheck ? t.precheckTitle : "";
+  const surfaceState = scoreValue !== null ? "result" : error ? "validation_error" : undefined;
 
   return (
-    <section ref={rootRef} id="check" className="tool-card" aria-label={t.checkReady} data-capability="cover-letter-check" data-operation="text-transform">
+    <section ref={rootRef} id="check" className="tool-card" aria-label={t.checkReady} data-capability="cover-letter-check" data-operation="text-transform" data-state={surfaceState}>
       <div className="tool-field">
         <label htmlFor="letter">{t.toolLetterLabel}</label>
         <textarea
@@ -242,13 +278,18 @@ export function CheckTool({ t }: CheckToolProps) {
       <button
         ref={buttonRef}
         type="button"
+        data-jtbd-action="full-check"
         className={`btn btn-primary tool-primary${ready ? "" : " btn-not-ready"}`}
         aria-disabled={!ready ? "true" : undefined}
         onClick={start}
       >
         {status === "working" ? t.checkWorking : ready ? t.checkReady : t.checkNotReady}
       </button>
-      {error ? (
+      {error && scoreValue === null ? (
+        <div className="tool-result">
+          <p role="alert" className="tool-error">{error}</p>
+        </div>
+      ) : error ? (
         <p role="alert" className="tool-error">{error}</p>
       ) : null}
       {quota ? (
@@ -267,12 +308,26 @@ export function CheckTool({ t }: CheckToolProps) {
       ) : null}
       <div ref={resultRef} aria-live="polite">
         {scoreValue !== null ? (
-          <div className="tool-result" data-state="done">
+          <div className="tool-result" data-tool-output="cover-letter-check">
             <div className="tool-score">
-              <span className="tool-score-number">{scoreValue}</span>
-              <span className="tool-score-source">{scoreSource}</span>
               {beforeScore !== null ? (
-                <span className="tool-score-delta">{formatMessage(t.beforeAfter, { before: beforeScore, after: scoreValue })}</span>
+                <span className="tool-score-cell tool-score-before">
+                  <span className="tool-score-number">{beforeScore}</span>
+                  <span className="tool-score-source">{t.scoreBefore}</span>
+                </span>
+              ) : null}
+              <span className="tool-score-cell tool-score-after">
+                <span className="tool-score-number">{scoreValue}</span>
+                <span className="tool-score-source">{beforeScore !== null ? t.scoreAfter : scoreSource}</span>
+              </span>
+              {beforeScore !== null ? (
+                <span className="tool-score-delta">
+                  {formatMessage(t.beforeAfter, {
+                    before: beforeScore,
+                    after: scoreValue,
+                    delta: `${scoreValue - beforeScore < 0 ? "-" : "+"}${Math.abs(scoreValue - beforeScore)}`,
+                  })}
+                </span>
               ) : null}
             </div>
             <div className="score-bar" aria-hidden="true">
@@ -317,7 +372,7 @@ export function CheckTool({ t }: CheckToolProps) {
                     </li>
                   ))}
                 </ul>
-                <p className="tool-note">{t.precheckNote}</p>
+                <p className="tool-note">{requested ? t.precheckNoteSent : t.precheckNote}</p>
               </div>
             ) : null}
             {precheck && precheck.matched.length + precheck.missing.length > 0 ? (

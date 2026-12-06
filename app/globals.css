@@ -305,8 +305,12 @@
 .tool-result { margin-top: var(--space-group); }
 .tool-result-header { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; }
 .tool-result-header h3 { margin: 0; }
-.tool-score { display: flex; align-items: baseline; gap: 8px; }
+.tool-score { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; }
 .tool-score strong { font-size: 2.6rem; line-height: 1; font-weight: 700; }
+.tool-score-number { font-size: 2.6rem; line-height: 1; font-weight: 700; }
+.tool-score-cell { display: inline-flex; align-items: baseline; gap: 8px; }
+.tool-score-before .tool-score-number { font-size: 1.7rem; font-weight: 600; color: var(--text-muted); }
+.tool-score-delta { color: var(--text-muted); font-size: 0.95rem; font-weight: 500; }
 .score-bar {
   height: 10px;
   border-radius: 5px;
@@ -406,6 +410,15 @@
 }
 .price-coming p { margin: 0; }
 .price-compare-note { color: var(--text-muted); margin: 8px 0 var(--space-group); }
+.price-line { display: flex; align-items: baseline; gap: 10px; margin: 0; flex-wrap: wrap; }
+.price-cta-soon {
+  display: inline-block;
+  padding: 10px 18px;
+  border-radius: var(--radius-control);
+  background: var(--surface-alt);
+  color: var(--text-muted);
+  font-weight: 600;
+}
 
 /* ---------- Contact ---------- */
 

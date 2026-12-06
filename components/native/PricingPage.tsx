@@ -33,15 +33,32 @@ export function PricingPage({ content, config, path }: { content: PageContent; c
             {content.heroText ? <p className="ss-body"><InlineText text={content.heroText} /></p> : null}
             <div className="price-tiers">
               {plans.map((plan, i) => (
-                <div key={plan.title ?? i} className="price-tier">
+                <div key={plan.title ?? i} className={`price-tier${plan.featured ? " price-tier-featured" : ""}`}>
+                  {plan.badge ? <p className="price-badge">{plan.badge}</p> : null}
                   <h3>{plan.title}</h3>
+                  {plan.price ? (
+                    <p className="price-line">
+                      <span className="price-amount">{plan.price}</span>
+                      {plan.priceStrike ? <s className="price-strike">{plan.priceStrike}</s> : null}
+                    </p>
+                  ) : null}
+                  {plan.pricePer ? <p className="price-per">{plan.pricePer}</p> : null}
                   {plan.body ? <p><InlineText text={plan.body} /></p> : null}
+                  {plan.priceTerms ? <p className="price-terms">{plan.priceTerms}</p> : null}
+                  {plan.cta ? (
+                    <p className="price-cta">
+                      {plan.cta.soon || !plan.cta.href ? (
+                        <button type="button" className="btn price-cta-soon" disabled>{plan.cta.label}</button>
+                      ) : (
+                        <a className="btn btn-primary" href={plan.cta.href}>{plan.cta.label}</a>
+                      )}
+                    </p>
+                  ) : null}
                 </div>
               ))}
             </div>
             <div className="price-coming" role="status">
               <p>{t.proComingSoon}</p>
-              <a className="btn btn-primary" href="/">{content.ctas?.[0]?.label ?? "Start free"}</a>
             </div>
           </div>
         </section>
