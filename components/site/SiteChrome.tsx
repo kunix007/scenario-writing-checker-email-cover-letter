@@ -89,6 +89,7 @@ export function SiteFooter({ config }: { config: SiteConfig }) {
       </div>
       <div className="ss-container site-footer-smallprint">
         <span>© {new Date().getFullYear()} {config.title.split(" – ")[0]}</span>
+        <span className="site-footer-updated">{t.lastUpdated} <time dateTime="2026-11-28">28 November 2026</time></span>
         <a href="#top">{t.footerTop}</a>
       </div>
     </footer>

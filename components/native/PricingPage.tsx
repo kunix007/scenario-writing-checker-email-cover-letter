@@ -26,7 +26,7 @@ export function PricingPage({ content, config, path }: { content: PageContent; c
     <>
       <SiteHeader config={config} currentPath={path ?? "/pricing/"} />
       <main id="main">
-        <section className="ss-section">
+        <section className="ss-section" id="plans">
           <div className="ss-container">
             <h1>{content.h1 ?? content.title}</h1>
             {content.heroText ? <p className="ss-body"><InlineText text={content.heroText} /></p> : null}

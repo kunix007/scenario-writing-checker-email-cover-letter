@@ -469,6 +469,7 @@
 .ss-faq p { margin: 0; }
 .ss-closing { padding: var(--space-section) 0; }
 .ss-closing-inner {
+  margin: 0;
   display: grid;
   gap: var(--space-related);
   justify-items: start;
