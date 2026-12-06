@@ -82,7 +82,7 @@
 .skip-link {
   position: absolute;
   left: 8px;
-  top: -48px;
+  top: -60px; /* fully off-screen: the chip is ~51px tall, so -48 leaked 3px into view */
   z-index: 40;
   background: var(--surface);
   color: var(--accent);
