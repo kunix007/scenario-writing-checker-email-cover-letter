@@ -527,3 +527,8 @@ table + p, p + table { margin-top: var(--space-related); }
 .about-ctas { display: flex; flex-wrap: wrap; gap: 12px; margin: 0; }
 .about-findings { margin: 0 0 0; padding-left: 20px; }
 .about-findings li { margin-bottom: 8px; color: var(--text); }
+.about-page h1, .about-page h2, .about-page .ss-body, .about-figure { max-width: 62ch; }
+.about-figure { margin: 0 0 var(--space-group); }
+.about-figure img { display: block; width: 100%; height: auto; border-radius: var(--radius-control); }
+.about-report { margin: 0; }
+.about-report figcaption { margin-top: 12px; color: var(--text-muted); font-size: 0.9rem; max-width: 62ch; }

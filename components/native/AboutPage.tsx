@@ -4,7 +4,34 @@
 
 import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
 import { InlineText } from "@/components/site/InlineText";
-import type { PageContent, PageSection, SiteConfig } from "@/lib/content";
+import type { PageContent, PageImage, PageSection, SiteConfig } from "@/lib/content";
+import imageManifest from "@/lib/image-manifest.json";
+
+type ManifestEntry = { width: number; height: number; variants: { src: string; width: number; format: string }[] };
+const manifest = imageManifest as Record<string, ManifestEntry>;
+const PICTURE_SIZES = "(min-width: 760px) 660px, calc(100vw - 48px)";
+
+/** A section's photograph from the plan's asset manifest: avif/webp variants
+ *  with the original jpg as fallback, sized to the reading measure. */
+function SectionImage({ image }: { image: PageImage }) {
+  const entry = manifest[image.src];
+  if (!entry) return null;
+  const srcSet = (format: string) =>
+    entry.variants
+      .filter((variant) => variant.format === format)
+      .map((variant) => `${variant.src} ${variant.width}w`)
+      .join(", ");
+  return (
+    <figure className="about-figure">
+      <picture>
+        {srcSet("avif") ? <source type="image/avif" srcSet={srcSet("avif")} sizes={PICTURE_SIZES} /> : null}
+        {srcSet("webp") ? <source type="image/webp" srcSet={srcSet("webp")} sizes={PICTURE_SIZES} /> : null}
+        <img src={image.src} alt={image.alt} width={entry.width} height={entry.height} loading="lazy" decoding="async" />
+      </picture>
+      {image.caption ? <figcaption>{image.caption}</figcaption> : null}
+    </figure>
+  );
+}
 
 type SectionItem = NonNullable<PageSection["items"]>[number];
 
@@ -49,7 +76,7 @@ export function AboutPage({ content, config, path }: { content: PageContent; con
     <>
       <a className="skip-link" href="#main">Skip to main content</a>
       <SiteHeader config={config} currentPath={path ?? "/about/"} />
-      <main id="main">
+      <main id="main" className="about-page">
         <section className="ss-section" id="about">
           <div className="ss-container">
             <h1>{content.h1 ?? content.title}</h1>
@@ -78,7 +105,17 @@ export function AboutPage({ content, config, path }: { content: PageContent; con
                   <InlineText text={section.body} />
                 </p>
               ) : null}
-              {section.items?.length ? <SectionItems section={section} /> : null}
+              {section.image ? <SectionImage image={section.image} /> : null}
+              {section.items?.length ? (
+                section.id === "sample-report" ? (
+                  <figure className="about-report">
+                    <SectionItems section={section} />
+                    <figcaption>The checker&rsquo;s output on one draft: the first check, then the re-check after the fixes.</figcaption>
+                  </figure>
+                ) : (
+                  <SectionItems section={section} />
+                )
+              ) : null}
             </div>
           </section>
         ))}
