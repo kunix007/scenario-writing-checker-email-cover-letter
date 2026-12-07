@@ -16,6 +16,29 @@
   ],
   "sections": [
     {
+      "id": "why",
+      "title": "Who is behind Scenario Writing Checker",
+      "body": "Scenario Writing Checker is an independent, single-purpose tool: one checker for the letters and application emails job seekers already write. No generator, no template library, no suite to be upselled into. It rests on one belief — the draft you wrote is the thing worth checking, because it is the thing a hiring reader actually sees.",
+      "image": {
+        "src": "/images/hero-applicant-desk.png",
+        "alt": "A job applicant's desk seen from above: laptop, notebook and coffee while a cover letter takes shape."
+      },
+      "items": [
+        {
+          "title": "A check, not a generator",
+          "body": "The well-known tools in this space either write the letter for you behind a sign-up wall or review your resume instead. This one does neither: it reads the cover letter you wrote, because that is what the recruiter reads."
+        },
+        {
+          "title": "A score you can audit",
+          "body": "The checks and their weights are documented on this site, and a re-check shows the score before and after your fixes, so improvement is visible rather than claimed."
+        },
+        {
+          "title": "Honest about what a fix can do",
+          "body": "When a weak spot needs a different draft rather than a better sentence — the sample below has one — the report says so instead of nudging you to reword around it."
+        }
+      ]
+    },
+    {
       "id": "how-it-works",
       "title": "Three steps, one check",
       "body": "There's nothing to set up and nothing to learn. A check runs like this:",
@@ -91,7 +114,17 @@
     {
       "id": "who-its-for",
       "title": "Who it's for",
-      "body": "It's built for job seekers applying in the English market who send out many applications and want each one checked before it goes — the letter or email is written; the question is whether it will survive the reader. It is not for HR teams or recruiters screening candidates, not a resume builder, and not an exam or academic writing tool. If your job is writing the document from scratch, other tools do that; this one makes sure the one you wrote is worth sending. The effort is worth it, too: Jobscan's analysis of 12.4 million job applications found that including a cover letter increased interview rates by 3.8 times, so a letter worth sending is worth checking first ([their breakdown](https://www.jobscan.co/blog/should-you-include-cover-letter/))."
+      "body": "The checker has a clear idea of who it serves:",
+      "items": [
+        {
+          "title": "Built for job seekers",
+          "body": "People applying in the English market who write their own letters and send out many applications: the draft exists, and the question is whether it will survive the reader. The effort pays off, too — Jobscan's analysis of 12.4 million job applications found that including a cover letter increased interview rates by 3.8 times, so a letter worth sending is worth checking first ([their breakdown](https://www.jobscan.co/blog/should-you-include-cover-letter/))."
+        },
+        {
+          "title": "Not for everyone",
+          "body": "Not HR teams or recruiters screening candidates — it reads a letter the applicant wrote, not a candidate pipeline. Not a resume builder and not an exam or academic writing tool either: if your job is writing the document from scratch, other tools do that; this one makes sure the one you wrote is worth sending."
+        }
+      ]
     },
     {
       "id": "your-draft",
@@ -123,7 +156,7 @@
     },
     {
       "question": "How is this different from a cover letter generator or a resume checker?",
-      "answer": "A generator writes a letter for you from scratch; a resume checker reads your resume. This tool does neither — it reads the cover letter or application email you wrote and tells you what's weak in it against the specific job. That's also why its feedback quotes your own text instead of handing you a template."
+      "answer": "A generator writes the letter for you; a resume checker reads your resume. This checker reads the draft you wrote and scores it against the job you're targeting."
     },
     {
       "question": "Where is the scoring method documented?",
