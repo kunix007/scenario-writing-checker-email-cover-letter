@@ -464,7 +464,10 @@ async function handleContact(request, env) {
       email TEXT NOT NULL,
       message TEXT NOT NULL,
       created_at TEXT NOT NULL,
-      ip_hash TEXT
+      ip_hash TEXT,
+      msg_id TEXT,
+      path TEXT,
+      payload TEXT
     )`,
   );
   const day = dayKey();
@@ -474,12 +477,15 @@ async function handleContact(request, env) {
   }
   await runSql(
     env,
-    `INSERT INTO shipsite_contact_messages (name, email, message, created_at, ip_hash) VALUES (?, ?, ?, ?, ?)`,
+    `INSERT INTO shipsite_contact_messages (name, email, message, created_at, ip_hash, msg_id, path, payload) VALUES (?, ?, ?, ?, ?, ?, ?, ?)`,
     name || email,
     email,
     message,
     new Date().toISOString(),
     ipHash,
+    `msg_${crypto.randomUUID().replaceAll("-", "").slice(0, 16)}`,
+    "/contact/",
+    JSON.stringify({ name: name || email, email, message }),
   );
   return json({ ok: true, message: "Thanks — your message is with us and we read every one." });
 }

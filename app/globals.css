@@ -227,7 +227,7 @@
 .hero-inner {
   display: grid;
   grid-template-areas: "head tool" "lede tool";
-  grid-template-columns: minmax(min(320px, 100%), 5fr) minmax(0, 7fr);
+  grid-template-columns: minmax(min(320px, 100%), 4fr) minmax(0, 8fr);
   gap: var(--space-group);
   align-items: start;
 }
@@ -304,6 +304,29 @@
 }
 .tool-quota p { margin: 0 0 4px; }
 .tool-result { margin-top: var(--space-group); }
+@media (min-width: 1100px) {
+  #check.tool-card {
+    display: grid;
+    grid-template-columns: minmax(0, 8fr) minmax(0, 12fr);
+    column-gap: var(--space-4);
+    align-items: start;
+    padding: 28px;
+  }
+  #check .tool-inputs { min-width: 0; }
+  #check .tool-output { min-width: 0; }
+  #check .tool-result { margin-top: 0; }
+  /* Keep the whole loop on one 1440x900 screen: cap input heights, compact the result */
+  #check .tool-field { margin-bottom: 12px; }
+  #check .tool-field .textarea { height: 200px; min-height: 0; resize: vertical; }
+  #check .tool-field:last-of-type .textarea { height: 130px; }
+  #check .tool-findings li, #check .tool-keywords li { margin-bottom: 5px; font-size: 0.875rem; line-height: 1.4; }
+  #check .tool-findings, #check .tool-keywords { padding-left: 16px; margin-bottom: 12px; }
+  #check .tool-chips { gap: 5px; margin-bottom: 10px; }
+  #check .chip { padding: 3px 10px; font-size: 0.8rem; }
+  #check .tool-result h3 { font-size: 0.95rem; margin: 10px 0 6px; }
+  #check .tool-note { padding: 8px 12px; font-size: 0.875rem; }
+  #check .tool-summary p { font-size: 0.875rem; line-height: 1.4; }
+}
 .tool-result-header { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; }
 .tool-result-header h3 { margin: 0; }
 .tool-score { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; }

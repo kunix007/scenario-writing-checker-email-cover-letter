@@ -251,6 +251,7 @@ export function CheckTool({ t }: CheckToolProps) {
 
   return (
     <section ref={rootRef} id="check" className="tool-card" aria-label={t.checkReady} data-capability="cover-letter-check" data-operation="text-transform" data-state={surfaceState}>
+      <div className="tool-inputs">
       <div className="tool-field">
         <label htmlFor="letter">{t.toolLetterLabel}</label>
         <textarea
@@ -306,7 +307,8 @@ export function CheckTool({ t }: CheckToolProps) {
           </div>
         </div>
       ) : null}
-      <div ref={resultRef} aria-live="polite">
+      </div>
+      <div ref={resultRef} aria-live="polite" className="tool-output">
         {scoreValue !== null ? (
           <div className="tool-result" data-tool-output="cover-letter-check">
             <div className="tool-score">
