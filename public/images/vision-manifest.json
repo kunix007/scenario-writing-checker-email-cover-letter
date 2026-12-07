@@ -1,0 +1,147 @@
+{
+  "version": 1,
+  "updatedAt": "2026-12-05T23:12:20.905Z",
+  "assets": {
+    "/images/closing-interview.jpg": {
+      "path": "/images/closing-interview.jpg",
+      "width": 1880,
+      "height": 1253,
+      "orientation": "landscape",
+      "dominantColors": [],
+      "contentDescription": "Two people shaking hands over an office desk while one holds a document; a laptop and a jar of pens sit on the white desk.",
+      "subjectTags": [
+        "handshake",
+        "office",
+        "agreement",
+        "laptop",
+        "people",
+        "meeting"
+      ],
+      "composition": "full-scene",
+      "textDensity": "none",
+      "qualityScore": 84,
+      "suitableRoles": [
+        "hero-subject",
+        "section-media",
+        "gallery-media"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-12-05T23:12:20.905Z",
+      "sourceEtag": "0ef1b53e3bf7d910e576805d50ef624a"
+    },
+    "/images/contact-writing-note.jpg": {
+      "path": "/images/contact-writing-note.jpg",
+      "width": 731,
+      "height": 1300,
+      "orientation": "portrait",
+      "dominantColors": [],
+      "contentDescription": "A hand holding a gold pen writing on a spiral-bound notepad on a white desk, beside a cream travel cup, with a lamp and white cabinet in the background.",
+      "subjectTags": [
+        "writing",
+        "notebook",
+        "hand",
+        "pen",
+        "desk",
+        "minimal"
+      ],
+      "composition": "full-scene",
+      "textDensity": "none",
+      "qualityScore": 85,
+      "suitableRoles": [
+        "section-media",
+        "hero-subject",
+        "atmospheric-background",
+        "gallery-media"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-12-05T23:12:20.905Z",
+      "sourceEtag": "bb55c3f9d4cf42f70541ed61deee38c8"
+    },
+    "/images/hero-applicant-desk.png": {
+      "path": "/images/hero-applicant-desk.png",
+      "width": 1880,
+      "height": 1255,
+      "orientation": "landscape",
+      "dominantColors": [],
+      "contentDescription": "Close-up of a person's hands typing on a laptop keyboard in bright daylight, with another blurred person seated nearby in a well-lit indoor space.",
+      "subjectTags": [
+        "hands",
+        "laptop",
+        "typing",
+        "keyboard",
+        "indoor",
+        "daylight"
+      ],
+      "composition": "full-scene",
+      "textDensity": "none",
+      "qualityScore": 85,
+      "suitableRoles": [
+        "hero-subject",
+        "section-media",
+        "atmospheric-background"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-12-05T23:12:20.905Z",
+      "sourceEtag": "0b40fa3d0c9ce2121e344e439f9952cf"
+    },
+    "/images/how-it-works-paste.jpg": {
+      "path": "/images/how-it-works-paste.jpg",
+      "width": 1880,
+      "height": 1254,
+      "orientation": "landscape",
+      "dominantColors": [],
+      "contentDescription": "Close-up of hands in a white shirt typing on a laptop keyboard in a dimly lit room with a blurred background.",
+      "subjectTags": [
+        "hands",
+        "laptop",
+        "typing",
+        "keyboard",
+        "close-up"
+      ],
+      "composition": "full-scene",
+      "textDensity": "none",
+      "qualityScore": 78,
+      "suitableRoles": [
+        "section-media",
+        "atmospheric-background"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-12-05T23:12:20.905Z",
+      "sourceEtag": "f6e9f8c675e0f8b4334afc52d51973f1"
+    },
+    "/images/what-we-check-recruiter.jpg": {
+      "path": "/images/what-we-check-recruiter.jpg",
+      "width": 1880,
+      "height": 1253,
+      "orientation": "landscape",
+      "dominantColors": [],
+      "contentDescription": "A hand writing on paper on a wooden desk with a laptop, while a blurred man in a blue shirt sits across the table in an office.",
+      "subjectTags": [
+        "office",
+        "desk",
+        "writing",
+        "laptop",
+        "interview",
+        "people"
+      ],
+      "composition": "full-scene",
+      "textDensity": "none",
+      "qualityScore": 82,
+      "suitableRoles": [
+        "section-media",
+        "atmospheric-background"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-12-05T23:12:20.905Z",
+      "sourceEtag": "a85c2bc15f2d707ebd89d1a26599d2bd"
+    }
+  },
+  "vision": {
+    "lastVlmSuccessAt": "2026-12-05T23:12:20.905Z"
+  }
+}

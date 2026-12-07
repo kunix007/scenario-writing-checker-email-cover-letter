@@ -1,0 +1,16 @@
+{
+  "available": [
+    "/images/closing-interview.jpg",
+    "/images/contact-writing-note.jpg",
+    "/images/hero-applicant-desk.png",
+    "/images/how-it-works-paste.jpg",
+    "/images/vision-manifest.json",
+    "/images/what-we-check-recruiter.jpg",
+    "/images/entities/plan-anon.svg",
+    "/images/entities/plan-quota.svg",
+    "/images/entities/plan-recheck.svg",
+    "/images/entities/plan-intro.svg",
+    "/images/entities/plan-billing.svg"
+  ],
+  "missing": []
+}

@@ -1,0 +1,62 @@
+{
+  "title": "Privacy Policy",
+  "description": "What Scenario Writing Checker Email Cover Letter collects: your pasted draft, the job description, your sign-in email and a payment reference — and how each is handled.",
+  "h1": "Privacy Policy",
+  "heroText": "",
+  "ctas": [
+    {
+      "label": "Refunds",
+      "href": "/refunds/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "data",
+      "title": "What we collect and why",
+      "body": "Four kinds of data touch this site. Each has one purpose and one retention rule.",
+      "items": [
+        {
+          "title": "Your draft and the job description",
+          "body": "Sent to an AI provider for analysis only, and not stored after the check: the server keeps no copy and drafts are excluded from logs. They are never used to train AI models."
+        },
+        {
+          "title": "Your sign-in email",
+          "body": "Used for sign-in, free allowance accounting and account recovery. Kept until you delete your account; deletion removes it."
+        },
+        {
+          "title": "Payment reference",
+          "body": "Our payment provider returns an order reference for billing and reconciliation. Card numbers never touch this site. We keep the reference as long as bookkeeping and tax rules require."
+        },
+        {
+          "title": "Usage counts",
+          "body": "Cookieless, aggregate page and interaction counts with no device identifiers. This is not personal information and no profile is built from it."
+        }
+      ]
+    },
+    {
+      "id": "cookies",
+      "title": "Cookies",
+      "body": "Only strictly necessary session cookies are used when you sign in. There are no advertising or third-party analytics cookies. If that ever changes, a cookie policy and consent banner ship first."
+    },
+    {
+      "id": "rights",
+      "title": "Your rights, including California",
+      "body": "California residents have the right to know, delete, correct, and opt out of the sale or sharing of personal information. We do not sell or share personal information. To use any of these rights, write through the [contact form](/contact/). Third-party processors are the AI provider that analyzes drafts and the payment provider that handles subscriptions."
+    },
+    {
+      "id": "your-files",
+      "title": "Your Files",
+      "body": "Files processed in the cloud are used for that job only and deleted as soon as it finishes. Processing that runs on your device uploads no file. The site records only an anonymous summary of each job (such as its length, format and whether it succeeded), never a file's content or name."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Privacy Policy",
+    "publisher": {
+      "@type": "Organization",
+      "name": "Scenario Writing Checker Email Cover Letter"
+    }
+  }
+}

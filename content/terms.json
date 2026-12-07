@@ -1,0 +1,38 @@
+{
+  "title": "Terms of Service",
+  "description": "The terms for using Scenario Writing Checker Email Cover Letter: acceptable use, what the check feedback is and is not, liability and account termination.",
+  "h1": "Terms of Service",
+  "heroText": "",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "use",
+      "title": "Using the service",
+      "body": "Check letters you wrote and job descriptions you're actually applying to. Don't submit content you have no right to use, don't try to exceed the plan limits or disrupt the service, and don't resell access. We may suspend accounts that do."
+    },
+    {
+      "id": "no-guarantee",
+      "title": "What the feedback is",
+      "body": "Check results are AI-generated writing assistance, measured against common recruiter expectations for tone, structure, length, wording and keyword match. They are not a guarantee of an interview, an ATS pass, a hiring decision or any job outcome, and they are not human expert review."
+    },
+    {
+      "id": "liability",
+      "title": "Liability and availability",
+      "body": "The service is provided as is. To the fullest extent the law allows, our total liability for any claim connected to the service is limited to the amount you paid us in the twelve months before the claim. Nothing here limits liability that cannot be limited by law."
+    },
+    {
+      "id": "termination",
+      "title": "Ending your account",
+      "body": "You can stop using the service and delete your account at any time. We can suspend or terminate an account that breaks these terms. If a paid plan ends this way for a breach, see the [Refunds & Cancellation](/refunds/) conditions; data handling on termination is in the [Privacy Policy](/privacy/)."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Terms of Service",
+    "publisher": {
+      "@type": "Organization",
+      "name": "Scenario Writing Checker Email Cover Letter"
+    }
+  }
+}

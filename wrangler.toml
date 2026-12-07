@@ -1,0 +1,75 @@
+name = "shipsite-site-prj-02f2678e-904-scenario-writin"
+main = "worker.mjs"
+compatibility_date = "2026-07-01"
+compatibility_flags = ["nodejs_compat"]
+workers_dev = true
+
+[assets]
+directory = "dist"
+binding = "ASSETS"
+run_worker_first = true
+# An address the site does not have gets the built 404.html with status 404,
+# not an empty body (Mashup Maker's blank 404, 2026-11-24).
+not_found_handling = "404-page"
+
+[observability]
+enabled = true
+
+[version_metadata]
+binding = "CF_VERSION_METADATA"
+
+[vars]
+NEXT_PUBLIC_SITE_URL = "https://prj-02f2678e-904-scenario-writin.shipsite-preview.dev"
+SHIPSITE_ENVIRONMENT = "production"
+
+[env.preview]
+name = "shipsite-site-prj-02f2678e-904-scenario-writin-preview"
+workers_dev = true
+
+[env.preview.assets]
+directory = "dist"
+binding = "ASSETS"
+run_worker_first = true
+not_found_handling = "404-page"
+
+[env.preview.observability]
+enabled = true
+
+[env.preview.version_metadata]
+binding = "CF_VERSION_METADATA"
+
+[env.preview.vars]
+D1_DATABASE_NAME = "cover-letter-check-preview"
+NEXT_PUBLIC_SITE_URL = "https://prj-02f2678e-904-scenario-writin.shipsite-preview.dev"
+SHIPSITE_ENVIRONMENT = "preview"
+
+[[env.preview.d1_databases]]
+binding = "DB"
+database_name = "cover-letter-check-preview"
+database_id = "00c1d49e-6bbf-484a-9666-f6dc539cfd81"
+
+[env.production]
+name = "shipsite-site-prj-02f2678e-904-scenario-writin"
+workers_dev = true
+
+[env.production.assets]
+directory = "dist"
+binding = "ASSETS"
+run_worker_first = true
+not_found_handling = "404-page"
+
+[env.production.observability]
+enabled = true
+
+[env.production.version_metadata]
+binding = "CF_VERSION_METADATA"
+
+[env.production.vars]
+D1_DATABASE_NAME = "cover-letter-check-production"
+NEXT_PUBLIC_SITE_URL = "https://prj-02f2678e-904-scenario-writin.shipsite-preview.dev"
+SHIPSITE_ENVIRONMENT = "production"
+
+[[env.production.d1_databases]]
+binding = "DB"
+database_name = "cover-letter-check-production"
+database_id = "e2f8c7fa-baa1-446c-8a0c-a154bdeaa0d4"

@@ -1,0 +1,595 @@
+// The site's /api routes (backend-contract.md). worker.mjs dispatches
+// /api/* here before it serves the built pages.
+//
+// Letters and job descriptions are processed in the cloud for that one job
+// only: nothing a visitor pastes is ever written to D1, a log or a secret.
+
+const DAY_MS = 86400000;
+
+function json(data, status = 200, extraHeaders = {}) {
+  return new Response(JSON.stringify(data), {
+    status,
+    headers: { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store", ...extraHeaders },
+  });
+}
+
+function textResponse(body, status) {
+  return new Response(body, { status, headers: { "Content-Type": "text/plain; charset=utf-8", "Cache-Control": "no-store" } });
+}
+
+function dayKey(date = new Date()) {
+  return date.toISOString().slice(0, 10);
+}
+
+function monthKey(date = new Date()) {
+  return date.toISOString().slice(0, 7);
+}
+
+function cookies(request) {
+  const out = {};
+  const header = request.headers.get("Cookie");
+  if (!header) return out;
+  for (const part of header.split(";")) {
+    const i = part.indexOf("=");
+    if (i > 0) out[part.slice(0, i).trim()] = part.slice(i + 1).trim();
+  }
+  return out;
+}
+
+// A stable per-visitor fingerprint for the anonymous daily counter: a salted
+// hash of the connecting IP (Cloudflare-provided) plus the User-Agent. The
+// salt stays on the Worker, so the hash cannot be reversed into an address.
+async function visitorFingerprint(request, env) {
+  const ip = request.headers.get("CF-Connecting-IP") ?? request.headers.get("X-Forwarded-For") ?? "unknown";
+  const ua = request.headers.get("User-Agent") ?? "";
+  const salt = env.FINGERPRINT_SALT ?? "swc-visitor-salt";
+  const digest = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(`${salt}:${ip}:${ua}`));
+  return [...new Uint8Array(digest)].slice(0, 16).map((b) => b.toString(16).padStart(2, "0")).join("");
+}
+
+async function readJson(request) {
+  try {
+    const data = await request.json();
+    return data && typeof data === "object" ? data : null;
+  } catch {
+    return null;
+  }
+}
+
+async function firstRow(env, sql, ...params) {
+  const result = await env.DB.prepare(sql).bind(...params).first();
+  return result ?? null;
+}
+
+async function runSql(env, sql, ...params) {
+  return env.DB.prepare(sql).bind(...params).run();
+}
+
+// ---- who is calling ------------------------------------------------------
+
+async function signedInUser(env, request) {
+  const token = cookies(request).swc_session;
+  if (!token) return null;
+  const row = await firstRow(
+    env,
+    `SELECT u.id, u.google_sub, u.email, s.expires_at FROM sessions s JOIN users u ON u.id = s.user_id WHERE s.token = ?`,
+    token,
+  );
+  if (!row) return null;
+  if (row.expires_at < new Date().toISOString()) {
+    await runSql(env, `DELETE FROM sessions WHERE token = ?`, token);
+    return null;
+  }
+  return { id: row.id, googleSub: row.google_sub, email: row.email };
+}
+
+async function activeOrder(env, userId) {
+  const row = await firstRow(
+    env,
+    `SELECT tier, period_end FROM orders WHERE user_id = ? AND status = 'active' ORDER BY id DESC LIMIT 1`,
+    userId,
+  );
+  if (!row) return null;
+  if (row.period_end && row.period_end < new Date().toISOString()) {
+    await runSql(env, `UPDATE orders SET status = 'expired' WHERE user_id = ? AND status = 'active' AND period_end < ?`, userId, new Date().toISOString());
+    return null;
+  }
+  return row;
+}
+
+async function allowanceFor(env, user, order) {
+  const tier = !user ? "anonymous" : order ? "pro" : "free";
+  const planTier = tier === "pro" ? (order?.tier ?? "pro_monthly") : tier;
+  const plan = await firstRow(env, `SELECT allowance, billing_period FROM plans WHERE tier = ?`, planTier);
+  if (!plan) return { tier, allowance: 0, periodKey: tier === "anonymous" ? dayKey() : monthKey() };
+  return {
+    tier,
+    allowance: plan.allowance,
+    periodKey: plan.billing_period === "day" ? dayKey() : monthKey(),
+  };
+}
+
+// ---- /api/check ----------------------------------------------------------
+
+const MAX_CHARS = 15000;
+
+function extractJson(raw) {
+  const fenced = raw.match(/```(?:json)?\s*([\s\S]*?)```/);
+  const candidate = fenced ? fenced[1] : raw;
+  const start = candidate.indexOf("{");
+  const end = candidate.lastIndexOf("}");
+  if (start === -1 || end <= start) throw new Error("no_json_in_model_output");
+  return JSON.parse(candidate.slice(start, end + 1));
+}
+
+function normalizeVerdict(parsed) {
+  const dimsRaw = Array.isArray(parsed.dimensions) ? parsed.dimensions : [];
+  const dimensions = dimsRaw.slice(0, 6).map((d) => ({
+    dimension: String(d.dimension ?? d.name ?? "Section"),
+    score: Math.max(0, Math.min(10, Number(d.score ?? 0))),
+    notes: (Array.isArray(d.notes) ? d.notes : typeof d.note === "string" ? [d.note] : []).slice(0, 4).map(String),
+  }));
+  const overall = Number(parsed.score ?? parsed.overall_score ?? 0);
+  const score = Math.max(0, Math.min(100, Math.round(overall)));
+  return {
+    score,
+    verdict: String(parsed.verdict ?? (score >= 80 ? "strong" : score >= 60 ? "needs work" : "rewrite")),
+    summary: String(parsed.summary ?? "").slice(0, 1200),
+    dimensions,
+    keywords: (Array.isArray(parsed.keywords) ? parsed.keywords : []).slice(0, 8).map(String),
+  };
+}
+
+const SYSTEM_PROMPT = `You are a hiring manager and cover-letter reviewer. You get a cover letter and the job description it targets. Score the letter 0-100 and answer ONLY with a JSON object, no prose around it, shaped exactly like this:
+{"score": 0-100 integer, "verdict": "strong" | "needs work" | "rewrite", "summary": "2-3 sentences: the one thing to fix first", "dimensions": [{"dimension": "Length", "score": 0-10, "notes": ["specific, actionable note"]}, {"dimension": "Structure", ...}, {"dimension": "Tone", ...}, {"dimension": "Job keywords", ...}], "keywords": ["job-description keywords the letter is missing"]}
+Score Length on fit (a full page, neither a paragraph nor two pages), Structure on paragraph flow and a clear opening/closing, Tone on professionalism and specificity, Job keywords on how many concrete requirements from the job description the letter evidences. Notes must quote or point at the letter's own wording.`;
+
+async function callGemini(env, letter, jobDescription) {
+  const apiKey = env.LLM_API_KEY;
+  if (!apiKey) return { notConnected: true };
+  const model = env.LLM_MODEL ?? "gemini-2.0-flash";
+  const url = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`;
+  const response = await fetch(url, {
+    method: "POST",
+    headers: { "Content-Type": "application/json", "x-goog-api-key": apiKey },
+    body: JSON.stringify({
+      systemInstruction: { parts: [{ text: SYSTEM_PROMPT }] },
+      contents: [{ role: "user", parts: [{ text: `JOB DESCRIPTION:\n${jobDescription}\n\nCOVER LETTER:\n${letter}` }] }],
+      generationConfig: { temperature: 0.2, responseMimeType: "application/json" },
+    }),
+  });
+  if (!response.ok) {
+    const detail = await response.text();
+    throw new Error(`llm_status_${response.status}: ${detail.slice(0, 300)}`);
+  }
+  const data = await response.json();
+  const text = data?.candidates?.[0]?.content?.parts?.map((p) => p.text ?? "").join("") ?? "";
+  if (!text) throw new Error("empty_model_output");
+  return { verdict: normalizeVerdict(extractJson(text)) };
+}
+
+async function handleCheck(request, env) {
+  if (request.method !== "POST") return json({ error: "method_not_allowed" }, 405);
+  const body = await readJson(request);
+  const letter = typeof body?.letter === "string" ? body.letter.trim() : "";
+  const jobDescription = typeof body?.job_description === "string" ? body.job_description.trim() : "";
+  if (!letter) return json({ error: "empty_letter", message: "Paste your cover letter first — the checker scores the letter you give it." }, 400);
+  if (!jobDescription) return json({ error: "empty_job", message: "Add the job description so the checker can match the letter against it." }, 400);
+  if (letter.length > MAX_CHARS || jobDescription.length > MAX_CHARS) {
+    return json({ error: "too_long", message: `Each field holds up to ${MAX_CHARS.toLocaleString("en-US")} characters.` }, 413);
+  }
+
+  const user = await signedInUser(env, request);
+  const order = user ? await activeOrder(env, user.id) : null;
+  const allowance = await allowanceFor(env, user, order);
+  const scope = user ? "account" : "visitor";
+  const scopeId = user ? String(user.id) : await visitorFingerprint(request, env);
+  const usedRow = await firstRow(env, `SELECT count FROM usage_counts WHERE scope = ? AND scope_id = ? AND period_key = ?`, scope, scopeId, allowance.periodKey);
+  const used = usedRow?.count ?? 0;
+  if (used >= allowance.allowance) {
+    return json(
+      {
+        error: "quota_exceeded",
+        tier: allowance.tier,
+        allowance: allowance.allowance,
+        period: allowance.periodKey,
+        used,
+        remaining: 0,
+        message: allowance.tier === "anonymous"
+          ? `You've used your ${allowance.allowance} free checks for today. Create a free account for ${await planAllowance(env, "free")} checks a month.`
+          : `You've used all ${allowance.allowance} checks on the ${allowance.tier} plan this ${allowance.periodKey.length === 7 ? "month" : "day"}.`,
+      },
+      429,
+    );
+  }
+
+  let result;
+  try {
+    const outcome = await callGemini(env, letter, jobDescription);
+    if (outcome.notConnected) {
+      return json({ error: "llm_not_connected", message: "The checker isn't connected to its scoring service yet — check back shortly." }, 503);
+    }
+    result = outcome.verdict;
+  } catch (error) {
+    console.error(`check_failed: ${error?.message ?? error}`);
+    return json({ error: "check_failed", message: "The checker couldn't score this letter — please try again in a moment." }, 502);
+  }
+
+  // The count moves only once the provider answered: a failed call costs
+  // the visitor nothing.
+  await runSql(
+    env,
+    `INSERT INTO usage_counts (scope, scope_id, period_key, count) VALUES (?, ?, ?, 1)
+     ON CONFLICT (scope, scope_id, period_key) DO UPDATE SET count = count + 1`,
+    scope,
+    scopeId,
+    allowance.periodKey,
+  );
+  return json({
+    ok: true,
+    tier: allowance.tier,
+    used: used + 1,
+    remaining: Math.max(0, allowance.allowance - used - 1),
+    result,
+  });
+}
+
+async function planAllowance(env, tier) {
+  const plan = await firstRow(env, `SELECT allowance FROM plans WHERE tier = ?`, tier);
+  return plan?.allowance ?? 0;
+}
+
+// ---- auth ----------------------------------------------------------------
+
+function googleConnected(env) {
+  return Boolean(env.GOOGLE_CLIENT_ID && env.GOOGLE_CLIENT_SECRET);
+}
+
+function newToken() {
+  return crypto.randomUUID().replace(/-/g, "") + crypto.randomUUID().replace(/-/g, "");
+}
+
+async function handleAuthConfig(env) {
+  if (!googleConnected(env)) {
+    return json({ error: "google_not_connected", sign_in_ready: false }, 503);
+  }
+  return json({ google_connected: true, sign_in_ready: true, auth_url: "/api/auth/google/start" });
+}
+
+async function handleAuthStart(request, env) {
+  if (!googleConnected(env)) return json({ error: "google_not_connected" }, 503);
+  const url = new URL(request.url);
+  const state = newToken();
+  const redirectUri = `${url.origin}/api/auth/google/callback`;
+  const auth = new URL("https://accounts.google.com/o/oauth2/v2/auth");
+  auth.searchParams.set("client_id", env.GOOGLE_CLIENT_ID);
+  auth.searchParams.set("redirect_uri", redirectUri);
+  auth.searchParams.set("response_type", "code");
+  auth.searchParams.set("scope", "openid email profile");
+  auth.searchParams.set("state", state);
+  auth.searchParams.set("prompt", "select_account");
+  return new Response(null, {
+    status: 302,
+    headers: {
+      Location: auth.toString(),
+      "Set-Cookie": `swc_oauth_state=${state}; Path=/api/auth/google/callback; HttpOnly; Secure; SameSite=Lax; Max-Age=600`,
+      "Cache-Control": "no-store",
+    },
+  });
+}
+
+function decodeIdToken(idToken) {
+  const part = idToken.split(".")[1];
+  if (!part) throw new Error("malformed_id_token");
+  const padded = part.replace(/-/g, "+").replace(/_/g, "/");
+  return JSON.parse(atob(padded + "=".repeat((4 - (padded.length % 4)) % 4)));
+}
+
+async function handleAuthCallback(request, env) {
+  if (!googleConnected(env)) return json({ error: "google_not_connected" }, 503);
+  const url = new URL(request.url);
+  const code = url.searchParams.get("code");
+  const state = url.searchParams.get("state");
+  const expectedState = cookies(request).swc_oauth_state;
+  if (!code || !state || state !== expectedState) {
+    return textResponse("Sign-in failed: the request didn't come from this site's sign-in button. Close this tab and try again.", 400);
+  }
+  const tokenResponse = await fetch("https://oauth2.googleapis.com/token", {
+    method: "POST",
+    headers: { "Content-Type": "application/x-www-form-urlencoded" },
+    body: new URLSearchParams({
+      code,
+      client_id: env.GOOGLE_CLIENT_ID,
+      client_secret: env.GOOGLE_CLIENT_SECRET,
+      redirect_uri: `${url.origin}/api/auth/google/callback`,
+      grant_type: "authorization_code",
+    }),
+  });
+  if (!tokenResponse.ok) return textResponse("Sign-in failed at Google's token endpoint. Please try again.", 502);
+  const tokens = await tokenResponse.json();
+  let profile;
+  try {
+    profile = decodeIdToken(tokens.id_token);
+  } catch {
+    return textResponse("Sign-in failed: Google's answer couldn't be read. Please try again.", 502);
+  }
+  const existing = await firstRow(env, `SELECT id FROM users WHERE google_sub = ?`, profile.sub);
+  let userId;
+  if (existing) {
+    userId = existing.id;
+    await runSql(env, `UPDATE users SET email = ? WHERE id = ?`, profile.email ?? null, userId);
+  } else {
+    const insert = await runSql(env, `INSERT INTO users (google_sub, email, created_at) VALUES (?, ?, ?)`, profile.sub, profile.email ?? null, new Date().toISOString());
+    userId = insert.meta.last_row_id;
+  }
+  const token = newToken();
+  const expires = new Date(Date.now() + 30 * DAY_MS).toISOString();
+  await runSql(env, `INSERT INTO sessions (token, user_id, expires_at) VALUES (?, ?, ?)`, token, userId, expires);
+  return new Response(null, {
+    status: 302,
+    headers: {
+      Location: "/",
+      "Set-Cookie": `swc_session=${token}; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=${30 * 86400}`,
+      "Cache-Control": "no-store",
+    },
+  });
+}
+
+async function handleMe(request, env) {
+  const user = await signedInUser(env, request);
+  const order = user ? await activeOrder(env, user.id) : null;
+  const allowance = await allowanceFor(env, user, order);
+  const scope = user ? "account" : "visitor";
+  const scopeId = user ? String(user.id) : await visitorFingerprint(request, env);
+  const usedRow = await firstRow(env, `SELECT count FROM usage_counts WHERE scope = ? AND scope_id = ? AND period_key = ?`, scope, scopeId, allowance.periodKey);
+  const used = usedRow?.count ?? 0;
+  return json({
+    user: user ? { email: user.email } : null,
+    tier: allowance.tier,
+    allowance: allowance.allowance,
+    period: allowance.tier === "anonymous" ? "day" : "month",
+    used,
+    remaining: Math.max(0, allowance.allowance - used),
+  });
+}
+
+async function handleLogout(request, env) {
+  const token = cookies(request).swc_session;
+  if (token) await runSql(env, `DELETE FROM sessions WHERE token = ?`, token);
+  return json(
+    { ok: true },
+    200,
+    { "Set-Cookie": "swc_session=; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=0" },
+  );
+}
+
+// ---- pay -----------------------------------------------------------------
+
+async function handlePayPlan(request, env) {
+  const me = await handleMe(request, env);
+  const meData = await me.json();
+  const plans = (await env.DB.prepare(`SELECT tier, allowance, billing_period, price_cents FROM plans`).all()).results ?? [];
+  return json({ ...meData, plans });
+}
+
+function paymentConnected(env) {
+  return Boolean(env.PAYMENT_API_KEY || env.PAYMENT_SECRET_KEY);
+}
+
+async function handlePayCheckout(request, env) {
+  if (!paymentConnected(env)) {
+    return json({ error: "payment_not_connected", message: "Paid plans aren't open yet — the checker is free to use while sign-up is prepared." }, 503);
+  }
+  return json({ error: "payment_not_connected" }, 503);
+}
+
+async function handlePayReturn(request) {
+  const url = new URL(request.url);
+  const order = url.searchParams.get("order");
+  if (!order) return textResponse("This return link is missing its order reference. Go back to the site and check your plan under Sign in.", 400);
+  return new Response(null, { status: 302, headers: { Location: "/", "Cache-Control": "no-store" } });
+}
+
+async function handlePayWebhook(request, env) {
+  const secret = env.PAYMENT_WEBHOOK_SECRET;
+  if (!secret) return json({ error: "payment_not_connected" }, 503);
+  const raw = await request.text();
+  const signature = request.headers.get("X-Webhook-Signature") ?? "";
+  const key = await crypto.subtle.importKey("raw", new TextEncoder().encode(secret), { name: "HMAC", hash: "SHA-256" }, false, ["sign"]);
+  const mac = await crypto.subtle.sign("HMAC", key, new TextEncoder().encode(raw));
+  const expected = [...new Uint8Array(mac)].map((b) => b.toString(16).padStart(2, "0")).join("");
+  if (signature !== expected) return json({ error: "invalid_signature" }, 401);
+  const event = JSON.parse(raw || "{}");
+  const type = String(event.type ?? "");
+  const orderId = String(event.order_id ?? event.id ?? "");
+  if (!orderId) return json({ error: "missing_order" }, 400);
+  const orderRow = await firstRow(env, `SELECT user_id FROM orders WHERE provider_ref = ?`, orderId);
+  const userId = orderRow?.user_id ?? Number(event.user_id ?? 0);
+  if (!userId) return json({ error: "unknown_order" }, 404);
+  const amountUsd = Number(event.amount_usd ?? 0);
+  if (type.includes("refund")) {
+    await runSql(env, `UPDATE orders SET status = 'refunded' WHERE provider_ref = ?`, orderId);
+    await runSql(
+      env,
+      `INSERT OR IGNORE INTO orders (user_id, provider_ref, tier, status, event_id) VALUES (?, ?, ?, 'refund_event', ?)`,
+      userId,
+      `${orderId}:refund:${event.event_id ?? ""}`,
+      String(event.tier ?? ""),
+      String(event.event_id ?? orderId),
+    );
+  } else if (type.includes("cancel")) {
+    await runSql(env, `UPDATE orders SET status = 'cancelled' WHERE provider_ref = ?`, orderId);
+  } else {
+    const periodEnd = new Date(Date.now() + 31 * DAY_MS).toISOString();
+    await runSql(
+      env,
+      `INSERT INTO orders (user_id, provider_ref, tier, status, period_end, event_id) VALUES (?, ?, ?, 'active', ?, ?)
+       ON CONFLICT (provider_ref) DO UPDATE SET status = 'active', period_end = ?, event_id = ?`,
+      userId,
+      orderId,
+      String(event.tier ?? "pro_monthly"),
+      periodEnd,
+      String(event.event_id ?? ""),
+      periodEnd,
+      String(event.event_id ?? ""),
+    );
+  }
+  return json({ ok: true });
+}
+
+async function handlePayPortal(request, env) {
+  if (!paymentConnected(env)) {
+    return json({ error: "payment_not_connected", message: "Plan management opens with paid plans." }, 503);
+  }
+  return json({ error: "payment_not_connected" }, 503);
+}
+
+// ---- contact -------------------------------------------------------------
+
+async function handleContact(request, env) {
+  if (request.method !== "POST") return json({ error: "method_not_allowed" }, 405);
+  const body = await readJson(request);
+  const name = typeof body?.name === "string" ? body.name.trim() : "";
+  const email = typeof body?.email === "string" ? body.email.trim() : "";
+  const message = typeof body?.message === "string" ? body.message.trim() : "";
+  if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return json({ error: "invalid_email", message: "Add a valid email so we can reply." }, 400);
+  if (message.length < 10) return json({ error: "empty_message", message: "Write your question — a sentence or two is enough." }, 400);
+  if (message.length > 5000) return json({ error: "too_long", message: "Please keep messages under 5,000 characters." }, 413);
+  const ipHash = await visitorFingerprint(request, env);
+  await runSql(
+    env,
+    `CREATE TABLE IF NOT EXISTS shipsite_contact_messages (
+      id INTEGER PRIMARY KEY AUTOINCREMENT,
+      name TEXT NOT NULL,
+      email TEXT NOT NULL,
+      message TEXT NOT NULL,
+      created_at TEXT NOT NULL,
+      ip_hash TEXT,
+      msg_id TEXT,
+      path TEXT,
+      payload TEXT
+    )`,
+  );
+  const day = dayKey();
+  const todayCount = await firstRow(env, `SELECT count(*) AS n FROM shipsite_contact_messages WHERE ip_hash = ? AND created_at >= ?`, ipHash, `${day}T00:00:00.000Z`);
+  if ((todayCount?.n ?? 0) >= 5) {
+    return json({ error: "rate_limited", message: "You've sent several messages today — email us again tomorrow, or keep it to one thread." }, 429);
+  }
+  await runSql(
+    env,
+    `INSERT INTO shipsite_contact_messages (name, email, message, created_at, ip_hash, msg_id, path, payload) VALUES (?, ?, ?, ?, ?, ?, ?, ?)`,
+    name || email,
+    email,
+    message,
+    new Date().toISOString(),
+    ipHash,
+    `msg_${crypto.randomUUID().replaceAll("-", "").slice(0, 16)}`,
+    "/contact/",
+    JSON.stringify({ name: name || email, email, message }),
+  );
+  return json({ ok: true, message: "Thanks — your message is with us and we read every one." });
+}
+
+// ---- site events ---------------------------------------------------------
+
+// Anonymous event log: page_view, task_start/task_complete/task_error,
+// paywall_shown, cta_click. No letter or job-description text is accepted —
+// props are kept to short scalar values.
+const EVENT_NAMES = new Set([
+  "page_view", "task_start", "task_complete", "task_error", "tool_job",
+  "price_view", "first_paid_use", "paywall_shown", "cta_click", "check_run",
+]);
+
+async function handleEvent(request, env) {
+  if (request.method !== "POST") return json({ error: "method_not_allowed" }, 405);
+  const body = await readJson(request);
+  const name = typeof body?.name === "string" ? body.name : "";
+  if (!EVENT_NAMES.has(name)) return json({ error: "unknown_event", message: "Unsupported event name." }, 400);
+  const path = typeof body?.path === "string" ? body.path.slice(0, 300) : null;
+  const props = body?.props && typeof body.props === "object" && !Array.isArray(body.props)
+    ? Object.fromEntries(
+        Object.entries(body.props)
+          .filter(([, v]) => typeof v === "string" || typeof v === "number" || typeof v === "boolean")
+          .slice(0, 20)
+          .map(([k, v]) => [k.slice(0, 60), typeof v === "string" ? v.slice(0, 200) : v]),
+      )
+    : {};
+  const sid = typeof body?.sid === "string" ? body.sid.slice(0, 64) : null;
+  const visit = typeof body?.visit === "string" ? body.visit.slice(0, 64) : null;
+  // Idempotent: a fresh local/dev D1 without the migration applied still works.
+  await runSql(
+    env,
+    `CREATE TABLE IF NOT EXISTS shipsite_events (
+      id TEXT PRIMARY KEY,
+      name TEXT NOT NULL,
+      path TEXT,
+      props_json TEXT,
+      sid TEXT,
+      visit TEXT,
+      occurred_at TEXT NOT NULL
+    )`,
+  );
+  await runSql(env, `CREATE INDEX IF NOT EXISTS idx_shipsite_events_name_time ON shipsite_events (name, occurred_at)`);
+  await runSql(env, `CREATE INDEX IF NOT EXISTS idx_shipsite_events_visit_time ON shipsite_events (visit, occurred_at)`);
+  await runSql(
+    env,
+    `INSERT INTO shipsite_events (id, name, path, props_json, sid, visit, occurred_at) VALUES (?, ?, ?, ?, ?, ?, ?)`,
+    crypto.randomUUID(),
+    name,
+    path,
+    JSON.stringify(props),
+    sid,
+    visit,
+    new Date().toISOString(),
+  );
+  // Keep the log to 90 days.
+  if (Math.random() < 0.02) {
+    const cutoff = new Date(Date.now() - 90 * DAY_MS).toISOString();
+    await runSql(env, `DELETE FROM shipsite_events WHERE occurred_at < ?`, cutoff);
+  }
+  return json({ ok: true });
+}
+
+// ---- dispatch ------------------------------------------------------------
+
+export async function handleApi(request, env) {
+  const url = new URL(request.url);
+  const path = url.pathname.replace(/\/+$/, "") || "/";
+  try {
+    switch (path) {
+      case "/api/check":
+        return await handleCheck(request, env);
+      case "/api/auth/config":
+        return await handleAuthConfig(env);
+      case "/api/auth/google/start":
+        return await handleAuthStart(request, env);
+      case "/api/auth/google/callback":
+        return await handleAuthCallback(request, env);
+      case "/api/auth/me":
+        return await handleMe(request, env);
+      case "/api/auth/logout":
+        return await handleLogout(request, env);
+      case "/api/pay/plan":
+        return await handlePayPlan(request, env);
+      case "/api/pay/checkout":
+        return await handlePayCheckout(request, env);
+      case "/api/pay/return":
+        return await handlePayReturn(request);
+      case "/api/pay/webhook":
+        return await handlePayWebhook(request, env);
+      case "/api/pay/portal":
+        return await handlePayPortal(request, env);
+      case "/api/_site/contact":
+        return await handleContact(request, env);
+      case "/api/_site/events":
+        return await handleEvent(request, env);
+      case "/api/pay/status":
+        return json({ keysBound: paymentConnected(env), mode: "test" });
+      default:
+        return json({ error: "not_found" }, 404);
+    }
+  } catch (error) {
+    console.error(`api_error ${path}: ${error?.stack ?? error}`);
+    return json({ error: "internal_error" }, 500);
+  }
+}

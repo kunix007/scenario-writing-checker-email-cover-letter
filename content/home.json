@@ -1,0 +1,148 @@
+{
+  "title": "Free Cover Letter Checker – Score Your Letter Before You Send",
+  "description": "Paste your cover letter and the job description. This free cover letter checker scores your letter, flags the weak lines, and shows your score climb when you re-check.",
+  "h1": "Free Scenario Writing Checker (Email/Cover Letter) — Score Your Draft Before You Send",
+  "heroText": "Paste your cover letter or application email and the job description. This free checker scores it out of 100 and shows which lines lose points — tone, structure, length, wording and keyword match.",
+  "ctas": [
+    {
+      "label": "Check my cover letter",
+      "href": "/",
+      "primary": true
+    },
+    {
+      "label": "See what Pro adds",
+      "href": "/pricing/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "how-it-works",
+      "title": "How the check works",
+      "body": "Paste your draft into the checker on this page — the cover letter or application email in the first box, the job description in the second. One button, [Check my letter], runs two checks.",
+      "items": [
+        {
+          "title": "The instant pre-check",
+          "body": "While the full analysis runs, the tool already shows a pre-check score with the concrete problems it can see in your text — a missing salutation, no closing ask, a letter far under or over the 250–400 word range, casual phrasing like “wanna”, filler claims like “team player” and “responsible for”, and repeated exclamation marks."
+        },
+        {
+          "title": "Keyword match",
+          "body": "It also measures how much of the job description's key vocabulary your letter actually mirrors, listed as matched and missing terms."
+        },
+        {
+          "title": "The full check",
+          "body": "Then the full check finishes: a 0–100 score drawn as a bar, a short summary of the letter's overall case, and per-dimension scores with notes for each."
+        },
+        {
+          "title": "Before and after",
+          "body": "Re-run the check after you edit and the tool shows your before-and-after scores side by side, so you can see whether a change actually helped. The two boxes together accept up to 15,000 characters — more than any realistic letter plus posting; paste more and the tool tells you before it starts."
+        }
+      ]
+    },
+    {
+      "id": "what-we-check",
+      "title": "What the checker looks at",
+      "body": "The score is built from the five things hiring managers skim for first. Structure: whether the letter opens with a salutation addressed to a reader and closes with a sign-off and an explicit ask. Length: roughly 250–400 words is the range letters get read in — shorter reads as thin, much longer gets skimmed. Tone and wording: chat language (“gonna”, “awesome”), hedge-and-claim filler (“hard worker”, “detail-oriented”, “passionate about”) and shouty punctuation each cost points, with a one-line suggestion for every finding rather than a vague warning. Keyword match: the checker pulls the job description's most frequent meaningful terms and checks which of them your letter uses, so a letter written for a different job shows up immediately. When the full AI check is connected, the same letter is also scored per dimension — tone, structure, length, wording and keyword match — each with specific notes you can act on. Every finding tells you what to do, not just what is wrong: a claim to replace with a result, a phrase to write out, a posting term to work in where it is true of you."
+    },
+    {
+      "id": "closing",
+      "title": "Fix it, then send it",
+      "body": "Scroll back to the checker, paste your latest draft, and check it again — the before-and-after score shows whether your edit moved the letter."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Is the cover letter checker free?",
+      "answer": "Yes. The pre-check runs in your browser and costs nothing, and the first full checks each day need no sign-up. If you keep checking past the daily free allowance, the tool tells you and asks you to come back tomorrow — the checker itself never hides behind a payment on this page."
+    },
+    {
+      "question": "What happens to the letter I paste?",
+      "answer": "The pre-check runs entirely in your browser — that text never leaves the page. For the full AI check the letter and job description are sent to this site's own Worker for that one job and are not stored afterward. Details are in the privacy policy."
+    },
+    {
+      "question": "Will a high score get me the job?",
+      "answer": "No checker can promise that. The score measures the things a first read judges: structure, length, tone, wording and how well the letter speaks the posting's language. A letter that scores well gives itself the best chance of being read closely; the content — your results and fit — still has to be yours."
+    },
+    {
+      "question": "What if a result looks wrong?",
+      "answer": "The pre-check runs on fixed rules you can verify by reading your own letter, and every finding names the exact phrase or structure it saw. The full check is an AI read, so treat its per-dimension notes as a strong second opinion, not a verdict: if a note misreads something, judge it against the posting and your own facts, and re-run after fixing what does hold."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "Scenario Writing Checker Email Cover Letter",
+        "applicationCategory": "BusinessApplication",
+        "operatingSystem": "Web",
+        "description": "Checks a pasted cover letter or job application email against a pasted target job description and returns a total score with itemized feedback on tone, structure, length, wording and keyword match, plus a before/after score on re-check.",
+        "offers": [
+          {
+            "@type": "Offer",
+            "name": "Free",
+            "price": "0",
+            "priceCurrency": "USD"
+          },
+          {
+            "@type": "Offer",
+            "name": "Pro",
+            "price": "9.00",
+            "priceCurrency": "USD",
+            "priceSpecification": {
+              "@type": "UnitPriceSpecification",
+              "price": "9.00",
+              "priceCurrency": "USD",
+              "billingDuration": 1,
+              "billingIncrement": 1,
+              "unitCode": "MON"
+            }
+          },
+          {
+            "@type": "Offer",
+            "name": "Pro annual",
+            "price": "90.00",
+            "priceCurrency": "USD"
+          }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Is the cover letter checker free?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "You get 2 full checks a day without an account; signing in with Google raises that to 60 a month, and Pro to 120 for $9 a month. Cancel anytime."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What happens to the letter I paste?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Your draft and the job description are sent to an AI provider for analysis and are not stored after the check."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Will a high score get me the job?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. The score is writing feedback measured against common recruiter expectations, not a guarantee of an interview, an ATS pass or an offer."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What if a result looks wrong?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Send it through the contact form: paste the letter you checked and the score you expected, and we'll look at it."
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

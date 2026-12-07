@@ -1,0 +1,189 @@
+{
+  "title": "Pricing – Cover Letter Checker Plans",
+  "description": "Start free, upgrade when you're applying in earnest. Free: instant pre-check and 60 AI checks a month. Pro: 120 checks, $1.95 for your first month, then $9 a month. Paid plans are coming soon.",
+  "h1": "Cover letter checker pricing",
+  "heroText": "",
+  "ctas": [
+    {
+      "label": "Start free",
+      "href": "/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "plans",
+      "title": "One checker, three plans",
+      "body": "Every check works the same way: paste your letter and the job description, get a score out of 100 with itemized feedback. Free covers a full application cycle; Pro is for people sending many applications a week.",
+      "items": [
+        {
+          "title": "Free",
+          "badge": "No card, no trial",
+          "price": "$0",
+          "pricePer": "free forever",
+          "body": "The full checker, free: instant pre-check on every run (structure, tone, length, filler phrases and keyword match against the job description), plus up to 60 full AI checks a month once you're signed in — nothing to cancel.",
+          "cta": { "label": "Start free", "href": "/" }
+        },
+        {
+          "title": "Pro",
+          "badge": "New-customer intro",
+          "price": "$1.95",
+          "priceStrike": "$9",
+          "pricePer": "first month, then $9/mo billed monthly",
+          "body": "For heavy senders: 120 full AI checks a month instead of 60, each one comparing your letter with the job description it targets. Everything in Free is included.",
+          "priceTerms": "The intro month is for new customers, once.",
+          "cta": { "label": "Coming soon", "soon": true }
+        },
+        {
+          "title": "Pro annual",
+          "badge": "Best value",
+          "featured": true,
+          "price": "$7.50",
+          "pricePer": "per month, billed $90 yearly — save 17%",
+          "body": "The same plan as monthly Pro at the year's rate: 120 full AI checks a month for a job search that will run longer than three months.",
+          "priceTerms": "Twelve months on monthly billing would cost $108.",
+          "cta": { "label": "Coming soon", "soon": true }
+        }
+      ]
+    },
+    {
+      "id": "comparison",
+      "title": "What separates the plans",
+      "body": "Everything else in Pro is in Free too; these rows are the differences.",
+      "table": {
+        "caption": "Free vs Pro",
+        "columns": [
+          "Free",
+          "Pro"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Checks without signing in",
+              "2 a day"
+            ],
+            "status": "working",
+            "recordKey": "plan-anon",
+            "observedAt": "2026-12-05T17:30:43.863Z"
+          },
+          {
+            "cells": [
+              "Full AI checks a month",
+              "60"
+            ],
+            "status": "working",
+            "recordKey": "plan-quota",
+            "observedAt": "2026-12-05T17:30:43.863Z"
+          },
+          {
+            "cells": [
+              "Score movement on re-checks",
+              "Score and issue list"
+            ],
+            "status": "working",
+            "recordKey": "plan-recheck",
+            "observedAt": "2026-12-05T17:30:43.863Z"
+          },
+          {
+            "cells": [
+              "First month price",
+              "—"
+            ],
+            "status": "working",
+            "recordKey": "plan-intro",
+            "observedAt": "2026-12-05T17:30:43.863Z"
+          },
+          {
+            "cells": [
+              "Billing",
+              "Free"
+            ],
+            "status": "working",
+            "recordKey": "plan-billing",
+            "observedAt": "2026-12-05T17:30:43.863Z"
+          }
+        ],
+        "lastCheckedAt": "2026-12-05T17:30:43.863Z"
+      }
+    },
+    {
+      "id": "guarantee",
+      "title": "If a check misleads you",
+      "body": "Tell us what the checker got wrong and we'll look at it — refunds follow our refunds policy.",
+      "items": []
+    }
+  ],
+  "faq": [
+    {
+      "question": "Can I cancel Pro?",
+      "answer": "Yes, month to month, from your account page — the plan runs to the end of the period you paid for and doesn't renew. Pro isn't open for sign-up yet, so there is nothing to cancel today."
+    },
+    {
+      "question": "What does the $1.95 first month renew at?",
+      "answer": "$9 a month. The $1.95 is a first-month price for new customers only; your card simply starts being charged $9 from the second month unless you switch to the $90 yearly plan or cancel."
+    },
+    {
+      "question": "How do I ask for a refund?",
+      "answer": "Use the form on our contact page with the email you paid from. Our refunds page explains what qualifies; first-month buyers are covered like any other subscriber."
+    },
+    {
+      "question": "What payment methods can I use?",
+      "answer": "Cards through our payment processor. Nothing is stored on our servers — the processor handles the card details, and your letters are never sent to it."
+    },
+    {
+      "question": "What do you do with my letter and payment details?",
+      "answer": "Your letter is checked and, in the free tier's cloud run, deleted when the job finishes. We never see your card details. The full policy is on our privacy page."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Product",
+        "name": "Scenario Writing Checker Email Cover Letter — Pro",
+        "description": "120 full AI cover letter checks a month against your target job description, with before/after scoring on re-checks.",
+        "brand": {
+          "@type": "Brand",
+          "name": "Scenario Writing Checker Email Cover Letter"
+        },
+        "offers": [
+          {
+            "@type": "Offer",
+            "name": "Pro",
+            "price": "9.00",
+            "priceCurrency": "USD",
+            "category": "subscription"
+          },
+          {
+            "@type": "Offer",
+            "name": "Pro annual",
+            "price": "90.00",
+            "priceCurrency": "USD",
+            "category": "subscription"
+          }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Can I cancel Pro?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes, anytime. You keep your plan until the end of the period you paid for."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What does the $1.95 first month renew at?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "$9 a month. The $1.95 price applies to a new customer's first month only."
+            }
+          }
+        ]
+      }
+    ]
+  }
+}
