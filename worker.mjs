@@ -102,6 +102,30 @@ export function permanentRedirectStatus(status) {
   return status === 307 ? 308 : status;
 }
 
+// - In production a workers.dev address moves to the site's own domain
+//   (NEXT_PUBLIC_SITE_URL): a version that answers 200 on workers.dev leaves
+//   a second, live copy of every page. Checked before the http->https
+//   redirect (a workers.dev request is already https) and before asset
+//   serving. The preview never redirects: this runs only with
+//   SHIPSITE_ENVIRONMENT=production, and only when the site's own URL is an
+//   https host other than workers.dev.
+export function productionHostRedirectFor(requestUrl, env) {
+  if (!env || env.SHIPSITE_ENVIRONMENT !== "production") return null;
+  let url;
+  try { url = new URL(requestUrl); } catch { return null; }
+  const host = url.hostname.toLowerCase();
+  if (host !== "workers.dev" && !host.endsWith(".workers.dev")) return null;
+  let target;
+  try { target = new URL(env.NEXT_PUBLIC_SITE_URL ?? ""); } catch { return null; }
+  if (target.protocol !== "https:") return null;
+  const targetHost = target.hostname.toLowerCase();
+  if (targetHost === host || targetHost === "workers.dev" || targetHost.endsWith(".workers.dev")) return null;
+  target.pathname = url.pathname;
+  target.search = url.search;
+  target.hash = "";
+  return target.toString();
+}
+
 // - Next's hashed build output (/_next/static/), and the platform files
 //   emit-static-assets.mjs names by their hash (/__shipsite/static/), never
 //   change under their name, yet they were served max-age=0, so every page
@@ -114,6 +138,11 @@ export function cacheControlFor(pathname, status) {
 
 export default {
   async fetch(request, env) {
+    // workers.dev -> production domain first: it must win over the
+    // http->https redirect (a workers.dev request is already https) and over
+    // asset serving, so no workers.dev URL ever answers 200 again.
+    const hostRedirectUrl = productionHostRedirectFor(request.url, env);
+    if (hostRedirectUrl) return new Response(null, { status: httpsRedirectStatus(request.method), headers: { Location: hostRedirectUrl, "Cache-Control": "public, max-age=3600" } });
     const secureUrl = httpsRedirectFor(request.url);
     if (secureUrl) return new Response(null, { status: httpsRedirectStatus(request.method), headers: { Location: secureUrl, "Cache-Control": "public, max-age=3600" } });
     const apiUrl = new URL(request.url);
