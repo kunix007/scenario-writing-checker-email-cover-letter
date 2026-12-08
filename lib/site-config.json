@@ -1088,6 +1088,8 @@
     }
   ],
   "footerNote": "Scenario Writing Checker Email Cover Letter is an independent tool run by its owner. Scores are writing feedback measured against common recruiter expectations — not a guarantee of an interview, an ATS pass or an offer.",
+  "contactEmail": "hello@letterfit.net",
+  "attribution": false,
   "freeFirstLaunch": {
     "reason": "no_domain",
     "deferred": [
@@ -1095,5 +1097,11 @@
       "google_sign_in",
       "live_payment_keys"
     ]
+  },
+  "analyticsTags": {
+    "plausible": {
+      "src": "https://plausible.shipsolo.io/js/script.js",
+      "domain": "letterfit.net"
+    }
   }
 }
