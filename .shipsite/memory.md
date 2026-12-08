@@ -20,6 +20,7 @@ _(none yet)_
 - 2026-12-06 · The tool's AI semantic check (POST /api/check → Gemini Flash) runs on the owner's LLM_API_KEY, which the owner has not added yet: the API answers 503 llm_not_connected and the page honestly says "AI check is not connecte — why: backend-contract.md missing_key_behavior; $SHIPSITE_SECRET_NAMES carries no LLM_API_KEY. Do not spend turns chasing the 503 console errors or a fallback line in verify_live: the fallback IS what visitors get until the owner adds the key. (from run_042eb7fa-021)
 
 ## Open issues
+- 2026-12-08 · Production release ver_8143575c-5cd went live on https://letterfit.net but was refused recording because the production Worker answered its workers.dev host with 200. Fixed in worker.mjs with productionHostRedirectFor (w — why: Owner request orq_ryrgi5e1va (bind the site to letterfit.net); QA re-proves it with a browser navigation of the workers.dev URL landing on letterfit.net. (from run_2bd7ba13-403)
 - 2026-12-06 · checks/verify-live.mjs's recheck step asserts only that the second score differs from the first ("score-moves"), never that the promised before/after display renders — it passes on exactly the defect it should catch — an — why: The tester (run_862953cd-617) found the check blind to step.s4.before-after; it must assert ≥2 score numbers / a before-after element, and record realInput truthfully. (from run_862953cd-617)
 
 ## Lessons
