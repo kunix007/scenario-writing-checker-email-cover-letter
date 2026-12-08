@@ -529,6 +529,14 @@ async function handleEvent(request, env) {
       occurred_at TEXT NOT NULL
     )`,
   );
+  // Schema migration: a database created before props was renamed to
+  // props_json still holds the legacy "props" column, and CREATE TABLE IF
+  // NOT EXISTS does nothing there. Rename the column once, then carry on.
+  const tableInfo = await env.DB.prepare(`SELECT name FROM pragma_table_info('shipsite_events')`).all();
+  const columns = (tableInfo?.results ?? []).map((col) => col.name);
+  if (columns.includes("props") && !columns.includes("props_json")) {
+    await runSql(env, `ALTER TABLE shipsite_events RENAME COLUMN props TO props_json`);
+  }
   await runSql(env, `CREATE INDEX IF NOT EXISTS idx_shipsite_events_name_time ON shipsite_events (name, occurred_at)`);
   await runSql(env, `CREATE INDEX IF NOT EXISTS idx_shipsite_events_visit_time ON shipsite_events (visit, occurred_at)`);
   await runSql(
