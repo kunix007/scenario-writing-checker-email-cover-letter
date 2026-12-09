@@ -195,12 +195,27 @@
       "navLabel": "About",
       "lastModified": "2026-12-06",
       "canonical": "/about/"
+    },
+    {
+      "path": "/email-checker/",
+      "contentKey": "email-checker",
+      "role": "tool_adjacent",
+      "title": "Job Application Email Checker – Free Pre-Send Check",
+      "description": "Check the email that accompanies your job application before you send it: subject line, greeting, tone and length. Free, no sign-in for a first check.",
+      "index": true,
+      "navLabel": "Email checker",
+      "lastModified": "2026-12-09",
+      "canonical": "/email-checker/"
     }
   ],
   "nav": [
     {
       "label": "Home",
       "href": "/"
+    },
+    {
+      "label": "Email checker",
+      "href": "/email-checker/"
     },
     {
       "label": "Pricing",
@@ -1055,6 +1070,10 @@
           "href": "/"
         },
         {
+          "label": "Email checker",
+          "href": "/email-checker/"
+        },
+        {
           "label": "Pricing",
           "href": "/pricing/"
         }
@@ -1091,9 +1110,8 @@
   "contactEmail": "hello@letterfit.net",
   "attribution": false,
   "freeFirstLaunch": {
-    "reason": "no_domain",
+    "reason": "accounts_missing",
     "deferred": [
-      "own_domain",
       "google_sign_in",
       "live_payment_keys"
     ]

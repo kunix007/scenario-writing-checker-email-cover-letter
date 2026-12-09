@@ -11,6 +11,8 @@ import { formatMessage } from "@/lib/ui-strings";
 import { nextAttemptId, track } from "@/lib/analytics";
 export type CheckToolProps = {
   t: UiStrings;
+  /** When false (the email preset), the check runs without a job description. */
+  requireJob?: boolean;
 };
 
 const MAX_CHARS = 15000;
@@ -135,7 +137,7 @@ function runPrecheck(letter: string, job: string): Precheck {
   return { score: Math.max(0, Math.min(100, score)), findings, matched, missing };
 }
 
-export function CheckTool({ t }: CheckToolProps) {
+export function CheckTool({ t, requireJob = true }: CheckToolProps) {
   const [letter, setLetter] = useState("");
   const [job, setJob] = useState("");
   const [status, setStatus] = useState<"idle" | "working" | "done" | "error">("idle");
@@ -170,11 +172,38 @@ export function CheckTool({ t }: CheckToolProps) {
       return;
     }
     if (job.trim().length === 0) {
-      setError(t.errorEmptyJob);
-      setStatus("error");
+      if (requireJob) {
+        setError(t.errorEmptyJob);
+        setStatus("error");
+        setQuota(false);
+        clearResult();
+        document.getElementById("job-description")?.focus();
+        return;
+      }
+      // The email preset: no job description pasted, so the instant pre-check
+      // runs alone in the browser and nothing is sent anywhere.
+      setError("");
       setQuota(false);
-      clearResult();
-      document.getElementById("job-description")?.focus();
+      const emailOnlyScore = full?.score ?? precheck?.score ?? null;
+      const firstOnly = attemptRef.current === null;
+      const onlyId = attemptRef.current ?? nextAttemptId();
+      attemptRef.current = onlyId;
+      track("task_start", firstOnly ? { attempt_id: onlyId } : { attempt_id: onlyId, retry: true });
+      if (precheck !== null) track("tool_job", { next: "retry", attempt_id: onlyId });
+      setBeforeScore(emailOnlyScore);
+      setPrecheck(runPrecheck(letter, ""));
+      setFull(null);
+      setStatus("working");
+      setProgress(40);
+      setStage(t.progressReading);
+      window.setTimeout(() => {
+        setProgress(100);
+        setStage("");
+        setStatus("done");
+        statusRef.current = "done";
+        track("task_complete", { attempt_id: onlyId, partial: true });
+        resultRef.current?.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      }, 800);
       return;
     }
     if (letter.length + job.length > MAX_CHARS) {
