@@ -1,0 +1,105 @@
+{
+  "title": "Job Application Email Checker – Free Pre-Send Check",
+  "description": "Check the email that accompanies your job application before you send it: subject line, greeting, tone and length. Free, no sign-in for a first check.",
+  "h1": "Job Application Email Checker",
+  "heroText": "The email that carries your application gets read before the attachment does. Check its subject line, greeting, length and tone here — free, no sign-in for a first check.",
+  "ctas": [
+    {
+      "label": "Check your email",
+      "href": "/email-checker/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "what-it-checks",
+      "title": "The same checker, preset for the email",
+      "body": "This page runs the site's existing checker with the settings for the email that accompanies a job application, so the feedback fits the format a recruiter actually sees first.",
+      "items": [
+        {
+          "title": "Subject line",
+          "body": "Whether it names the role, reads as an application, and avoids vagueness like \"Application\" on its own."
+        },
+        {
+          "title": "Greeting",
+          "body": "Whether you address a person where you can, and the greeting matches how formal the rest of the email is."
+        },
+        {
+          "title": "Length",
+          "body": "Whether the body is short enough to be read in an inbox and long enough to say why you're writing."
+        },
+        {
+          "title": "Tone",
+          "body": "Whether the register is professional without tipping into stiff or overly familiar."
+        }
+      ]
+    },
+    {
+      "id": "filler-and-tone",
+      "title": "Catches the wording you've stopped seeing",
+      "body": "After a few revisions you stop noticing your own filler. The check flags filler phrases and overly casual wording before a recruiter reads them, quoting the exact line so you can decide what to cut."
+    },
+    {
+      "id": "keyword-match",
+      "title": "How well the email matches the job",
+      "body": "Paste the job description alongside your email and the report shows how well your wording matches its keywords — the same match a screening step might look for. Without a job description you still get the subject line, greeting, length and tone feedback."
+    },
+    {
+      "id": "email-vs-letter",
+      "title": "What belongs in the email, what belongs in the letter",
+      "body": "The most common application-email mistake is writing the cover letter twice. Use this list to divide the work between the email body and the attached letter.",
+      "items": [
+        {
+          "title": "Email: subject and greeting",
+          "body": "The role in the subject line, a named greeting where possible, and nothing else above the first sentence."
+        },
+        {
+          "title": "Email: the reason you're writing",
+          "body": "Two or three sentences: the role, that your application is attached, and one line on why you fit. The email is a note that hands over the attachment."
+        },
+        {
+          "title": "Email: the sign-off",
+          "body": "Your name and a way to reach you. That's the whole close — no recap, no second pitch."
+        },
+        {
+          "title": "Letter: the full argument",
+          "body": "The detailed case for hiring you — evidence, examples, fit with the role — lives in the attached cover letter, not in the email body."
+        },
+        {
+          "title": "Letter: the tailored detail",
+          "body": "Role-specific language and keywords belong in the letter, where there's room to make the match properly instead of name-dropping them in the email."
+        }
+      ]
+    },
+    {
+      "id": "report",
+      "title": "What the report includes",
+      "body": "You get a score with per-item feedback, and each item quotes the text from your email it refers to. The problem is named at the exact line, so the fix is specific: rewrite that line, not the whole email."
+    },
+    {
+      "id": "free",
+      "title": "Free to start",
+      "body": "Your first check needs no sign-in. Paid tiers offer more checks for an active application season. If a check ever misleads you, tell us — refunds follow our [refunds policy](/refunds/)."
+    },
+    {
+      "id": "one-checker",
+      "title": "One checker, not a separate tool",
+      "body": "This is the same checker that scores cover letters on our home page, preset here for the email that carries them. Check the email on this page, then check the letter it attaches on the home page."
+    },
+    {
+      "id": "check-yours",
+      "title": "Check your email before it goes",
+      "body": "Paste your application email into the checker at the top of this page."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Will the checker rewrite the email for me?",
+      "answer": "No. It's a checker, not a generator: it shows you what to fix and quotes the line, and the rewriting stays with you."
+    },
+    {
+      "question": "What happens to my email after the check?",
+      "answer": "It's checked and, in the free tier's run, deleted when the job finishes."
+    }
+  ]
+}
