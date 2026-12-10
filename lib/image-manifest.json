@@ -123,6 +123,212 @@
       }
     ]
   },
+  "/images/pool-choosing-applicant.jpg": {
+    "width": 1920,
+    "height": 1280,
+    "variants": [
+      {
+        "src": "/images/derived/pool-choosing-applicant.w480.avif",
+        "width": 480,
+        "format": "avif"
+      },
+      {
+        "src": "/images/derived/pool-choosing-applicant.w960.avif",
+        "width": 960,
+        "format": "avif"
+      },
+      {
+        "src": "/images/derived/pool-choosing-applicant.w1440.avif",
+        "width": 1440,
+        "format": "avif"
+      },
+      {
+        "src": "/images/derived/pool-choosing-applicant.w480.webp",
+        "width": 480,
+        "format": "webp"
+      },
+      {
+        "src": "/images/derived/pool-choosing-applicant.w960.webp",
+        "width": 960,
+        "format": "webp"
+      },
+      {
+        "src": "/images/derived/pool-choosing-applicant.w1440.webp",
+        "width": 1440,
+        "format": "webp"
+      }
+    ]
+  },
+  "/images/pool-contract-signing-warm.jpg": {
+    "width": 1920,
+    "height": 1440,
+    "variants": [
+      {
+        "src": "/images/derived/pool-contract-signing-warm.w480.avif",
+        "width": 480,
+        "format": "avif"
+      },
+      {
+        "src": "/images/derived/pool-contract-signing-warm.w960.avif",
+        "width": 960,
+        "format": "avif"
+      },
+      {
+        "src": "/images/derived/pool-contract-signing-warm.w1440.avif",
+        "width": 1440,
+        "format": "avif"
+      },
+      {
+        "src": "/images/derived/pool-contract-signing-warm.w480.webp",
+        "width": 480,
+        "format": "webp"
+      },
+      {
+        "src": "/images/derived/pool-contract-signing-warm.w960.webp",
+        "width": 960,
+        "format": "webp"
+      },
+      {
+        "src": "/images/derived/pool-contract-signing-warm.w1440.webp",
+        "width": 1440,
+        "format": "webp"
+      }
+    ]
+  },
+  "/images/pool-job-training-office.jpg": {
+    "width": 1920,
+    "height": 1452,
+    "variants": [
+      {
+        "src": "/images/derived/pool-job-training-office.w480.avif",
+        "width": 480,
+        "format": "avif"
+      },
+      {
+        "src": "/images/derived/pool-job-training-office.w960.avif",
+        "width": 960,
+        "format": "avif"
+      },
+      {
+        "src": "/images/derived/pool-job-training-office.w1440.avif",
+        "width": 1440,
+        "format": "avif"
+      },
+      {
+        "src": "/images/derived/pool-job-training-office.w480.webp",
+        "width": 480,
+        "format": "webp"
+      },
+      {
+        "src": "/images/derived/pool-job-training-office.w960.webp",
+        "width": 960,
+        "format": "webp"
+      },
+      {
+        "src": "/images/derived/pool-job-training-office.w1440.webp",
+        "width": 1440,
+        "format": "webp"
+      }
+    ]
+  },
+  "/images/pool-resume-1909.jpg": {
+    "width": 1920,
+    "height": 1411,
+    "variants": [
+      {
+        "src": "/images/derived/pool-resume-1909.w480.avif",
+        "width": 480,
+        "format": "avif"
+      },
+      {
+        "src": "/images/derived/pool-resume-1909.w960.avif",
+        "width": 960,
+        "format": "avif"
+      },
+      {
+        "src": "/images/derived/pool-resume-1909.w1440.avif",
+        "width": 1440,
+        "format": "avif"
+      },
+      {
+        "src": "/images/derived/pool-resume-1909.w480.webp",
+        "width": 480,
+        "format": "webp"
+      },
+      {
+        "src": "/images/derived/pool-resume-1909.w960.webp",
+        "width": 960,
+        "format": "webp"
+      },
+      {
+        "src": "/images/derived/pool-resume-1909.w1440.webp",
+        "width": 1440,
+        "format": "webp"
+      }
+    ]
+  },
+  "/images/pool-signing-contract.jpg": {
+    "width": 1024,
+    "height": 768,
+    "variants": [
+      {
+        "src": "/images/derived/pool-signing-contract.w480.avif",
+        "width": 480,
+        "format": "avif"
+      },
+      {
+        "src": "/images/derived/pool-signing-contract.w960.avif",
+        "width": 960,
+        "format": "avif"
+      },
+      {
+        "src": "/images/derived/pool-signing-contract.w480.webp",
+        "width": 480,
+        "format": "webp"
+      },
+      {
+        "src": "/images/derived/pool-signing-contract.w960.webp",
+        "width": 960,
+        "format": "webp"
+      }
+    ]
+  },
+  "/images/pool-typewriter-olympia.jpg": {
+    "width": 1920,
+    "height": 1280,
+    "variants": [
+      {
+        "src": "/images/derived/pool-typewriter-olympia.w480.avif",
+        "width": 480,
+        "format": "avif"
+      },
+      {
+        "src": "/images/derived/pool-typewriter-olympia.w960.avif",
+        "width": 960,
+        "format": "avif"
+      },
+      {
+        "src": "/images/derived/pool-typewriter-olympia.w1440.avif",
+        "width": 1440,
+        "format": "avif"
+      },
+      {
+        "src": "/images/derived/pool-typewriter-olympia.w480.webp",
+        "width": 480,
+        "format": "webp"
+      },
+      {
+        "src": "/images/derived/pool-typewriter-olympia.w960.webp",
+        "width": 960,
+        "format": "webp"
+      },
+      {
+        "src": "/images/derived/pool-typewriter-olympia.w1440.webp",
+        "width": 1440,
+        "format": "webp"
+      }
+    ]
+  },
   "/images/what-we-check-recruiter.jpg": {
     "width": 1880,
     "height": 1253,

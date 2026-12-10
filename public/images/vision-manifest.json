@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-05T23:12:20.905Z",
+  "updatedAt": "2026-12-10T14:54:22.413Z",
   "assets": {
     "/images/closing-interview.jpg": {
       "path": "/images/closing-interview.jpg",
@@ -139,6 +139,169 @@
       "annotator": "vlm",
       "annotatedAt": "2026-12-05T23:12:20.905Z",
       "sourceEtag": "a85c2bc15f2d707ebd89d1a26599d2bd"
+    },
+    "/images/pool-choosing-applicant.jpg": {
+      "path": "/images/pool-choosing-applicant.jpg",
+      "width": 1920,
+      "height": 1280,
+      "orientation": "landscape",
+      "dominantColors": [],
+      "contentDescription": "Four printed candidate CV folders laid out on a table while an interviewer chooses among them.",
+      "subjectTags": [
+        "candidates",
+        "cv",
+        "shortlisting",
+        "recruiter",
+        "hiring",
+        "interview",
+        "resumes"
+      ],
+      "composition": "full-scene",
+      "textDensity": "none",
+      "qualityScore": 80,
+      "suitableRoles": [
+        "section-media",
+        "gallery-media"
+      ],
+      "usage": "pool",
+      "annotator": "human",
+      "annotatedAt": "2026-12-10T14:54:22.413Z",
+      "sourceEtag": "47cf9d7b28aa9892a987fe04f9f5b8ad"
+    },
+    "/images/pool-contract-signing-warm.jpg": {
+      "path": "/images/pool-contract-signing-warm.jpg",
+      "width": 1920,
+      "height": 1440,
+      "orientation": "landscape",
+      "dominantColors": [],
+      "contentDescription": "A warm-toned close view of hands signing a legal contract at a wooden desk.",
+      "subjectTags": [
+        "contract",
+        "signing",
+        "signature",
+        "documents",
+        "hands",
+        "agreement"
+      ],
+      "composition": "full-scene",
+      "textDensity": "none",
+      "qualityScore": 80,
+      "suitableRoles": [
+        "section-media",
+        "gallery-media"
+      ],
+      "usage": "pool",
+      "annotator": "human",
+      "annotatedAt": "2026-12-10T14:54:22.413Z",
+      "sourceEtag": "57a3f31ec65052bc9278aa20b0519007"
+    },
+    "/images/pool-typewriter-olympia.jpg": {
+      "path": "/images/pool-typewriter-olympia.jpg",
+      "width": 1920,
+      "height": 1280,
+      "orientation": "landscape",
+      "dominantColors": [],
+      "contentDescription": "A vintage Olympia Simplex typewriter on a desk, a period piece of writing hardware.",
+      "subjectTags": [
+        "typewriter",
+        "writing",
+        "vintage",
+        "desk",
+        "hardware",
+        "letter"
+      ],
+      "composition": "full-scene",
+      "textDensity": "none",
+      "qualityScore": 80,
+      "suitableRoles": [
+        "section-media",
+        "gallery-media"
+      ],
+      "usage": "pool",
+      "annotator": "human",
+      "annotatedAt": "2026-12-10T14:54:22.413Z",
+      "sourceEtag": "311192d18a44c63b63c1d97f5b70550c"
+    },
+    "/images/pool-job-training-office.jpg": {
+      "path": "/images/pool-job-training-office.jpg",
+      "width": 1920,
+      "height": 1452,
+      "orientation": "landscape",
+      "dominantColors": [],
+      "contentDescription": "An office job-training announcement session in New Orleans, 2012: people at desks in an office classroom.",
+      "subjectTags": [
+        "job training",
+        "office",
+        "workplace",
+        "people",
+        "announcement",
+        "careers"
+      ],
+      "composition": "full-scene",
+      "textDensity": "none",
+      "qualityScore": 80,
+      "suitableRoles": [
+        "section-media",
+        "gallery-media"
+      ],
+      "usage": "pool",
+      "annotator": "human",
+      "annotatedAt": "2026-12-10T14:54:22.413Z",
+      "sourceEtag": "61fe8b080e8951e938f2aa7947aa70dc"
+    },
+    "/images/pool-resume-1909.jpg": {
+      "path": "/images/pool-resume-1909.jpg",
+      "width": 1920,
+      "height": 1411,
+      "orientation": "landscape",
+      "dominantColors": [],
+      "contentDescription": "A printed resume from 1909 by a Springfield, Missouri high-school student — a period example of the job application document.",
+      "subjectTags": [
+        "resume",
+        "curriculum vitae",
+        "1909",
+        "typewritten",
+        "job application",
+        "vintage document"
+      ],
+      "composition": "full-scene",
+      "textDensity": "none",
+      "qualityScore": 80,
+      "suitableRoles": [
+        "section-media",
+        "gallery-media"
+      ],
+      "usage": "pool",
+      "annotator": "human",
+      "annotatedAt": "2026-12-10T14:54:22.413Z",
+      "sourceEtag": "e1ff78e514762e5d9da69de2fcdcc766"
+    },
+    "/images/pool-signing-contract.jpg": {
+      "path": "/images/pool-signing-contract.jpg",
+      "width": 1024,
+      "height": 768,
+      "orientation": "landscape",
+      "dominantColors": [],
+      "contentDescription": "A hand signing a contract with a pen over printed agreement pages.",
+      "subjectTags": [
+        "contract",
+        "signing",
+        "pen",
+        "agreement",
+        "documents",
+        "hands"
+      ],
+      "composition": "full-scene",
+      "textDensity": "none",
+      "qualityScore": 80,
+      "suitableRoles": [
+        "section-media",
+        "gallery-media"
+      ],
+      "usage": "pool",
+      "annotator": "human",
+      "annotatedAt": "2026-12-10T14:54:22.413Z",
+      "sourceEtag": "1e61bf11306d69b48c28f12f37b06dd7"
     }
   },
   "vision": {
