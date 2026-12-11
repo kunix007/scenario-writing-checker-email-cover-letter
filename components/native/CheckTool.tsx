@@ -255,6 +255,7 @@ export function CheckTool({ t, requireJob = true }: CheckToolProps) {
         setError(t.errorNotConnected);
         setStatus("done");
         setProgress(100);
+        track("task_error", { attempt_id: attemptId, reason: "not_connected" });
         resultRef.current?.scrollIntoView({ behavior: "smooth", block: "nearest" });
         return;
       }
@@ -263,12 +264,14 @@ export function CheckTool({ t, requireJob = true }: CheckToolProps) {
       setFull(data?.result ?? null);
       setStatus("done");
       setProgress(100);
+      track("task_complete", { attempt_id: attemptId, partial: false, score: data?.result?.score ?? null });
       resultRef.current?.scrollIntoView({ behavior: "smooth", block: "nearest" });
     } catch {
       ticks.forEach((tick) => window.clearTimeout(tick));
       setError(t.errorNetwork);
       setStatus("done");
       setProgress(100);
+      track("task_error", { attempt_id: attemptId, reason: "network_or_server_error" });
     }
   };
 
