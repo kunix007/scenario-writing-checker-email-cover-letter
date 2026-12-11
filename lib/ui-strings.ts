@@ -53,6 +53,19 @@ const primary = {
   limitTitle: "You've used your free full checks",
   limitUnit: "full checks",
   limitWorkaround: "You can keep running the instant pre-check in your browser as often as you like.",
+  limitFreeLabel: "Free plan",
+  limitPaidLabel: "Pro",
+
+  offerResultTitle: "Want the full AI review on this letter?",
+  offerBulletFullReview: "Every check runs the full AI review against your target job",
+  offerBulletChecks: "120 full checks a month",
+  offerBulletRecheck: "Re-check the same letter and watch your score move",
+  trustLead: "Cancel anytime · ",
+  trustRefundPolicy: "refunds follow our refunds policy",
+
+  waitTitle: "The free check is instant — Pro's full review is worth the short wait",
+  waitFreeLabel: "Free pre-check",
+  waitPaidLabel: "Pro full review",
 
   contactEmailLabel: "Your email, for the reply",
   contactMessageLabel: "Your message",
@@ -66,6 +79,7 @@ const primary = {
   lastUpdated: "Last updated",
 
   proComingSoon: "Pro sign-up opens soon — purchases aren't live on the site yet.",
+  ctaComingSoon: "Pro opens soon",
   priceCompareHeading: "Free and Pro, side by side",
 } satisfies Record<string, string>;
 

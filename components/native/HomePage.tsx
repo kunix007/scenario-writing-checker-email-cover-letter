@@ -23,7 +23,7 @@ export function HomePage({ content, config }: { content: PageContent; config: Si
             </div>
             {content.heroText ? <p className="hero-lede"><InlineText text={content.heroText} /></p> : null}
             <div className="hero-tool">
-              <CheckTool t={t} />
+              <CheckTool t={t} salesLive={config.publicSalesAllowed !== false} />
               {content.ctas && content.ctas[1] ? (
                 <p className="hero-aside-link">
                   <a href={content.ctas[1].href}>{content.ctas[1].label}</a>

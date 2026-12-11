@@ -24,7 +24,7 @@ export function EmailCheckerPage({ content, config }: { content: PageContent; co
             </div>
             {content.heroText ? <p className="hero-lede"><InlineText text={content.heroText} /></p> : null}
             <div className="hero-tool">
-              <CheckTool t={t} requireJob={false} />
+              <CheckTool t={t} requireJob={false} salesLive={config.publicSalesAllowed !== false} />
               {content.ctas?.[0] ? (
                 <p className="hero-aside-link">
                   <a href="#check">{content.ctas[0].label}</a>

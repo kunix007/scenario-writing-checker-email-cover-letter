@@ -9,10 +9,15 @@ import { useEffect, useRef, useState } from "react";
 import type { UiStrings } from "@/lib/ui-strings";
 import { formatMessage } from "@/lib/ui-strings";
 import { nextAttemptId, track } from "@/lib/analytics";
+import { PaywallMoments, OfferCard, LimitCard, WaitCompare } from "@/components/Paywall";
+import { ENTRY_OFFER, PLAN_LIMITS } from "@/lib/entry-offer";
 export type CheckToolProps = {
   t: UiStrings;
   /** When false (the email preset), the check runs without a job description. */
   requireJob?: boolean;
+  /** Are paid sales live? Fed from the site config's publicSalesAllowed by the mounting page.
+   * When false, the offer cards show a disabled coming-soon line instead of a checkout link. */
+  salesLive?: boolean;
 };
 
 const MAX_CHARS = 15000;
@@ -137,7 +142,7 @@ function runPrecheck(letter: string, job: string): Precheck {
   return { score: Math.max(0, Math.min(100, score)), findings, matched, missing };
 }
 
-export function CheckTool({ t, requireJob = true }: CheckToolProps) {
+export function CheckTool({ t, requireJob = true, salesLive = false }: CheckToolProps) {
   const [letter, setLetter] = useState("");
   const [job, setJob] = useState("");
   const [status, setStatus] = useState<"idle" | "working" | "done" | "error">("idle");
@@ -282,6 +287,7 @@ export function CheckTool({ t, requireJob = true }: CheckToolProps) {
   const surfaceState = scoreValue !== null ? "result" : error ? "validation_error" : undefined;
 
   return (
+    <PaywallMoments>
     <section ref={rootRef} id="check" className="tool-card" aria-label={t.checkReady} data-capability="cover-letter-check" data-operation="text-transform" data-state={surfaceState}>
       <div className="tool-inputs">
       <div className="tool-field">
@@ -326,10 +332,25 @@ export function CheckTool({ t, requireJob = true }: CheckToolProps) {
         <p role="alert" className="tool-error">{error}</p>
       ) : null}
       {quota ? (
-        <div className="tool-quota" role="status">
-          <p>{t.errorQuota}</p>
+        <>
+          <LimitCard
+            offer={ENTRY_OFFER}
+            title={t.limitTitle}
+            limit={PLAN_LIMITS}
+            freeLabel={t.limitFreeLabel}
+            paidLabel={t.limitPaidLabel}
+            formatValue={(value) => `${value} ${t.limitUnit}`}
+            salesLive={salesLive}
+            soonLabel={t.ctaComingSoon}
+            workaround={
+              <>
+                {t.trustLead}
+                <a href="/refunds/">{t.trustRefundPolicy}</a>
+              </>
+            }
+          />
           <p className="tool-note">{t.limitWorkaround}</p>
-        </div>
+        </>
       ) : null}
       {status === "working" ? (
         <div className="tool-progress">
@@ -337,6 +358,14 @@ export function CheckTool({ t, requireJob = true }: CheckToolProps) {
           <div role="progressbar" aria-valuenow={progress} aria-valuemin={0} aria-valuemax={100} className="score-bar">
             <span style={{ width: `${progress}%` }} />
           </div>
+          <WaitCompare
+            offer={ENTRY_OFFER}
+            title={t.waitTitle}
+            freeSeconds={null}
+            paidSeconds={null}
+            freeLabel={t.waitFreeLabel}
+            paidLabel={t.waitPaidLabel}
+          />
         </div>
       ) : null}
       </div>
@@ -431,7 +460,24 @@ export function CheckTool({ t, requireJob = true }: CheckToolProps) {
             ) : null}
           </div>
         ) : null}
+        {scoreValue !== null ? (
+          <OfferCard
+            moment="result"
+            offer={ENTRY_OFFER}
+            title={t.offerResultTitle}
+            bullets={[t.offerBulletFullReview, t.offerBulletChecks, t.offerBulletRecheck]}
+            salesLive={salesLive}
+            soonLabel={t.ctaComingSoon}
+            workaround={
+              <>
+                {t.trustLead}
+                <a href="/refunds/">{t.trustRefundPolicy}</a>
+              </>
+            }
+          />
+        ) : null}
       </div>
     </section>
+    </PaywallMoments>
   );
 }
