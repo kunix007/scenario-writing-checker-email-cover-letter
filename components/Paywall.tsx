@@ -169,6 +169,12 @@ const look = {
   terms: { margin: 0, fontSize: "0.875rem", color: "var(--text-muted, inherit)", textAlign: "center" },
   aside: { margin: 0, fontSize: "0.875rem", color: "var(--text-muted, inherit)" },
   facts: { margin: 0, display: "grid", gap: "8px" },
+  denseCard: { gap: "6px", padding: "12px 14px" },
+  denseTitle: { fontSize: "0.95rem" },
+  denseList: { gap: "2px", fontSize: "0.8rem" },
+  denseButton: { minHeight: "40px", padding: "8px 14px", fontSize: "1rem" },
+  denseTerms: { fontSize: "0.75rem" },
+  denseAside: { fontSize: "0.75rem" },
   fact: { display: "grid", gridTemplateColumns: "minmax(0, 1fr) auto", alignItems: "center", columnGap: "12px", rowGap: "4px" },
   factName: { margin: 0, fontWeight: 600 },
   factValue: { margin: 0, fontVariantNumeric: "tabular-nums", fontWeight: 700 },
@@ -189,25 +195,27 @@ function useTitleId(): string {
 
 type HeadingLevel = 2 | 3 | 4;
 
-function Title({ level, id, children }: { level: HeadingLevel; id: string; children: ReactNode }) {
+function Title({ level, id, dense = false, children }: { level: HeadingLevel; id: string; dense?: boolean; children: ReactNode }) {
   const Tag = (`h${level}` as "h2" | "h3" | "h4");
-  return <Tag id={id} style={look.title}>{children}</Tag>;
+  return <Tag id={id} style={dense ? { ...look.title, ...look.denseTitle } : look.title}>{children}</Tag>;
 }
 
-function Checkout({ moment, offer, marks, salesLive = true, soonLabel }: { moment: PaywallMoment; offer: PaywallOffer; marks: Marks; salesLive?: boolean; soonLabel?: string }) {
+function Checkout({ moment, offer, marks, salesLive = true, soonLabel, dense = false }: { moment: PaywallMoment; offer: PaywallOffer; marks: Marks; salesLive?: boolean; soonLabel?: string; dense?: boolean }) {
+  const buttonStyle = dense ? { ...look.button, ...look.denseButton } : look.button;
+  const termsStyle = dense ? { ...look.terms, ...look.denseTerms } : look.terms;
   if (!salesLive) {
     // Free-first launch: sales not live, so no checkout control and no link into /api/pay.
     return (
       <>
-        <button type="button" disabled style={{ ...look.button, cursor: "default" }}>{soonLabel ?? offer.button}</button>
-        {offer.terms ? <p style={look.terms}>{offer.terms}</p> : null}
+        <button type="button" disabled style={{ ...buttonStyle, cursor: "default" }}>{soonLabel ?? offer.button}</button>
+        {offer.terms ? <p style={termsStyle}>{offer.terms}</p> : null}
       </>
     );
   }
   return (
     <>
-      <a href={offer.href} {...ctaMarks(moment, offer, marks)} style={look.button}>{offer.button}</a>
-      {offer.terms ? <p style={look.terms}>{offer.terms}</p> : null}
+      <a href={offer.href} {...ctaMarks(moment, offer, marks)} style={buttonStyle}>{offer.button}</a>
+      {offer.terms ? <p style={termsStyle}>{offer.terms}</p> : null}
     </>
   );
 }
@@ -229,19 +237,21 @@ export type OfferCardProps = Marks & {
   /** The free path that still works (one secondary line). */
   workaround?: ReactNode | null;
   headingLevel?: HeadingLevel;
+  /** Compact type and spacing, for an offer set beside or under a tool result on one screen. */
+  dense?: boolean;
 };
 
-export function OfferCard({ moment = "result", offer, title, bullets, workaround, headingLevel = 3, salesLive = true, soonLabel, ...marks }: OfferCardProps) {
+export function OfferCard({ moment = "result", offer, title, bullets, workaround, headingLevel = 3, salesLive = true, soonLabel, dense = false, ...marks }: OfferCardProps) {
   const mine = useMomentSlot(moment, marks.experiment);
   const titleId = useTitleId();
   if (!mine || !offerIsShowable(offer) || !title.trim()) return null;
   const shown = bullets.map((line) => line.trim()).filter(Boolean).slice(0, 3);
   return (
-    <section aria-labelledby={titleId} {...cardMarks(moment, offer, marks)} style={look.card}>
-      <Title level={headingLevel} id={titleId}>{title}</Title>
-      {shown.length ? <ul style={look.list}>{shown.map((line) => <li key={line}>{line}</li>)}</ul> : null}
-      <Checkout moment={moment} offer={offer} marks={marks} salesLive={salesLive} soonLabel={soonLabel} />
-      {workaround ? <p style={look.aside}>{workaround}</p> : null}
+    <section aria-labelledby={titleId} {...cardMarks(moment, offer, marks)} style={dense ? { ...look.card, ...look.denseCard } : look.card}>
+      <Title level={headingLevel} id={titleId} dense={dense}>{title}</Title>
+      {shown.length ? <ul style={dense ? { ...look.list, ...look.denseList } : look.list}>{shown.map((line) => <li key={line}>{line}</li>)}</ul> : null}
+      <Checkout moment={moment} offer={offer} marks={marks} salesLive={salesLive} soonLabel={soonLabel} dense={dense} />
+      {workaround ? <p style={dense ? { ...look.aside, ...look.denseAside } : look.aside}>{workaround}</p> : null}
     </section>
   );
 }

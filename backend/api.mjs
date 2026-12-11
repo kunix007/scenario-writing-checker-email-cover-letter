@@ -147,7 +147,7 @@ Score Length on fit (a full page, neither a paragraph nor two pages), Structure 
 async function callGemini(env, letter, jobDescription) {
   const apiKey = env.LLM_API_KEY;
   if (!apiKey) return { notConnected: true };
-  const model = env.LLM_MODEL ?? "gemini-2.0-flash";
+  const model = env.LLM_MODEL ?? "gemini-2.5-flash";
   const url = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`;
   const response = await fetch(url, {
     method: "POST",

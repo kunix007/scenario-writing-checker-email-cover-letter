@@ -305,27 +305,41 @@
 .tool-quota p { margin: 0 0 4px; }
 .tool-result { margin-top: var(--space-group); }
 @media (min-width: 1100px) {
+  /* Widen the tool so inputs, result and offer share one 1440x900 screen (P4) */
+  .hero-inner { grid-template-columns: minmax(min(280px, 100%), 3fr) minmax(0, 9fr); }
   #check.tool-card {
     display: grid;
-    grid-template-columns: minmax(0, 8fr) minmax(0, 12fr);
+    grid-template-areas:
+      "inputs output"
+      "offer output";
+    grid-template-columns: minmax(0, 5fr) minmax(0, 12fr);
+    grid-template-rows: auto auto;
     column-gap: var(--space-4);
     align-items: start;
-    padding: 28px;
+    padding: 20px;
   }
-  #check .tool-inputs { min-width: 0; }
-  #check .tool-output { min-width: 0; }
+  #check .tool-inputs { grid-area: inputs; min-width: 0; }
+  #check .tool-output { grid-area: output; min-width: 0; }
+  #check .tool-offer { grid-area: offer; margin-top: 12px; min-width: 0; }
   #check .tool-result { margin-top: 0; }
   /* Keep the whole loop on one 1440x900 screen: cap input heights, compact the result */
-  #check .tool-field { margin-bottom: 12px; }
-  #check .tool-field .textarea { height: 200px; min-height: 0; resize: vertical; }
-  #check .tool-field:last-of-type .textarea { height: 130px; }
+  #check .tool-field { margin-bottom: 10px; }
+  #check .tool-field .textarea { height: 120px; min-height: 0; resize: vertical; }
+  #check .tool-field:last-of-type .textarea { height: 76px; }
   #check .tool-findings li, #check .tool-keywords li { margin-bottom: 5px; font-size: 0.875rem; line-height: 1.4; }
-  #check .tool-findings, #check .tool-keywords { padding-left: 16px; margin-bottom: 12px; }
+  #check .tool-findings, #check .tool-keywords { padding-left: 16px; margin-bottom: 10px; }
+  #check .tool-notes { margin-top: 8px; gap: 4px; }
+  #check .tool-notes li { font-size: 0.875rem; line-height: 1.4; }
   #check .tool-chips { gap: 5px; margin-bottom: 10px; }
   #check .chip { padding: 3px 10px; font-size: 0.8rem; }
-  #check .tool-result h3 { font-size: 0.95rem; margin: 10px 0 6px; }
-  #check .tool-note { padding: 8px 12px; font-size: 0.875rem; }
+  #check .tool-result h3 { font-size: 0.95rem; margin: 8px 0 5px; }
+  #check .tool-note { padding: 7px 12px; font-size: 0.875rem; }
+  #check .tool-summary { margin-top: 4px; }
   #check .tool-summary p { font-size: 0.875rem; line-height: 1.4; }
+  #check .score-bar { margin: 8px 0 4px; }
+  #check .tool-dimension-name, #check .tool-dimension-score { font-size: 0.875rem; }
+  /* An error line must not push the offer off the one screen (P4) */
+  #check .tool-error { margin-top: 8px; padding: 8px 12px; font-size: 0.875rem; line-height: 1.4; }
 }
 .tool-result-header { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; }
 .tool-result-header h3 { margin: 0; }
