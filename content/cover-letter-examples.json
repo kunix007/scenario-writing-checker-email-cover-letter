@@ -1,0 +1,165 @@
+{
+  "title": "Cover Letter Examples by Job — Annotated & Scored",
+  "description": "Cover letter examples for admin, sales, engineering, nursing and new grads — each annotated with the sentences that lose points, plus paste-your-own-letter scoring.",
+  "h1": "Cover letter examples — and what loses points in each one",
+  "heroText": "Five full sample letters, every one annotated from the checker's point of view: the exact sentences that cost points, why, and how to fix them. Then paste your own letter and score it against the job you're targeting.",
+  "ctas": [
+    {
+      "label": "Check your letter",
+      "href": "/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "skeleton",
+      "title": "The skeleton every good cover letter shares",
+      "body": "A cover letter isn't an essay or a second resume. It's a short argument that you understood the posting and can back it up. The checker scores every letter against the same six parts.",
+      "items": [
+        {
+          "title": "Salutation",
+          "body": "A real name if you can find one; \"Dear Hiring Manager\" if you can't. Generic openers like \"To Whom It May Concern\" read as form letters."
+        },
+        {
+          "title": "Opening",
+          "body": "The first sentence should show you read this specific posting — the role, the company, the problem you'd solve. \"I am writing to apply for\" spends your most-read line saying nothing."
+        },
+        {
+          "title": "Structure",
+          "body": "Three or four short paragraphs: why this job, proof you can do it, and a closing that asks for the interview. A hiring manager should be able to scan it in under a minute."
+        },
+        {
+          "title": "Professional tone",
+          "body": "Confident and concrete, not stiff and not gushing. Flattery (\"your innovative company\") and apologies (\"I may not have experience, but\") both read as weak."
+        },
+        {
+          "title": "Length discipline",
+          "body": "Short enough that nothing is skimmed. Every line has to earn its place — the checker flags the ones that don't."
+        },
+        {
+          "title": "Match to the job description",
+          "body": "The posting's own words for skills and responsibilities should appear naturally in your proof. A letter that never echoes the description reads as one sent to fifty employers."
+        }
+      ]
+    },
+    {
+      "id": "examples",
+      "title": "Cover letter examples by role",
+      "body": "Each sample below is a complete letter in the style a checker actually receives — good bones, with a few sentences that would cost points. The next section marks them.",
+      "items": [
+        {
+          "title": "Administrative assistant",
+          "body": "Dear Hiring Manager,\n\nI am writing to express my keen interest in the Administrative Assistant role. I am a hard-working, detail-oriented team player who always goes above and beyond.\n\nIn my current role at a dental office, I rebuilt the appointment reminder process and no-shows dropped noticeably within two months — the office manager can confirm the numbers.\n\nMy skills include Microsoft Office, scheduling, communication, and teamwork. I am passionate about delivering excellence and would be a great asset to your company.\n\nI look forward to hearing from you.\n\nSincerely,\nJordan Reyes"
+        },
+        {
+          "title": "Sales",
+          "body": "To Whom It May Concern,\n\nI have been in sales for several years and have consistently exceeded my targets. I am a results-driven professional with excellent communication skills and a proven track record.\n\nI would love the opportunity to bring my passion for sales to your innovative company, where I am confident I would thrive.\n\nPlease feel free to contact me at your earliest convenience."
+        },
+        {
+          "title": "Software engineer",
+          "body": "Dear Sir/Madam,\n\nI am applying for the Software Engineer position. I have a strong background in various programming languages and technologies.\n\nAt my last job, I led the migration of our checkout service to TypeScript, and checkout errors fell by a third over one quarter.\n\nI am a fast learner and a team player, and I am confident I could hit the ground running in this role."
+        },
+        {
+          "title": "Registered nurse",
+          "body": "Dear Hiring Manager,\n\nI am writing to apply for the Registered Nurse position at your facility. As a compassionate and caring nurse, patient care is my top priority and I always put my patients first.\n\nOn my 32-bed medical-surgical unit, I precepted new nurses through their first solo shifts and was asked to pilot our unit's new fall-prevention checklist.\n\nI would be honored to join your team and cannot wait to hear from you."
+        },
+        {
+          "title": "New graduate",
+          "body": "Dear Recruiter,\n\nAlthough I do not have direct experience in this field, I believe my coursework has prepared me well. I am a recent graduate with a strong academic background and excellent time-management skills.\n\nFor my senior capstone, I built a scheduling app that two campus departments adopted, and I presented it at the department's spring showcase.\n\nI may not have years of experience, but I make up for it with enthusiasm and a willingness to learn."
+        }
+      ]
+    },
+    {
+      "id": "losing-sentences",
+      "title": "The sentences that lose points, and why",
+      "body": "These are the lines the checker flags in each sample — quoted exactly, with the reason each one costs points.",
+      "items": [
+        {
+          "title": "Administrative assistant",
+          "body": "“I am writing to express my keen interest” — a wasted opening that never mentions the posting. “A hard-working, detail-oriented team player who always goes above and beyond” — four claims, no evidence; this is the filler the checker exists to catch. “I am passionate about delivering excellence and would be a great asset” — a claim no sentence before it supports."
+        },
+        {
+          "title": "Sales",
+          "body": "“To Whom It May Concern” — the wrongest salutation in the pile when most postings name a contact. “Several years” and “consistently exceeded my targets” — vague where numbers are expected; a sales letter without figures undercuts itself. “Your innovative company” — flattery the checker reads as padding, not research."
+        },
+        {
+          "title": "Software engineer",
+          "body": "“A strong background in various programming languages and technologies” — names nothing from the posting's stack, so it scores nothing on keyword match. “Fast learner and a team player” — stock adjectives that appear in every letter the manager received this week. The TypeScript paragraph is the one that earns its place — no change needed there."
+        },
+        {
+          "title": "Registered nurse",
+          "body": "“As a compassionate and caring nurse” — asserted rather than shown; the precepting sentence already proves it, so this one is redundant weight. “At your facility” — never names the unit or anything from the posting, so the letter reads as a blank to be filled with any hospital's name. “Cannot wait to hear from you” — over-eager closing that tips the tone past professional."
+        },
+        {
+          "title": "New graduate",
+          "body": "“Although I do not have direct experience” — opens with the apology instead of the capstone proof that follows it. “A strong academic background and excellent time-management skills” — vague claims where the capstone result would do the work. “I make up for it with enthusiasm and a willingness to learn” — the same apology again, paid in filler."
+        }
+      ]
+    },
+    {
+      "id": "before-after",
+      "title": "Before and after: the fixes",
+      "body": "One losing line from each letter, rewritten the way the checker's feedback suggests.",
+      "items": [
+        {
+          "title": "Administrative assistant",
+          "body": "Before: “I am writing to express my keen interest in the Administrative Assistant role.”\nAfter: “Your posting asks for someone who can own a busy front desk without supervision — that has been my actual job for three years.”"
+        },
+        {
+          "title": "Sales",
+          "body": "Before: “I have consistently exceeded my targets.”\nAfter: “I closed 118% of a $400K annual quota last year selling logistics software to mid-market accounts.”"
+        },
+        {
+          "title": "Software engineer",
+          "body": "Before: “I have a strong background in various programming languages and technologies.”\nAfter: “I work daily in TypeScript, React and Postgres — the exact stack in your posting.”"
+        },
+        {
+          "title": "Registered nurse",
+          "body": "Before: “I am writing to apply for the Registered Nurse position at your facility.”\nAfter: “Your med-surg posting calls for someone comfortable precepting new grads — that was half my year.”"
+        },
+        {
+          "title": "New graduate",
+          "body": "Before: “Although I do not have direct experience in this field, I believe my coursework has prepared me well.”\nAfter: “Two campus departments run on the scheduling app I built for my capstone — I'd like to build the same kind of thing for your team.”"
+        }
+      ]
+    },
+    {
+      "id": "common-mistakes",
+      "title": "The three mistakes behind most lost points",
+      "body": "Almost everything the checker flags across the samples above comes down to one of these.",
+      "items": [
+        {
+          "title": "Empty filler phrases",
+          "body": "\"Team player\", \"hard-working\", \"goes above and beyond\", \"proven track record\", \"passionate about excellence\", \"hit the ground running\". They're true of everyone who applies, so they distinguish no one — and they crowd out the one concrete sentence that would have."
+        },
+        {
+          "title": "Letters that are too long",
+          "body": "Padding shows up as restated claims, a skills list that repeats the resume, and closings that keep talking after the ask. Managers skim; whatever they skim past might as well not be there."
+        },
+        {
+          "title": "Missing or wrong salutations",
+          "body": "\"To Whom It May Concern\" and \"Dear Sir/Madam\" signal a mass-sent letter, and they're the easiest thing on the page to get right — most postings, company sites or LinkedIn pages name a contact."
+        }
+      ]
+    },
+    {
+      "id": "check-your-own",
+      "title": "Now check your own letter",
+      "body": "The annotations above are this site's checker run on samples. Point it at your own draft: paste your letter and the job description you're targeting, and you'll get a score out of 100 with itemized fixes — which sentences lose points, why, and how to rewrite them. The instant pre-check (structure, tone, length, filler phrases and keyword match) runs free with no sign-in; the scoring basis is published on our [methodology page](/methodology/), and the same engine powers our [job email checker](/email-checker/) if you're sending your application by email."
+    }
+  ],
+  "faq": [
+    {
+      "question": "How do I adapt one of these examples without copying it?",
+      "answer": "Borrow the skeleton, not the sentences. Keep the shape — specific opening, one concrete proof paragraph, a clean ask — and replace every claim with something only you can say: your real numbers, your real project, the actual words of your posting. Recycled sentences are exactly what checkers and hiring managers are both tuned to spot."
+    },
+    {
+      "question": "How long should a cover letter be?",
+      "answer": "One page, in three or four short paragraphs. If a paragraph's only job is restating something another paragraph already said, cut it — that's where most over-length letters lose their points."
+    },
+    {
+      "question": "What do hiring managers actually look for?",
+      "answer": "Three things, in the order they look: evidence you read their posting (not a letter that could go to anyone), one or two concrete results with numbers, and a structure they can scan in under a minute. Everything the checker flags — filler, length, generic salutations — is a failure against one of those three."
+    }
+  ]
+}

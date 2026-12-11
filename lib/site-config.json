@@ -217,6 +217,17 @@
       "navLabel": "Scoring methodology",
       "lastModified": "2026-12-11",
       "canonical": "/methodology/"
+    },
+    {
+      "path": "/cover-letter-examples/",
+      "contentKey": "cover-letter-examples",
+      "role": "guide",
+      "title": "Cover Letter Examples by Job — Annotated & Scored",
+      "description": "Cover letter examples for admin, sales, engineering, nursing and new grads — each annotated with the sentences that lose points, plus paste-your-own-letter scoring.",
+      "index": true,
+      "navLabel": "Examples",
+      "lastModified": "2026-12-11",
+      "canonical": "/cover-letter-examples/"
     }
   ],
   "nav": [
@@ -231,6 +242,10 @@
     {
       "label": "Scoring methodology",
       "href": "/methodology/"
+    },
+    {
+      "label": "Examples",
+      "href": "/cover-letter-examples/"
     },
     {
       "label": "Pricing",
@@ -1199,6 +1214,10 @@
         {
           "label": "Scoring methodology",
           "href": "/methodology/"
+        },
+        {
+          "label": "Cover letter examples",
+          "href": "/cover-letter-examples/"
         },
         {
           "label": "Pricing",
