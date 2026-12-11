@@ -3,6 +3,7 @@
 // cards say sign-up isn't live yet and nothing links to a checkout.
 
 import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
+import { ConversionProof } from "@/components/site/ConversionProof";
 import { InlineText } from "@/components/site/InlineText";
 import { uiStringsFor } from "@/lib/ui-strings";
 import type { PageContent, PageSection, SiteConfig } from "@/lib/content";
@@ -19,7 +20,8 @@ const PRO_FACTS: Record<string, string> = {
 export function PricingPage({ content, config, path }: { content: PageContent; config: SiteConfig; path?: string }) {
   const t = uiStringsFor(config.language ?? "en");
   const sections: PageSection[] = content.sections ?? [];
-  const plans = sections.find((s) => s.id === "plans")?.items ?? [];
+  const plansSection = sections.find((s) => s.id === "plans");
+  const plans = plansSection?.items ?? [];
   const compare = sections.find((s) => s.id === "compare") ?? sections.find((s) => s.id === "comparison");
   const faq = content.faq ?? [];
   return (
@@ -30,7 +32,12 @@ export function PricingPage({ content, config, path }: { content: PageContent; c
         <section className="ss-section" id="plans">
           <div className="ss-container">
             <h1>{content.h1 ?? content.title}</h1>
-            {content.heroText ? <p className="ss-body"><InlineText text={content.heroText} /></p> : null}
+            {plansSection?.title ? <h2>{plansSection.title}</h2> : null}
+            {plansSection?.body ? (
+              <p className="ss-body price-refund">
+                <InlineText text={plansSection.body} />
+              </p>
+            ) : null}
             <div className="price-tiers">
               {plans.map((plan, i) => (
                 <div key={plan.title ?? i} className={`price-tier${plan.featured ? " price-tier-featured" : ""}`}>
@@ -57,6 +64,7 @@ export function PricingPage({ content, config, path }: { content: PageContent; c
                 </div>
               ))}
             </div>
+            <ConversionProof />
             <div className="price-coming" role="status">
               <p>{t.proComingSoon}</p>
             </div>
