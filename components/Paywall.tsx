@@ -194,7 +194,16 @@ function Title({ level, id, children }: { level: HeadingLevel; id: string; child
   return <Tag id={id} style={look.title}>{children}</Tag>;
 }
 
-function Checkout({ moment, offer, marks }: { moment: PaywallMoment; offer: PaywallOffer; marks: Marks }) {
+function Checkout({ moment, offer, marks, salesLive = true, soonLabel }: { moment: PaywallMoment; offer: PaywallOffer; marks: Marks; salesLive?: boolean; soonLabel?: string }) {
+  if (!salesLive) {
+    // Free-first launch: sales not live, so no checkout control and no link into /api/pay.
+    return (
+      <>
+        <button type="button" disabled style={{ ...look.button, cursor: "default" }}>{soonLabel ?? offer.button}</button>
+        {offer.terms ? <p style={look.terms}>{offer.terms}</p> : null}
+      </>
+    );
+  }
   return (
     <>
       <a href={offer.href} {...ctaMarks(moment, offer, marks)} style={look.button}>{offer.button}</a>
@@ -208,17 +217,21 @@ function Checkout({ moment, offer, marks }: { moment: PaywallMoment; offer: Payw
 export type OfferCardProps = Marks & {
   /** The result, the export or download, or a return visit. */
   moment?: "result" | "export" | "return";
+  /** When sales aren't live yet, the card's button is a disabled coming-soon line, not a checkout link. */
+  salesLive?: boolean;
+  /** The coming-soon words for a not-yet-live checkout button. */
+  soonLabel?: string;
   offer: PaywallOffer;
   /** The pain just met or the value just felt, in one line. */
   title: string;
   /** What the plan adds, from the contract's entitlements: two or three; more are not shown. */
   bullets: readonly string[];
   /** The free path that still works (one secondary line). */
-  workaround?: string | null;
+  workaround?: ReactNode | null;
   headingLevel?: HeadingLevel;
 };
 
-export function OfferCard({ moment = "result", offer, title, bullets, workaround, headingLevel = 3, ...marks }: OfferCardProps) {
+export function OfferCard({ moment = "result", offer, title, bullets, workaround, headingLevel = 3, salesLive = true, soonLabel, ...marks }: OfferCardProps) {
   const mine = useMomentSlot(moment, marks.experiment);
   const titleId = useTitleId();
   if (!mine || !offerIsShowable(offer) || !title.trim()) return null;
@@ -227,8 +240,8 @@ export function OfferCard({ moment = "result", offer, title, bullets, workaround
     <section aria-labelledby={titleId} {...cardMarks(moment, offer, marks)} style={look.card}>
       <Title level={headingLevel} id={titleId}>{title}</Title>
       {shown.length ? <ul style={look.list}>{shown.map((line) => <li key={line}>{line}</li>)}</ul> : null}
-      <Checkout moment={moment} offer={offer} marks={marks} />
-      {workaround?.trim() ? <p style={look.aside}>{workaround}</p> : null}
+      <Checkout moment={moment} offer={offer} marks={marks} salesLive={salesLive} soonLabel={soonLabel} />
+      {workaround ? <p style={look.aside}>{workaround}</p> : null}
     </section>
   );
 }
@@ -326,14 +339,18 @@ export type LimitCardProps = Marks & {
   /** The words for an unlimited paid allowance; required when limit.paid is null. */
   unlimitedLabel?: string;
   /** The free path that still works ("Trim it to 20 MB and blend for free"), one secondary line. */
-  workaround?: string | null;
+  workaround?: ReactNode | null;
   lang?: string;
   formatValue?: (value: number) => string;
   /** The card's id, for the control's aria-describedby. */
   id?: string;
+  /** When sales aren't live yet, the card's button is a disabled coming-soon line, not a checkout link. */
+  salesLive?: boolean;
+  /** The coming-soon words for a not-yet-live checkout button. */
+  soonLabel?: string;
 };
 
-export function LimitCard({ offer, title, limit, freeLabel, paidLabel, unlimitedLabel, workaround, lang, formatValue, id, ...marks }: LimitCardProps) {
+export function LimitCard({ offer, title, limit, freeLabel, paidLabel, unlimitedLabel, workaround, lang, formatValue, id, salesLive = true, soonLabel, ...marks }: LimitCardProps) {
   const mine = useMomentSlot("limit", marks.experiment);
   const titleId = useTitleId();
   if (!mine || !offerIsShowable(offer) || !title.trim() || !allowanceIsComparable(limit)) return null;
@@ -352,8 +369,8 @@ export function LimitCard({ offer, title, limit, freeLabel, paidLabel, unlimited
           <dd style={look.factValue}>{limit.paid === null ? unlimitedLabel : say(limit.paid)}</dd>
         </div>
       </dl>
-      <Checkout moment="limit" offer={offer} marks={marks} />
-      {workaround?.trim() ? <p style={look.aside}>{workaround}</p> : null}
+      <Checkout moment="limit" offer={offer} marks={marks} salesLive={salesLive} soonLabel={soonLabel} />
+      {workaround ? <p style={look.aside}>{workaround}</p> : null}
     </div>
   );
 }
