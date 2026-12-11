@@ -460,9 +460,12 @@ export function CheckTool({ t, requireJob = true, salesLive = false }: CheckTool
             ) : null}
           </div>
         ) : null}
-        {scoreValue !== null ? (
+      </div>
+      {scoreValue !== null ? (
+        <div className="tool-offer">
           <OfferCard
             moment="result"
+            dense
             offer={ENTRY_OFFER}
             title={t.offerResultTitle}
             bullets={[t.offerBulletFullReview, t.offerBulletChecks, t.offerBulletRecheck]}
@@ -475,8 +478,8 @@ export function CheckTool({ t, requireJob = true, salesLive = false }: CheckTool
               </>
             }
           />
-        ) : null}
-      </div>
+        </div>
+      ) : null}
     </section>
     </PaywallMoments>
   );
