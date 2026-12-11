@@ -558,6 +558,50 @@ async function handleEvent(request, env) {
   return json({ ok: true });
 }
 
+// ---- conversion proof ----------------------------------------------------
+
+// Trust proof for the offer pages: real usage counts read from the event log
+// (Shipsite's probe traffic excluded — a probe result is never a result), and
+// the consent-gated blocks, which stay "off" until a consented review or
+// showcase actually exists. The page renders only the "live" blocks and
+// never invents a count, a comment or a name.
+async function handleConversionProof(env) {
+  const weekAgo = new Date(Date.now() - 7 * DAY_MS).toISOString();
+  const notProbe = "COALESCE(json_extract(props_json, '$.probe'), 0) = 0";
+  const count = async (sql, ...binds) => {
+    const res = await env.DB.prepare(sql).bind(...binds).first();
+    return Number(res?.n ?? 0);
+  };
+  let usage = { live: false };
+  try {
+    const [visits7d, toolStarts7d, results7d, resultsTotal] = await Promise.all([
+      count(
+        `SELECT COUNT(*) AS n FROM shipsite_events WHERE name = 'page_view' AND occurred_at >= ? AND ${notProbe} AND COALESCE(json_extract(props_json, '$.entrance'), 0) = 1`,
+        weekAgo,
+      ),
+      count(
+        `SELECT COUNT(*) AS n FROM shipsite_events WHERE name = 'task_start' AND occurred_at >= ? AND ${notProbe}`,
+        weekAgo,
+      ),
+      count(
+        `SELECT COUNT(*) AS n FROM shipsite_events WHERE name = 'task_complete' AND occurred_at >= ? AND ${notProbe}`,
+        weekAgo,
+      ),
+      count(`SELECT COUNT(*) AS n FROM shipsite_events WHERE name = 'task_complete' AND ${notProbe}`),
+    ]);
+    usage = { live: true, visits7d, toolStarts7d, results7d, resultsTotal };
+  } catch {
+    // No event table yet (fresh database): no proof to show, not an error.
+    usage = { live: false };
+  }
+  return json({
+    usage,
+    testimonials: { live: false },
+    showcase: { live: false },
+    hidden_outputs: true,
+  });
+}
+
 // ---- dispatch ------------------------------------------------------------
 
 export async function handleApi(request, env) {
@@ -591,6 +635,8 @@ export async function handleApi(request, env) {
         return await handleContact(request, env);
       case "/api/_site/events":
         return await handleEvent(request, env);
+      case "/api/conversion-proof":
+        return await handleConversionProof(env);
       case "/api/pay/status":
         return json({ keysBound: paymentConnected(env), mode: "test" });
       default:
