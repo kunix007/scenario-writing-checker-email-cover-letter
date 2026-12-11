@@ -12,6 +12,7 @@ import RefundsPage from "./RefundsPage";
 import TermsPage from "./TermsPage";
 import AboutPage from "./AboutPage";
 import EmailCheckerPage from "./EmailCheckerPage";
+import MethodologyPage from "./MethodologyPage";
 
 // AUTO-COMPOSED by the per-route native authoring pass — entries are
 // merged per route from each accepted patch; hand edits are overwritten.
@@ -28,6 +29,7 @@ export const nativeRoutes: Record<string, ComponentType<NativeRouteProps>> = {
   "/about/": AboutPage,
   "/contact/": ContactPage,
   "/email-checker/": EmailCheckerPage,
+  "/methodology/": MethodologyPage,
   "/pricing/": PricingPage,
   "/privacy/": PrivacyPage,
   "/refunds/": RefundsPage,

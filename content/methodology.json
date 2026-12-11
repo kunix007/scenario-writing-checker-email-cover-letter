@@ -1,0 +1,109 @@
+{
+  "title": "How the Cover Letter Checker Scores — Methodology",
+  "description": "See how the cover letter checker scores your letter or job application email: what it reads, the scoring dimensions, and how to act on the feedback.",
+  "h1": "How the Cover Letter Checker Scores Your Letter or Email",
+  "heroText": "Every check reads two things — your draft and the job posting it targets — and scores your letter out of 100 on five dimensions, with itemized feedback quoting your own text. This page explains what the checker looks at, how the score is built, and where your judgment still matters.",
+  "ctas": [
+    {
+      "label": "Check my letter",
+      "href": "/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "what-it-reads",
+      "title": "What the checker reads before scoring",
+      "body": "A score only means something if it measures fit for one application, not writing in the abstract. So each check takes two inputs: your draft — a cover letter or a job application email — and the job description you're about to send it to. With the posting in hand, the checker can judge relevance against the actual requirements, keyword match against the actual wording, and length against what that kind of role expects. Check the same letter against two different postings and you'll get two different scores; that's the point."
+    },
+    {
+      "id": "scoring-dimensions",
+      "title": "The five scoring dimensions",
+      "body": "Your total score is built from five dimensions. Each one produces specific feedback pointing at the exact lines where it found a problem.",
+      "items": [
+        {
+          "title": "Clarity",
+          "body": "Whether a hiring manager can follow your argument on one read: muddled sentences, filler phrases, jargon that obscures rather than shows, and claims that say nothing concrete."
+        },
+        {
+          "title": "Tone",
+          "body": "Whether you sound like a colleague or a form letter. The checker flags stiffness, over-formality, desperation phrasing, and the opposite problem — casualness that reads as careless for the role."
+        },
+        {
+          "title": "Relevance to the job",
+          "body": "The semantic core of the check: whether your experience maps onto what this posting actually asks for, and whether the keywords the posting uses appear where they naturally belong."
+        },
+        {
+          "title": "Length",
+          "body": "Whether your letter is in the range a recruiter will actually finish — long enough to make your case, short enough to be read between other candidates' letters."
+        },
+        {
+          "title": "Structure",
+          "body": "Whether the letter does its jobs in order: opens with a reason you fit this role, makes the case in the middle, closes with a clear ask. Missing openings, buried asks, and paragraphs doing two jobs all show up here."
+        }
+      ]
+    },
+    {
+      "id": "how-the-score-works",
+      "title": "How the score is calculated",
+      "body": "There are two checks, and it matters which one you're looking at.",
+      "items": [
+        {
+          "title": "The instant pre-check",
+          "body": "Runs in your browser the moment you paste, with nothing sent anywhere. It covers the mechanical layer: structure, tone signals, length, filler phrases, and keyword match against the job description. It's a real check — a way to catch obvious problems before you spend anything — but it doesn't read meaning, so it can't tell you whether your second paragraph actually answers this posting."
+        },
+        {
+          "title": "The full AI check",
+          "body": "Sends your draft and the posting together and scores all five dimensions semantically, returning a score out of 100 with itemized feedback quoting your text. This is the check behind the score you re-run after editing: fix the issues, check again, and see whether your score moved."
+        }
+      ]
+    },
+    {
+      "id": "limitations",
+      "title": "What an automated check cannot catch",
+      "body": "The checker is a second pair of eyes, not a decision-maker. A few things stay yours:",
+      "items": [
+        {
+          "title": "Truth of your claims",
+          "body": "The checker can tell you a claim is vague; it can't tell you it's untrue or that you can't back it in an interview. Never let feedback talk you into inflating experience."
+        },
+        {
+          "title": "Your voice",
+          "body": "Feedback flags tone that reads as stiff or careless, but you know how you actually speak. A letter sanded to fit every suggestion will read like nobody wrote it."
+        },
+        {
+          "title": "What the posting doesn't say",
+          "body": "The check reads the posting you paste. If the ad undersells the role, or you know the team values something unlisted, your judgment outranks the keyword match."
+        },
+        {
+          "title": "The final trade-off",
+          "body": "A 96 that sounds like you beats a 100 assembled from suggestions. When the score and your gut disagree about a specific line, decide deliberately and move on."
+        }
+      ]
+    },
+    {
+      "id": "acting-on-feedback",
+      "title": "How to act on the feedback",
+      "body": "The feedback list is ordered so the highest-impact issues sit at the top — the ones most likely to cost you the interview. Fix those first and ignore cosmetic points until they're done; rewriting one weak opening paragraph usually moves the score more than five word swaps. Then run the check again on the revised draft against the same posting and compare the two scores, so you're editing against evidence rather than memory. That check–revise–re-check loop is the whole method: most letters stop improving once every top issue has been addressed once."
+    },
+    {
+      "id": "other-checkers",
+      "title": "The same method, other checks",
+      "body": "This methodology covers the cover letter and [job application email checker](/email-checker/), which work the same way. If your concern is whether an automated resume screen will parse your materials, the ATS checker scores for that specifically. All of them run from the [main checker](/)."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Do the two checks use the same score scale?",
+      "answer": "No. The pre-check is a pass/fail pass over the mechanical layer and doesn't produce a total. Only the full AI check returns the score out of 100 — so compare full-check scores to full-check scores, not to a pre-check run."
+    },
+    {
+      "question": "Does the score measure my chances of getting the job?",
+      "answer": "No. It measures how well your letter reads and how well it fits the posting you gave it. Interviews depend on things no checker sees — your actual experience, the applicant pool, timing. Use the score to make the letter better, not to predict the outcome."
+    },
+    {
+      "question": "Will checking the same letter twice give the same score?",
+      "answer": "Near it, but not necessarily exactly — the full check reads meaning, and readings of the same text can vary slightly. Small drift between identical runs is normal; the score changes worth acting on are the ones that follow a real edit."
+    }
+  ]
+}

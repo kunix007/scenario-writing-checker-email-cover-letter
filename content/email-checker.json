@@ -74,7 +74,7 @@
     {
       "id": "report",
       "title": "What the report includes",
-      "body": "You get a score with per-item feedback, and each item quotes the text from your email it refers to. The problem is named at the exact line, so the fix is specific: rewrite that line, not the whole email."
+      "body": "You get a score with per-item feedback, and each item quotes the text from your email it refers to. The problem is named at the exact line, so the fix is specific: rewrite that line, not the whole email. If you want to know what the score actually means before you trust it, [the scoring methodology](/methodology/) explains what the checker reads, the five dimensions it scores and where your judgment still matters."
     },
     {
       "id": "free",
