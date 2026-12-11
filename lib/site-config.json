@@ -206,6 +206,17 @@
       "navLabel": "Email checker",
       "lastModified": "2026-12-09",
       "canonical": "/email-checker/"
+    },
+    {
+      "path": "/methodology/",
+      "contentKey": "methodology",
+      "role": "feature",
+      "title": "How the Cover Letter Checker Scores — Methodology",
+      "description": "See how the cover letter checker scores your letter or job application email: what it reads, the scoring dimensions, and how to act on the feedback.",
+      "index": true,
+      "navLabel": "Scoring methodology",
+      "lastModified": "2026-12-11",
+      "canonical": "/methodology/"
     }
   ],
   "nav": [
@@ -216,6 +227,10 @@
     {
       "label": "Email checker",
       "href": "/email-checker/"
+    },
+    {
+      "label": "Scoring methodology",
+      "href": "/methodology/"
     },
     {
       "label": "Pricing",
@@ -1180,6 +1195,10 @@
         {
           "label": "Email checker",
           "href": "/email-checker/"
+        },
+        {
+          "label": "Scoring methodology",
+          "href": "/methodology/"
         },
         {
           "label": "Pricing",
