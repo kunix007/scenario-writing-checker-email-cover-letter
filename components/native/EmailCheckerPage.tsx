@@ -12,6 +12,38 @@ export function EmailCheckerPage({ content, config }: { content: PageContent; co
   const t = uiStringsFor(config.language ?? "en");
   const sections = content.sections ?? [];
   const faq = content.faq ?? [];
+  const renderSection = (section: PageSection) => (
+    <section key={section.id} id={section.id} className="ss-section">
+      <div className="ss-container">
+        {section.title ? <h2>{section.title}</h2> : null}
+        {section.body ? <p className="ss-body"><InlineText text={section.body} /></p> : null}
+        {section.items?.length ? (
+          <div className="ss-cards">
+            {section.items.map((item) => (
+              <div key={item.title ?? item.body} className="card ss-card">
+                {item.title ? <h3>{item.title}</h3> : null}
+                {item.body ? <p><InlineText text={item.body} /></p> : null}
+              </div>
+            ))}
+          </div>
+        ) : null}
+        {section.table ? (
+          <figure className="ss-table-wrap">
+            <table>
+              <thead>
+                <tr>{section.table.columns.map((h) => <th key={h} scope="col">{h}</th>)}</tr>
+              </thead>
+              <tbody>
+                {section.table.rows.map((row) => (
+                  <tr key={row.cells.join("|")}>{row.cells.map((cell, i) => <td key={i}>{cell}</td>)}</tr>
+                ))}
+              </tbody>
+            </table>
+          </figure>
+        ) : null}
+      </div>
+    </section>
+  );
   return (
     <>
       <a className="skip-link" href="#main">Skip to main content</a>
@@ -33,24 +65,9 @@ export function EmailCheckerPage({ content, config }: { content: PageContent; co
             </div>
           </div>
         </section>
-        {sections.map((section: PageSection) => (
-          <section key={section.id} id={section.id} className="ss-section">
-            <div className="ss-container">
-              {section.title ? <h2>{section.title}</h2> : null}
-              {section.body ? <p className="ss-body"><InlineText text={section.body} /></p> : null}
-              {section.items?.length ? (
-                <div className="ss-cards">
-                  {section.items.map((item) => (
-                    <div key={item.title ?? item.body} className="card ss-card">
-                      {item.title ? <h3>{item.title}</h3> : null}
-                      {item.body ? <p><InlineText text={item.body} /></p> : null}
-                    </div>
-                  ))}
-                </div>
-              ) : null}
-            </div>
-          </section>
-        ))}
+        {/* The growth brief sets the order: email-specific sections first, then
+            the FAQ, then the switch back to the cover letter checker. */}
+        {sections.filter((s: PageSection) => s.id !== "switch").map(renderSection)}
         {faq.length ? (
           <section id="faq" className="ss-section">
             <div className="ss-container">
@@ -66,15 +83,7 @@ export function EmailCheckerPage({ content, config }: { content: PageContent; co
             </div>
           </section>
         ) : null}
-        <section id="related" className="ss-section">
-          <div className="ss-container">
-            <p className="ss-body">
-              Still writing the letter itself? The{" "}
-              <a href="/how-to-write-a-cover-letter/">step-by-step guide to writing a cover letter</a>{" "}
-              takes you from salutation to closing, then sends you back here to check the finished draft.
-            </p>
-          </div>
-        </section>
+        {sections.filter((s: PageSection) => s.id === "switch").map(renderSection)}
         <section className="ss-closing field-band">
           <div className="ss-container ss-closing-inner">
             <h2>{content.ctas?.[0]?.label ?? t.checkReady}</h2>
