@@ -342,12 +342,6 @@ export function CheckTool({ t, requireJob = true, salesLive = false }: CheckTool
             formatValue={(value) => `${value} ${t.limitUnit}`}
             salesLive={salesLive}
             soonLabel={t.ctaComingSoon}
-            workaround={
-              <>
-                {t.trustLead}
-                <a href="/refunds/">{t.trustRefundPolicy}</a>
-              </>
-            }
           />
           <p className="tool-note">{t.limitWorkaround}</p>
         </>
@@ -471,12 +465,6 @@ export function CheckTool({ t, requireJob = true, salesLive = false }: CheckTool
             bullets={[t.offerBulletFullReview, t.offerBulletChecks, t.offerBulletRecheck]}
             salesLive={salesLive}
             soonLabel={t.ctaComingSoon}
-            workaround={
-              <>
-                {t.trustLead}
-                <a href="/refunds/">{t.trustRefundPolicy}</a>
-              </>
-            }
           />
         </div>
       ) : null}

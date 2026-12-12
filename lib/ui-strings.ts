@@ -61,7 +61,8 @@ const primary = {
   offerBulletChecks: "120 full checks a month",
   offerBulletRecheck: "Re-check the same letter and watch your score move",
   trustLead: "Cancel anytime · ",
-  trustRefundPolicy: "refunds follow our refunds policy",
+  trustRefundLead: "refunds follow our ",
+  trustRefundPolicy: "refunds policy",
 
   waitTitle: "The free check is instant — Pro's full review is worth the short wait",
   waitFreeLabel: "Free pre-check",
