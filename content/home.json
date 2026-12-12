@@ -14,7 +14,7 @@
     {
       "id": "what-we-check",
       "title": "What the check reads: grammar, tone, length, job-description match",
-      "body": "The score is built from the five things hiring managers skim for first, and the full check scores each dimension — tone, structure, length, wording and keyword match — with notes you can act on. Every finding names the exact line it saw and tells you what to do: a claim to replace with a result, a phrase to write out, a posting term to work in where it is true of you. The grammar read and the tone read run in the same pass, which is what makes this a cover letter grammar checker and a cover letter tone checker in one.",
+      "body": "The score is built from the five things hiring managers skim for first, and the full check scores each dimension — tone, structure, length, wording and keyword match — with notes you can act on.\n\nEvery finding names the exact line it saw and tells you what to do: a claim to replace with a result, a phrase to write out, a posting term to work in where it is true of you. The grammar read and the tone read run in the same pass, which is what makes this a cover letter grammar checker and a cover letter tone checker in one.",
       "items": [
         {
           "title": "Grammar and structure",
@@ -39,7 +39,11 @@
       "title": "A before/after pair, from the checker's own scoring",
       "body": "Every finding names the line it saw and the fix it wants. Here is what that looks like on real lines: the checker flags the middle version, and the right-hand version is what the finding asks you to write instead. Fix the flagged lines, run the check again, and the tool shows your two scores side by side — for example 71 → 100, +29 — so you can see whether an edit moved the letter.",
       "table": {
-        "columns": ["What the checker flags", "Before", "After"],
+        "columns": [
+          "What the checker flags",
+          "Before",
+          "After"
+        ],
         "rows": [
           {
             "cells": [
@@ -72,11 +76,11 @@
       "items": [
         {
           "title": "1. Paste the draft and the posting",
-          "body": "The cover letter or application email goes in the first box, the job description in the second. Together the two boxes accept up to 15,000 characters — more than any realistic letter plus posting; paste more and the tool tells you before it starts."
+          "body": "Together the two boxes accept up to 15,000 characters — more than any realistic letter plus posting; paste more and the tool tells you before it starts."
         },
         {
           "title": "2. Read the score and the flagged lines",
-          "body": "The pre-check returns a score with the concrete problems it can see — a missing salutation, no closing ask, a letter far under or over the 250–400 word range, casual phrasing like “wanna”, filler claims like “team player” and “responsible for”, repeated exclamation marks — plus the posting's terms listed as matched and missing. The full check then adds the 0–100 score bar, a short summary of the letter's overall case, and per-dimension notes ordered so the highest point loss comes first."
+          "body": "The pre-check returns a score with the concrete problems it can see, each naming the line it saw — a missing salutation, no closing ask, a letter far under or over the 250–400 word range, casual phrasing like “wanna”, filler claims like “responsible for”, repeated exclamation marks — plus the posting's terms listed as matched and missing.\n\nThe full check then adds the 0–100 score bar, a short summary of the letter's overall case, and per-dimension notes ordered so the highest point loss comes first."
         },
         {
           "title": "3. Fix the lines and re-check",
@@ -87,7 +91,7 @@
     {
       "id": "free-check",
       "title": "Free to check, no sign-up",
-      "body": "This free cover letter checker asks for no account. The pre-check runs in your browser and costs nothing, and the first full checks each day run free too — paste a draft, get the score, fix the lines, re-check. If you keep checking past the daily free allowance, the tool tells you and asks you to come back tomorrow; the checker itself never hides behind a payment on this page."
+      "body": "This free cover letter checker asks for no account: the pre-check runs in your browser and costs nothing, and the first full checks each day run free too. If you keep checking past the daily free allowance, the tool tells you and asks you to come back tomorrow."
     },
     {
       "id": "go-deeper",

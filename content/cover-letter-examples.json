@@ -2,7 +2,7 @@
   "title": "Cover Letter Examples by Job — Annotated & Scored",
   "description": "Cover letter examples for admin, sales, engineering, nursing and new grads — each annotated with the sentences that lose points, plus paste-your-own-letter scoring.",
   "h1": "Cover letter examples — and what loses points in each one",
-  "heroText": "Five full sample letters, every one annotated from the checker's point of view: the exact sentences that cost points, why, and how to fix them. Then paste your own letter and score it against the job you're targeting.",
+  "heroText": "Five full sample letters, every one annotated from the checker's point of view: the exact sentences that cost points, why, and how to fix them.",
   "ctas": [
     {
       "label": "Check your letter",
@@ -15,32 +15,50 @@
       "id": "skeleton",
       "title": "The skeleton every good cover letter shares",
       "body": "A cover letter isn't an essay or a second resume. It's a short argument that you understood the posting and can back it up. The checker scores every letter against the same six parts.",
-      "items": [
-        {
-          "title": "Salutation",
-          "body": "A real name if you can find one; \"Dear Hiring Manager\" if you can't. Generic openers like \"To Whom It May Concern\" read as form letters."
-        },
-        {
-          "title": "Opening",
-          "body": "The first sentence should show you read this specific posting — the role, the company, the problem you'd solve. \"I am writing to apply for\" spends your most-read line saying nothing."
-        },
-        {
-          "title": "Structure",
-          "body": "Three or four short paragraphs: why this job, proof you can do it, and a closing that asks for the interview. A hiring manager should be able to scan it in under a minute."
-        },
-        {
-          "title": "Professional tone",
-          "body": "Confident and concrete, not stiff and not gushing. Flattery (\"your innovative company\") and apologies (\"I may not have experience, but\") both read as weak."
-        },
-        {
-          "title": "Length discipline",
-          "body": "Short enough that nothing is skimmed. Every line has to earn its place — the checker flags the ones that don't."
-        },
-        {
-          "title": "Match to the job description",
-          "body": "The posting's own words for skills and responsibilities should appear naturally in your proof. A letter that never echoes the description reads as one sent to fifty employers."
-        }
-      ]
+      "table": {
+        "columns": [
+          "Part of the letter",
+          "What the checker looks for"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Salutation",
+              "A real name if you can find one; \"Dear Hiring Manager\" if you can't. Generic openers like \"To Whom It May Concern\" read as form letters."
+            ]
+          },
+          {
+            "cells": [
+              "Opening",
+              "The first sentence should show you read this specific posting — the role, the company, the problem you'd solve. \"I am writing to apply for\" spends your most-read line saying nothing."
+            ]
+          },
+          {
+            "cells": [
+              "Structure",
+              "Three or four short paragraphs: why this job, proof you can do it, and a closing that asks for the interview. A hiring manager should be able to scan it in under a minute."
+            ]
+          },
+          {
+            "cells": [
+              "Professional tone",
+              "Confident and concrete, not stiff and not gushing. Flattery (\"your innovative company\") and apologies (\"I may not have experience, but\") both read as weak."
+            ]
+          },
+          {
+            "cells": [
+              "Length discipline",
+              "Short enough that nothing is skimmed. Every line has to earn its place — the checker flags the ones that don't."
+            ]
+          },
+          {
+            "cells": [
+              "Match to the job description",
+              "The posting's own words for skills and responsibilities should appear naturally in your proof. A letter that never echoes the description reads as one sent to fifty employers."
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "examples",
@@ -100,28 +118,50 @@
       "id": "before-after",
       "title": "Before and after: the fixes",
       "body": "One losing line from each letter, rewritten the way the checker's feedback suggests.",
-      "items": [
-        {
-          "title": "Administrative assistant",
-          "body": "Before: the sample's generic opener (the keen-interest line quoted above).\nAfter: “Your posting asks for someone who can own a busy front desk without supervision — that has been my actual job for three years.”"
-        },
-        {
-          "title": "Sales",
-          "body": "Before: “I have consistently exceeded my targets.”\nAfter: “I closed 118% of a $400K annual quota last year selling logistics software to mid-market accounts.”"
-        },
-        {
-          "title": "Software engineer",
-          "body": "Before: “I have a strong background in various programming languages and technologies.”\nAfter: “I work daily in TypeScript, React and Postgres — the exact stack in your posting.”"
-        },
-        {
-          "title": "Registered nurse",
-          "body": "Before: the sample's generic opener (the “apply for” line quoted above).\nAfter: “Your med-surg posting calls for someone comfortable precepting new grads — that was half my year.”"
-        },
-        {
-          "title": "New graduate",
-          "body": "Before: “Although I do not have direct experience in this field, I believe my coursework has prepared me well.”\nAfter: “Two campus departments run on the scheduling app I built for my capstone — I'd like to build the same kind of thing for your team.”"
-        }
-      ]
+      "table": {
+        "columns": [
+          "Role",
+          "Before",
+          "After"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Administrative assistant",
+              "the sample's generic opener (the keen-interest line quoted above).",
+              "“Your posting asks for someone who can own a busy front desk without supervision — that has been my actual job for three years.”"
+            ]
+          },
+          {
+            "cells": [
+              "Sales",
+              "“I have consistently exceeded my targets.”",
+              "“I closed 118% of a $400K annual quota last year selling logistics software to mid-market accounts.”"
+            ]
+          },
+          {
+            "cells": [
+              "Software engineer",
+              "“I have a strong background in various programming languages and technologies.”",
+              "“I work daily in TypeScript, React and Postgres — the exact stack in your posting.”"
+            ]
+          },
+          {
+            "cells": [
+              "Registered nurse",
+              "the sample's generic opener (the “apply for” line quoted above).",
+              "“Your med-surg posting calls for someone comfortable precepting new grads — that was half my year.”"
+            ]
+          },
+          {
+            "cells": [
+              "New graduate",
+              "“Although I do not have direct experience in this field, I believe my coursework has prepared me well.”",
+              "“Two campus departments run on the scheduling app I built for my capstone — I'd like to build the same kind of thing for your team.”"
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "common-mistakes",

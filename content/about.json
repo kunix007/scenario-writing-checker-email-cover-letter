@@ -53,37 +53,55 @@
       "id": "what-it-checks",
       "title": "What it checks — and what it doesn't",
       "body": "Every check covers the same ground — and [the scoring method](/methodology/) documents what each dimension is measured against:",
-      "items": [
-        {
-          "title": "Structure",
-          "body": "Whether the letter holds the six-part shape [Jobscan's step-by-step guide](https://www.jobscan.co/blog/how-to-write-a-cover-letter/) lays out: a real opening, a body that argues for you, a close that asks for the next step."
-        },
-        {
-          "title": "Professional tone",
-          "body": "Phrases that read as stock, stiff or careless — quoted so you can rewrite them in your own voice."
-        },
-        {
-          "title": "Length",
-          "body": "Whether the letter fits the one-page, roughly 250-to-400-word span [the same guide](https://www.jobscan.co/blog/how-to-write-a-cover-letter/) recommends, and where the draft repeats itself."
-        },
-        {
-          "title": "ATS keywords",
-          "body": "Whether the terms a screening system looks for from the posting actually appear in your text."
-        },
-        {
-          "title": "Job description match",
-          "body": "Whether the letter answers what this specific posting asks for, requirement by requirement."
-        },
-        {
-          "title": "Subject line and common mistakes",
-          "body": "For emails: the email subject line, greeting and sign-off, judged against [what strong cover letter openings and salutations do](https://www.jobscan.co/blog/how-to-start-a-cover-letter/). For both: the small errors that cost interviews."
-        }
-      ]
+      "table": {
+        "columns": [
+          "The check covers",
+          "What it reads"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Structure",
+              "Whether the letter holds the six-part shape [Jobscan's step-by-step guide](https://www.jobscan.co/blog/how-to-write-a-cover-letter/) lays out: a real opening, a body that argues for you, a close that asks for the next step."
+            ]
+          },
+          {
+            "cells": [
+              "Professional tone",
+              "Phrases that read as stock, stiff or careless — quoted so you can rewrite them in your own voice."
+            ]
+          },
+          {
+            "cells": [
+              "Length",
+              "Whether the letter fits the one-page, roughly 250-to-400-word span [the same guide](https://www.jobscan.co/blog/how-to-write-a-cover-letter/) recommends, and where the draft repeats itself."
+            ]
+          },
+          {
+            "cells": [
+              "ATS keywords",
+              "Whether the terms a screening system looks for from the posting actually appear in your text."
+            ]
+          },
+          {
+            "cells": [
+              "Job description match",
+              "Whether the letter answers what this specific posting asks for, requirement by requirement."
+            ]
+          },
+          {
+            "cells": [
+              "Subject line and common mistakes",
+              "For emails: the email subject line, greeting and sign-off, judged against [what strong cover letter openings and salutations do](https://www.jobscan.co/blog/how-to-start-a-cover-letter/). For both: the small errors that cost interviews."
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "who-its-for",
       "title": "Who it's for",
-      "body": "It's built for job seekers applying in the English market who send out many applications and want each one checked before it goes — the letter or email is written; the question is whether it will survive the reader. It is not for HR teams or recruiters screening candidates, and not an exam or academic-writing tool: how it differs from a generator or a resume checker is in the [FAQ below](#faq). The effort is worth it, too: Jobscan's analysis of 12.4 million job applications found that including a cover letter increased interview rates by 3.8 times, so a letter worth sending is worth checking first ([their breakdown](https://www.jobscan.co/blog/should-you-include-cover-letter/))."
+      "body": "It's built for job seekers applying in the English market who send out many applications and want each one checked before it goes — the letter or email is written; the question is whether it will survive the reader. It is not for HR teams or recruiters screening candidates, and not an exam or academic-writing tool: how it differs from a generator or a resume checker is in the [FAQ below](#faq).\n\nThe effort is worth it, too: Jobscan's analysis of 12.4 million job applications found that including a cover letter increased interview rates by 3.8 times, so a letter worth sending is worth checking first ([their breakdown](https://www.jobscan.co/blog/should-you-include-cover-letter/))."
     },
     {
       "id": "your-draft",

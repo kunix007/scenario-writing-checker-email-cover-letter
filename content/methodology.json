@@ -20,28 +20,44 @@
       "id": "scoring-dimensions",
       "title": "The five scoring dimensions",
       "body": "Your total score is built from five dimensions. Each one produces specific feedback pointing at the exact lines where it found a problem.",
-      "items": [
-        {
-          "title": "Clarity",
-          "body": "Whether a hiring manager can follow your argument on one read: muddled sentences, filler phrases, jargon that obscures rather than shows, and claims that say nothing concrete."
-        },
-        {
-          "title": "Tone",
-          "body": "Whether you sound like a colleague or a form letter. The checker flags stiffness, over-formality, desperation phrasing, and the opposite problem — casualness that reads as careless for the role."
-        },
-        {
-          "title": "Relevance to the job",
-          "body": "The semantic core of the check: whether your experience maps onto what this posting actually asks for, and whether the keywords the posting uses appear where they naturally belong."
-        },
-        {
-          "title": "Length",
-          "body": "Whether your letter is in the range a recruiter will actually finish — long enough to make your case, short enough to be read between other candidates' letters."
-        },
-        {
-          "title": "Structure",
-          "body": "Whether the letter does its jobs in order: opens with a reason you fit this role, makes the case in the middle, closes with a clear ask. Missing openings, buried asks, and paragraphs doing two jobs all show up here."
-        }
-      ]
+      "table": {
+        "columns": [
+          "Dimension",
+          "What it reads"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Clarity",
+              "Whether a hiring manager can follow your argument on one read: muddled sentences, filler phrases, jargon that obscures rather than shows, and claims that say nothing concrete."
+            ]
+          },
+          {
+            "cells": [
+              "Tone",
+              "Whether you sound like a colleague or a form letter. The checker flags stiffness, over-formality, desperation phrasing, and the opposite problem — casualness that reads as careless for the role."
+            ]
+          },
+          {
+            "cells": [
+              "Relevance to the job",
+              "The semantic core of the check: whether your experience maps onto what this posting actually asks for, and whether the keywords the posting uses appear where they naturally belong."
+            ]
+          },
+          {
+            "cells": [
+              "Length",
+              "Whether your letter is in the range a recruiter will actually finish — long enough to make your case, short enough to be read between other candidates' letters."
+            ]
+          },
+          {
+            "cells": [
+              "Structure",
+              "Whether the letter does its jobs in order: opens with a reason you fit this role, makes the case in the middle, closes with a clear ask. Missing openings, buried asks, and paragraphs doing two jobs all show up here."
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "how-the-score-works",
@@ -84,7 +100,7 @@
     {
       "id": "acting-on-feedback",
       "title": "How to act on the feedback",
-      "body": "The feedback list is ordered so the highest-impact issues sit at the top — the ones most likely to cost you the interview. Fix those first and ignore cosmetic points until they're done; rewriting one weak opening paragraph usually moves the score more than five word swaps. To see the method applied, our [cover letter examples](/cover-letter-examples/) mark the exact sentences that lose points in five real letters. Then run the check again on the revised draft against the same posting and compare the two scores, so you're editing against evidence rather than memory. That check–revise–re-check loop is the whole method: most letters stop improving once every top issue has been addressed once."
+      "body": "The feedback list is ordered so the highest-impact issues sit at the top — the ones most likely to cost you the interview. Fix those first and ignore cosmetic points until they're done; rewriting one weak opening paragraph usually moves the score more than five word swaps.\n\nTo see the method applied, our [cover letter examples](/cover-letter-examples/) mark the exact sentences that lose points in five real letters. Then run the check again on the revised draft against the same posting and compare the two scores, so you're editing against evidence rather than memory.\n\nThat check–revise–re-check loop is the whole method: most letters stop improving once every top issue has been addressed once."
     },
     {
       "id": "other-checkers",
