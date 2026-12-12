@@ -228,6 +228,17 @@
       "navLabel": "Examples",
       "lastModified": "2026-12-11",
       "canonical": "/cover-letter-examples/"
+    },
+    {
+      "path": "/how-to-write-a-cover-letter/",
+      "contentKey": "how-to-write-a-cover-letter",
+      "role": "guide",
+      "title": "How to Write a Cover Letter: 7 Steps + Self-Check",
+      "description": "A step-by-step guide to writing a cover letter that passes screening — then paste your draft into the free checker for sentence-by-sentence fixes.",
+      "index": true,
+      "navLabel": "How to Write",
+      "lastModified": "2026-12-12",
+      "canonical": "/how-to-write-a-cover-letter/"
     }
   ],
   "nav": [
@@ -246,6 +257,10 @@
     {
       "label": "Examples",
       "href": "/cover-letter-examples/"
+    },
+    {
+      "label": "How to Write",
+      "href": "/how-to-write-a-cover-letter/"
     },
     {
       "label": "Pricing",
@@ -1218,6 +1233,10 @@
         {
           "label": "Cover letter examples",
           "href": "/cover-letter-examples/"
+        },
+        {
+          "label": "How to write a cover letter",
+          "href": "/how-to-write-a-cover-letter/"
         },
         {
           "label": "Pricing",
