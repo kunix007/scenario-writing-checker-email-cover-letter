@@ -11,8 +11,9 @@ export function HomePage({ content, config }: { content: PageContent; config: Si
   const t = uiStringsFor(config.language ?? "en");
   const sections = content.sections ?? [];
   const faq = content.faq ?? [];
-  // The growth brief sets the order: content sections first, then the FAQ,
-  // then the go-deeper links and the close back at the tool.
+  // The growth brief sets the order: every content section first (go-deeper
+  // and the close included), the questions late, and the page ending back at
+  // the tool with the closing band.
   const renderSection = (section: PageSection) => (
     <section key={section.id} id={section.id} className="ss-section">
       <div className="ss-container">
@@ -56,7 +57,6 @@ export function HomePage({ content, config }: { content: PageContent; config: Si
             <div className="hero-head">
               <h1>{content.h1 ?? content.title}</h1>
             </div>
-            {content.heroText ? <p className="hero-lede"><InlineText text={content.heroText} /></p> : null}
             <div className="hero-tool">
               <CheckTool t={t} salesLive={config.publicSalesAllowed !== false} />
               {content.ctas && content.ctas[1] ? (
@@ -65,9 +65,10 @@ export function HomePage({ content, config }: { content: PageContent; config: Si
                 </p>
               ) : null}
             </div>
+            {content.heroText ? <p className="hero-lede"><InlineText text={content.heroText} /></p> : null}
           </div>
         </section>
-        {sections.filter((s) => s.id !== "go-deeper" && s.id !== "closing").map(renderSection)}
+        {sections.map(renderSection)}
         {faq.length ? (
           <section id="faq" className="ss-section">
             <div className="ss-container">
@@ -83,7 +84,6 @@ export function HomePage({ content, config }: { content: PageContent; config: Si
             </div>
           </section>
         ) : null}
-        {sections.filter((s) => s.id === "go-deeper" || s.id === "closing").map(renderSection)}
         <section className="ss-closing field-band">
           <div className="ss-container ss-closing-inner">
             <h2>{content.ctas?.[0]?.label ?? t.checkReady}</h2>

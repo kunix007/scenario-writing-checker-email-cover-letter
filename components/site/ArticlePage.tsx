@@ -5,6 +5,7 @@
 
 import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
 import { InlineText } from "@/components/site/InlineText";
+import { SectionTable } from "@/components/site/SectionTable";
 import type { PageContent, PageSection } from "@/lib/content";
 import type { SiteConfig } from "@/lib/site-config";
 
@@ -32,6 +33,7 @@ export function ArticlePage({
             <div className="ss-container article-body">
               <h2>{section.title}</h2>
               {section.body ? <p className="ss-body"><InlineText text={section.body} /></p> : null}
+              <SectionTable section={section} />
               {section.items?.length ? (
                 <dl className="article-items">
                   {section.items.map((item) => (

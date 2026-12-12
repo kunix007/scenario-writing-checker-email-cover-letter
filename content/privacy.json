@@ -42,7 +42,39 @@
     {
       "id": "rights",
       "title": "Your rights, including California",
-      "body": "California residents have the right to know, delete, correct, and opt out of the sale or sharing of personal information. We do not sell or share personal information. To use any of these rights, write through the [contact form](/contact/). Third-party processors are the AI provider that analyzes drafts and the payment provider that handles subscriptions."
+      "body": "California residents have the right to know, delete, correct, and opt out of the sale or sharing of personal information. We do not sell or share personal information. To use any of these rights, write through the [contact form](/contact/). Third-party processors are the AI provider that analyzes drafts and the payment provider that handles subscriptions.",
+      "table": {
+        "columns": [
+          "Your right",
+          "How to use it"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Know",
+              "Write through the contact form"
+            ]
+          },
+          {
+            "cells": [
+              "Delete",
+              "Write through the contact form"
+            ]
+          },
+          {
+            "cells": [
+              "Correct",
+              "Write through the contact form"
+            ]
+          },
+          {
+            "cells": [
+              "Opt out of sale or sharing",
+              "Write through the contact form"
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "your-files",
