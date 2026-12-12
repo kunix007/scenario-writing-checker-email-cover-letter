@@ -172,12 +172,13 @@ const look = {
   terms: { margin: 0, fontSize: "0.875rem", color: "var(--text-muted, inherit)", textAlign: "center" },
   aside: { margin: 0, fontSize: "0.875rem", color: "var(--text-muted, inherit)" },
   facts: { margin: 0, display: "grid", gap: "8px" },
-  denseCard: { gap: "6px", padding: "12px 14px" },
-  denseTitle: { fontSize: "0.95rem" },
+  denseCard: { gap: "4px", padding: "8px 14px" },
+  denseTitle: { fontSize: "0.9rem" },
   denseList: { gap: "2px", fontSize: "0.8rem" },
-  denseButton: { minHeight: "40px", padding: "8px 14px", fontSize: "1rem" },
+  denseButton: { minHeight: "36px", padding: "6px 14px", fontSize: "1rem" },
   denseTerms: { fontSize: "0.75rem" },
   denseAside: { fontSize: "0.75rem" },
+  denseFacts: { fontSize: "0.85rem" },
   fact: { display: "grid", gridTemplateColumns: "minmax(0, 1fr) auto", alignItems: "center", columnGap: "12px", rowGap: "4px" },
   factName: { margin: 0, fontWeight: 600 },
   factValue: { margin: 0, fontVariantNumeric: "tabular-nums", fontWeight: 700 },
@@ -380,29 +381,31 @@ export type LimitCardProps = Marks & {
   salesLive?: boolean;
   /** The coming-soon words for a not-yet-live checkout button. */
   soonLabel?: string;
+  /** Compact look, for a card that shares the tool's one screen (P4). */
+  dense?: boolean;
 };
 
-export function LimitCard({ offer, title, limit, freeLabel, paidLabel, unlimitedLabel, workaround, lang, formatValue, id, salesLive = true, soonLabel, ...marks }: LimitCardProps) {
+export function LimitCard({ offer, title, limit, freeLabel, paidLabel, unlimitedLabel, workaround, lang, formatValue, id, salesLive = true, soonLabel, dense = false, ...marks }: LimitCardProps) {
   const mine = useMomentSlot("limit", marks.experiment);
   const titleId = useTitleId();
   if (!mine || !offerIsShowable(offer) || !title.trim() || !allowanceIsComparable(limit)) return null;
   if (limit.paid === null && !unlimitedLabel?.trim()) return null;
   const say = formatValue ?? ((value: number) => formatAllowance(value, limit.unit, lang));
   return (
-    <div id={id} role="group" aria-labelledby={titleId} {...cardMarks("limit", offer, marks)} style={look.card}>
-      <p id={titleId} role="alert" style={look.title}>{title}</p>
-      <dl style={look.facts}>
-        <div style={look.fact}>
+    <div id={id} role="group" aria-labelledby={titleId} {...cardMarks("limit", offer, marks)} style={dense ? { ...look.card, ...look.denseCard } : look.card}>
+      <p id={titleId} role="alert" style={dense ? { ...look.title, ...look.denseTitle } : look.title}>{title}</p>
+      <dl style={dense ? { ...look.facts, gap: "2px", ...look.denseFacts } : look.facts}>
+        <div style={dense ? { ...look.fact, rowGap: "2px" } : look.fact}>
           <dt style={look.factName}>{freeLabel}</dt>
           <dd style={look.factValue}>{say(limit.free)}</dd>
         </div>
-        <div style={look.fact}>
+        <div style={dense ? { ...look.fact, rowGap: "2px" } : look.fact}>
           <dt style={look.factName}>{paidLabel}</dt>
           <dd style={look.factValue}>{limit.paid === null ? unlimitedLabel : say(limit.paid)}</dd>
         </div>
       </dl>
-      <Checkout moment="limit" offer={offer} marks={marks} salesLive={salesLive} soonLabel={soonLabel} lang={lang} />
-      {workaround ? <p style={look.aside}>{workaround}</p> : null}
+      <Checkout moment="limit" offer={offer} marks={marks} salesLive={salesLive} soonLabel={soonLabel} lang={lang} dense={dense} />
+      {workaround ? <p style={dense ? { ...look.aside, ...look.denseAside } : look.aside}>{workaround}</p> : null}
     </div>
   );
 }
