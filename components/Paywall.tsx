@@ -24,7 +24,9 @@
 //
 // Every word is a prop (lib/ui-strings.ts and the contract), never a literal here, and every price comes from the
 // pricing contract's entry offer: offer.button, offer.terms and offer.href are the contract's own (Shipsite's brief
-// gives them). The button links /api/pay/checkout only. There is no slot for counts, reviews or deadlines.
+// gives them). The button links /api/pay/checkout only. Under every offer's button and terms, Checkout renders the
+// trust-refund line ("Cancel anytime · refunds follow our refunds policy", from lib/ui-strings.ts). There is no slot
+// for counts, reviews or deadlines.
 //
 // Funnel and experiment marks (selling funnel contract): each card carries data-shipsite-paywall with
 // data-shipsite-moment, data-shipsite-offer and, when given, data-shipsite-variant; its button carries
@@ -33,20 +35,21 @@
 
 import { createContext, useContext, useEffect, useId, useLayoutEffect, useReducer, useRef, useState } from "react";
 import type { CSSProperties, KeyboardEvent as ReactKeyboardEvent, ReactNode, RefObject } from "react";
+import { uiStringsFor } from "@/lib/ui-strings";
 
 export type PaywallMoment = "wait" | "limit" | "result" | "export" | "return";
 
 /** The entry offer, every field from the pricing contract. */
 export type PaywallOffer = {
-  /** The offer's id for the funnel (data-shipsite-offer): short, no spaces, such as "studio-intro". */
+  /** The offer's id for the funnel (data-shipsite-offer): short, no spaces, such as "pro-intro". */
   id: string;
   /** The plan's tier id (data-product). */
   tierId: string;
-  /** The button's words with today's price: "Get Studio — $2 first month". */
+  /** The button's words with today's price: "Get Pro — $1.95 first month". */
   button: string;
   /** The terms line under it: "then $9/month"; null when nothing follows today's price. */
   terms: string | null;
-  /** Straight to the plan's checkout: "/api/pay/checkout?plan=studio". */
+  /** Straight to the plan's checkout: "/api/pay/checkout?plan=pro". */
   href: string;
 };
 
@@ -181,6 +184,8 @@ const look = {
   track: { gridColumn: "1 / -1", height: "6px", borderRadius: "999px", background: "var(--line, rgba(127, 127, 127, 0.25))", overflow: "hidden" },
   sheet: { position: "fixed", insetInline: 0, bottom: 0, zIndex: 60, boxSizing: "border-box", display: "grid", gap: "8px", padding: "16px 16px calc(16px + env(safe-area-inset-bottom, 0px))", background: "var(--surface, Canvas)", color: "var(--text, CanvasText)", borderTop: "1px solid var(--line, rgba(127, 127, 127, 0.35))", borderRadius: "var(--radius, 16px) var(--radius, 16px) 0 0", boxShadow: "0 -8px 32px rgba(0, 0, 0, 0.18)", overflowY: "auto", outline: "none" },
   dismiss: { boxSizing: "border-box", width: "100%", minHeight: "44px", padding: "10px 16px", border: "1px solid var(--line, currentColor)", borderRadius: "var(--radius-control, 10px)", background: "transparent", color: "var(--text, inherit)", font: "inherit", fontWeight: 600, cursor: "pointer" },
+  /** The trust-refund line under an offer's button and terms: small muted text, every viewport. */
+  trust: { margin: "2px 0 0", fontSize: "0.75rem", color: "var(--text-muted, inherit)", textAlign: "center" },
 } satisfies Record<string, CSSProperties>;
 
 const fill = (share: number): CSSProperties => ({ display: "block", height: "100%", width: `${Math.max(4, Math.min(100, Math.round(share * 100)))}%`, background: "var(--accent, currentColor)", borderRadius: "999px" });
@@ -200,15 +205,17 @@ function Title({ level, id, dense = false, children }: { level: HeadingLevel; id
   return <Tag id={id} style={dense ? { ...look.title, ...look.denseTitle } : look.title}>{children}</Tag>;
 }
 
-function Checkout({ moment, offer, marks, salesLive = true, soonLabel, dense = false }: { moment: PaywallMoment; offer: PaywallOffer; marks: Marks; salesLive?: boolean; soonLabel?: string; dense?: boolean }) {
+function Checkout({ moment, offer, marks, salesLive = true, soonLabel, dense = false, lang }: { moment: PaywallMoment; offer: PaywallOffer; marks: Marks; salesLive?: boolean; soonLabel?: string; dense?: boolean; lang?: string }) {
   const buttonStyle = dense ? { ...look.button, ...look.denseButton } : look.button;
   const termsStyle = dense ? { ...look.terms, ...look.denseTerms } : look.terms;
+  const trust = <TrustRefundLine lang={lang} />;
   if (!salesLive) {
     // Free-first launch: sales not live, so no checkout control and no link into /api/pay.
     return (
       <>
         <button type="button" disabled style={{ ...buttonStyle, cursor: "default" }}>{soonLabel ?? offer.button}</button>
         {offer.terms ? <p style={termsStyle}>{offer.terms}</p> : null}
+        {trust}
       </>
     );
   }
@@ -216,7 +223,20 @@ function Checkout({ moment, offer, marks, salesLive = true, soonLabel, dense = f
     <>
       <a href={offer.href} {...ctaMarks(moment, offer, marks)} style={buttonStyle}>{offer.button}</a>
       {offer.terms ? <p style={termsStyle}>{offer.terms}</p> : null}
+      {trust}
     </>
+  );
+}
+
+/** The refund and cancellation line under every offer's button and terms, in the page's language. */
+function TrustRefundLine({ lang }: { lang?: string }) {
+  const t = uiStringsFor(lang ?? "en");
+  return (
+    <p style={look.trust}>
+      {t.trustLead}
+      {t.trustRefundLead}
+      <a href="/refunds/" style={{ color: "inherit" }}>{t.trustRefundPolicy}</a>
+    </p>
   );
 }
 
@@ -239,9 +259,11 @@ export type OfferCardProps = Marks & {
   headingLevel?: HeadingLevel;
   /** Compact type and spacing, for an offer set beside or under a tool result on one screen. */
   dense?: boolean;
+  /** The page's language, for the trust-refund line under the offer. */
+  lang?: string;
 };
 
-export function OfferCard({ moment = "result", offer, title, bullets, workaround, headingLevel = 3, salesLive = true, soonLabel, dense = false, ...marks }: OfferCardProps) {
+export function OfferCard({ moment = "result", offer, title, bullets, workaround, headingLevel = 3, salesLive = true, soonLabel, dense = false, lang, ...marks }: OfferCardProps) {
   const mine = useMomentSlot(moment, marks.experiment);
   const titleId = useTitleId();
   if (!mine || !offerIsShowable(offer) || !title.trim()) return null;
@@ -250,7 +272,7 @@ export function OfferCard({ moment = "result", offer, title, bullets, workaround
     <section aria-labelledby={titleId} {...cardMarks(moment, offer, marks)} style={dense ? { ...look.card, ...look.denseCard } : look.card}>
       <Title level={headingLevel} id={titleId} dense={dense}>{title}</Title>
       {shown.length ? <ul style={dense ? { ...look.list, ...look.denseList } : look.list}>{shown.map((line) => <li key={line}>{line}</li>)}</ul> : null}
-      <Checkout moment={moment} offer={offer} marks={marks} salesLive={salesLive} soonLabel={soonLabel} dense={dense} />
+      <Checkout moment={moment} offer={offer} marks={marks} salesLive={salesLive} soonLabel={soonLabel} dense={dense} lang={lang} />
       {workaround ? <p style={dense ? { ...look.aside, ...look.denseAside } : look.aside}>{workaround}</p> : null}
     </section>
   );
@@ -313,7 +335,7 @@ export function WaitCompare({ offer, title, freeSeconds, paidSeconds, freeLabel,
           <span aria-hidden="true" style={look.track}><span style={fill(paid / free)} /></span>
         </div>
       </dl>
-      <Checkout moment="wait" offer={offer} marks={marks} />
+      <Checkout moment="wait" offer={offer} marks={marks} lang={lang} />
     </section>
   );
 }
@@ -379,7 +401,7 @@ export function LimitCard({ offer, title, limit, freeLabel, paidLabel, unlimited
           <dd style={look.factValue}>{limit.paid === null ? unlimitedLabel : say(limit.paid)}</dd>
         </div>
       </dl>
-      <Checkout moment="limit" offer={offer} marks={marks} salesLive={salesLive} soonLabel={soonLabel} />
+      <Checkout moment="limit" offer={offer} marks={marks} salesLive={salesLive} soonLabel={soonLabel} lang={lang} />
       {workaround ? <p style={look.aside}>{workaround}</p> : null}
     </div>
   );
