@@ -1,8 +1,8 @@
 {
   "title": "Job Application Email Checker – Free Pre-Send Check",
-  "description": "Check the email that accompanies your job application before you send it: subject line, greeting, tone and length. Free, no sign-in for a first check.",
+  "description": "Check the email that accompanies your job application before you send it: subject line, opening, length, tone and follow-up. Free, no sign-in for a first check.",
   "h1": "Job Application Email Checker",
-  "heroText": "The email that carries your application gets read before the attachment does. Check its subject line, greeting, length and tone here — free, no sign-in for a first check.",
+  "heroText": "The email that carries your application gets read before the attachment does. Paste it into this application email checker and get a score before you hit send — free, no sign-in for a first check.",
   "ctas": [
     {
       "label": "Check your email",
@@ -12,84 +12,105 @@
   ],
   "sections": [
     {
-      "id": "what-it-checks",
-      "title": "The same checker, preset for the email",
-      "body": "This page runs the site's existing checker with the settings for the email that accompanies a job application, so the feedback fits the format a recruiter actually sees first.",
+      "id": "email-first",
+      "title": "Email checker first: paste your application email",
+      "body": "This page is the site's application email checker: the same checker that scores cover letters, preset for the email that carries them, so the feedback fits the format a recruiter actually sees first. Paste your email into the checker at the top of this page — free, no sign-in for a first check — and every item of feedback quotes the exact line it refers to, so the fix is specific: rewrite that line, not the whole email.",
       "items": [
         {
-          "title": "Subject line",
-          "body": "Whether it names the role, reads as an application, and avoids vagueness like \"Application\" on its own."
+          "title": "What the report includes",
+          "body": "A score with per-item feedback on the subject line, opening, length, tone and follow-up, each quoting the text from your email it refers to. If you want to know what the score actually means before you trust it, [the scoring methodology](/methodology/) explains what the checker reads and where your judgment still matters."
         },
         {
-          "title": "Greeting",
-          "body": "Whether you address a person where you can, and the greeting matches how formal the rest of the email is."
+          "title": "Keyword match with the job description",
+          "body": "Paste the job description in the second box and the report also shows how well your wording matches its keywords — the same match a screening step might look for. Without one you still get the subject line, opening, length and tone feedback."
         },
         {
-          "title": "Length",
-          "body": "Whether the body is short enough to be read in an inbox and long enough to say why you're writing."
-        },
-        {
-          "title": "Tone",
-          "body": "Whether the register is professional without tipping into stiff or overly familiar."
+          "title": "One checker, not a separate tool",
+          "body": "This is the same checker that scores cover letters on our home page, preset here for the email. Check the email on this page, then check the letter it attaches on the home page."
         }
       ]
     },
     {
-      "id": "filler-and-tone",
-      "title": "Catches the wording you've stopped seeing",
-      "body": "After a few revisions you stop noticing your own filler. The check flags filler phrases and overly casual wording before a recruiter reads them, quoting the exact line so you can decide what to cut."
+      "id": "subject-line",
+      "title": "Subject line: role and name, no vagueness",
+      "body": "A job application email subject line has one job: tell the reader what this is and who it's from before they open it. The check flags a subject that doesn't name the role, doesn't read as an application, or is vague — \"Application\" on its own says nothing in an inbox with forty of them. \"Application for Marketing Coordinator — Alex Chen\" says everything in the space a phone preview gives it."
     },
     {
-      "id": "keyword-match",
-      "title": "How well the email matches the job",
-      "body": "Paste the job description alongside your email and the report shows how well your wording matches its keywords — the same match a screening step might look for. Without a job description you still get the subject line, greeting, length and tone feedback."
-    },
-    {
-      "id": "email-vs-letter",
-      "title": "What belongs in the email, what belongs in the letter",
-      "body": "The most common application-email mistake is writing the cover letter twice. Use this list to divide the work between the email body and the attached letter — and if you want to see what a finished letter should carry, our [annotated cover letter examples](/cover-letter-examples/) mark the sentences that lose points in each one.",
+      "id": "opening-line",
+      "title": "Opening line: the role, not your resume",
+      "body": "The first line names the role and the fact that your application is attached — it does not restate your resume. The most common application-email mistake is writing the cover letter twice: the email is a note that hands over the attachment, and the detailed case for hiring you lives in the letter.",
       "items": [
         {
-          "title": "Email: subject and greeting",
-          "body": "The role in the subject line, a named greeting where possible, and nothing else above the first sentence."
-        },
-        {
           "title": "Email: the reason you're writing",
-          "body": "Two or three sentences: the role, that your application is attached, and one line on why you fit. The email is a note that hands over the attachment."
+          "body": "Two or three sentences: the role, that your application is attached, one line on why you fit. That's the whole note."
         },
         {
           "title": "Email: the sign-off",
-          "body": "Your name and a way to reach you. That's the whole close — no recap, no second pitch."
+          "body": "Your name and a way to reach you. No recap, no second pitch."
         },
         {
           "title": "Letter: the full argument",
-          "body": "The detailed case for hiring you — evidence, examples, fit with the role — lives in the attached cover letter, not in the email body."
-        },
-        {
-          "title": "Letter: the tailored detail",
-          "body": "Role-specific language and keywords belong in the letter, where there's room to make the match properly instead of name-dropping them in the email."
+          "body": "Evidence, examples and fit with the role belong in the attached cover letter, where there's room to make the match properly. Our [annotated cover letter examples](/cover-letter-examples/) mark the sentences that lose points in each one."
         }
       ]
     },
     {
-      "id": "report",
-      "title": "What the report includes",
-      "body": "You get a score with per-item feedback, and each item quotes the text from your email it refers to. The problem is named at the exact line, so the fix is specific: rewrite that line, not the whole email. If you want to know what the score actually means before you trust it, [the scoring methodology](/methodology/) explains what the checker reads, the five dimensions it scores and where your judgment still matters."
+      "id": "length",
+      "title": "Length: what a hiring inbox actually reads",
+      "body": "A hiring inbox reads previews, not essays: the subject line and roughly the first two lines of the body are what get seen on a phone before anything is opened. Keep the body to a short screen — the role, that the application is attached, one line on why you fit — and the check flags a body that rambles past what a recruiter will read before deciding whether to open the attachment."
     },
     {
-      "id": "free",
-      "title": "Free to start",
-      "body": "Your first check needs no sign-in. Paid tiers offer more checks for an active application season. If a check ever misleads you, tell us — refunds follow our [refunds policy](/refunds/)."
+      "id": "tone",
+      "title": "Tone: warmer than a cover letter",
+      "body": "An email is read like a message, not a document: professional, but a step warmer than the letter it carries. After a few revisions you stop noticing your own filler, so the check flags filler phrases and overly casual wording before a recruiter reads them, quoting the exact line so you can decide what to cut — stiff openers and sign-offs included."
     },
     {
-      "id": "one-checker",
-      "title": "One checker, not a separate tool",
-      "body": "This is the same checker that scores cover letters on our home page, preset here for the email that carries them. Check the email on this page, then check the letter it attaches on the home page."
+      "id": "follow-up",
+      "title": "The follow-up email: timing and wording",
+      "body": "A follow-up email after application is welcome once: about a week to ten days after you applied, if you haven't heard back. Keep it to three sentences — the role, when you applied, and an offer to provide anything else — and don't attach the application again. The checker applies the same subject-line and length rules to a follow-up, so run it through here before it goes."
     },
     {
-      "id": "check-yours",
-      "title": "Check your email before it goes",
-      "body": "Paste your application email into the checker at the top of this page. Still drafting the letter to send with it? [How to write a cover letter, step by step](/how-to-write-a-cover-letter/) builds one in seven steps, each with a paste-in self-check."
+      "id": "before-after",
+      "title": "Before and after: one application email fixed",
+      "body": "One application email, and the lines the check points at in it. Every fix is a line the checker names — not a rewrite of the whole email:",
+      "table": {
+        "columns": ["Before", "After", "What the check flags"],
+        "rows": [
+          {
+            "cells": [
+              "Subject: \"Application\"",
+              "\"Application for Marketing Coordinator — Alex Chen\"",
+              "Vague subject: no role, no name, no way to tell it apart in a full inbox."
+            ]
+          },
+          {
+            "cells": [
+              "\"To Whom It May Concern,\"",
+              "\"Dear Ms. Alvarez,\"",
+              "Unaddressed greeting: use a named reader where the posting gives one."
+            ]
+          },
+          {
+            "cells": [
+              "\"I am writing to express my interest in the position posted on your website. I have a proven track record of driving results across multiple channels.\"",
+              "\"I'm applying for the Marketing Coordinator role I saw on your careers page — my application is attached.\"",
+              "Filler opener and a resume recap: the opening line names the role, not qualifications."
+            ]
+          },
+          {
+            "cells": [
+              "Three paragraphs ending in a second pitch",
+              "Three sentences and a sign-off with your name",
+              "Too long for an inbox preview: the full argument belongs in the attached letter."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "switch",
+      "title": "Switch to the cover letter checker",
+      "body": "The email is only half of what a recruiter reads. [Check the cover letter it attaches](/) on the home page — the same checker, scoring the letter against the job description. Still writing the letter itself? [How to write a cover letter, step by step](/how-to-write-a-cover-letter/) builds one in seven steps, each with a paste-in self-check."
     }
   ],
   "faq": [
@@ -98,8 +119,16 @@
       "answer": "No. It's a checker, not a generator: it shows you what to fix and quotes the line, and the rewriting stays with you."
     },
     {
+      "question": "When should I send a follow-up email after applying?",
+      "answer": "About a week to ten days after applying, if you haven't heard back — once, not repeatedly. Keep it to three sentences and run it through the checker here like any other application email."
+    },
+    {
       "question": "What happens to my email after the check?",
       "answer": "It's checked and, in the free tier's run, deleted when the job finishes."
     }
-  ]
+  ],
+  "switch": {
+    "title": "Switch to the cover letter checker",
+    "body": "The email is only half of what a recruiter reads. [Check the cover letter it attaches](/) on the home page — the same checker, scoring the letter against the job description. Still writing the letter itself? [How to write a cover letter, step by step](/how-to-write-a-cover-letter/) builds one in seven steps, each with a paste-in self-check."
+  }
 }
