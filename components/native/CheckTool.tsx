@@ -371,21 +371,6 @@ export function CheckTool({ t, requireJob = true, salesLive = false }: CheckTool
       ) : error ? (
         <p role="alert" className="tool-error">{error}</p>
       ) : null}
-      {quota ? (
-        <>
-          <LimitCard
-            offer={ENTRY_OFFER}
-            title={t.limitTitle}
-            limit={PLAN_LIMITS}
-            freeLabel={t.limitFreeLabel}
-            paidLabel={t.limitPaidLabel}
-            formatValue={(value) => `${value} ${t.limitUnit}`}
-            salesLive={salesLive}
-            soonLabel={t.ctaComingSoon}
-          />
-          <p className="tool-note">{t.limitWorkaround}</p>
-        </>
-      ) : null}
       {status === "working" ? (
         <div className="tool-progress">
           <p>{stage}</p>
@@ -508,7 +493,23 @@ export function CheckTool({ t, requireJob = true, salesLive = false }: CheckTool
           </div>
         ) : null}
       </div>
-      {scoreValue !== null ? (
+      {quota ? (
+        <div className="tool-limit">
+          <LimitCard
+            offer={ENTRY_OFFER}
+            dense
+            title={t.limitTitle}
+            limit={PLAN_LIMITS}
+            freeLabel={t.limitFreeLabel}
+            paidLabel={t.limitPaidLabel}
+            formatValue={(value) => `${value} ${t.limitUnit}`}
+            salesLive={salesLive}
+            soonLabel={t.ctaComingSoon}
+          />
+          <p className="tool-note">{t.limitWorkaround}</p>
+        </div>
+      ) : null}
+      {scoreValue !== null && !quota ? (
         <div className="tool-offer">
           <OfferCard
             moment="result"
