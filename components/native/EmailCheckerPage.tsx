@@ -66,6 +66,15 @@ export function EmailCheckerPage({ content, config }: { content: PageContent; co
             </div>
           </section>
         ) : null}
+        <section id="related" className="ss-section">
+          <div className="ss-container">
+            <p className="ss-body">
+              Still writing the letter itself? The{" "}
+              <a href="/how-to-write-a-cover-letter/">step-by-step guide to writing a cover letter</a>{" "}
+              takes you from salutation to closing, then sends you back here to check the finished draft.
+            </p>
+          </div>
+        </section>
         <section className="ss-closing field-band">
           <div className="ss-container ss-closing-inner">
             <h2>{content.ctas?.[0]?.label ?? t.checkReady}</h2>

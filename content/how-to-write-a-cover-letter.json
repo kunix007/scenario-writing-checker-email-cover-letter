@@ -1,0 +1,142 @@
+{
+  "title": "How to Write a Cover Letter: 7 Steps + Self-Check",
+  "description": "A step-by-step guide to writing a cover letter that passes screening — then paste your draft into the free checker for sentence-by-sentence fixes.",
+  "h1": "How to Write a Cover Letter, Step by Step",
+  "heroText": "A cover letter has one job: convince a hiring manager, in under a minute of reading, that you understood this posting and can back it up. This page walks you through writing one in seven steps — from salutation to closing — then gives you a way to check your finished draft sentence by sentence before you send it.",
+  "ctas": [
+    {
+      "label": "Check your letter free",
+      "href": "/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "structure",
+      "title": "What goes where: the format, salutation to closing",
+      "body": "Before writing, know the shape. A cover letter is a short argument in four blocks, laid out like a business letter: your contact details and the date at the top, the salutation, three or four short paragraphs of body, and a sign-off. A hiring manager reads the salutation, the first two lines, and the closing before anything else — so those three spots earn the most care.",
+      "items": [
+        {
+          "title": "The seven steps at a glance",
+          "body": "1. Research the company and pick the right salutation. 2. Write a two-line opening that names the role and one reason you fit. 3. Build the body from the job description's own keywords. 4. Prove your claims with results, not adjectives. 5. Close with a specific next step. 6. Cut everything the resume already says. 7. Run a self-check on the finished draft."
+        },
+        {
+          "title": "What belongs in the letter",
+          "body": "Why this job, proof you can do it, and a request for the next step. That's the whole content list — everything else is decoration the reader skims past."
+        }
+      ]
+    },
+    {
+      "id": "step-1",
+      "title": "Step 1: Research the company, then pick the salutation",
+      "body": "Ten minutes on the company's site, the posting, and the team's LinkedIn pages tells you what the role is actually for — and often, who is doing the hiring. A salutation with a real name signals you wrote to a person; the rest of the letter gets read in that light.",
+      "items": [
+        {
+          "title": "How to find the hiring manager's name",
+          "body": "Check the posting for a contact line, the company's careers page, and LinkedIn for the team you'd join — a hiring manager, the department head, or the recruiter posting the role. Address that person directly."
+        },
+        {
+          "title": "When you can't find a name",
+          "body": "Write \"Dear Hiring Manager\" and move on — don't spend more time hunting. \"To Whom It May Concern\" and \"Dear Sir/Madam\" read as form letters, the exact opposite of the impression step 1 buys you."
+        }
+      ]
+    },
+    {
+      "id": "step-2",
+      "title": "Step 2: The two-line opening",
+      "body": "The first two lines are the most-read part of the letter, so spend them on substance: name the role, then give one concrete reason you fit it — written in the order the hiring manager actually reads. Skip \"I am writing to apply for.\" The subject line or attachment already said that.",
+      "items": [
+        {
+          "title": "Weak opening",
+          "body": "\"I am writing to express my keen interest in the Marketing Coordinator role. I believe I would be a great fit for this position.\" Two lines, zero information."
+        },
+        {
+          "title": "Strong opening",
+          "body": "\"Your posting for a Marketing Coordinator asks for someone who can run email campaigns end to end — I've owned the monthly newsletter and drip campaigns at my current company for two years.\" Role named, fit proven, reader hooked."
+        }
+      ]
+    },
+    {
+      "id": "step-3",
+      "title": "Step 3: Build the body from the job description's keywords",
+      "body": "Applicant tracking systems screen letters the same way they screen resumes: they look for the posting's own words for skills and responsibilities. A letter that never echoes the job description reads — to both software and human — as one sent to fifty employers.",
+      "items": [
+        {
+          "title": "Map each claim to a requirement",
+          "body": "List the posting's requirements, then write one paragraph of proof per requirement, using the posting's terminology naturally. If it asks for \"client onboarding,\" say client onboarding — not \"helping customers get started,\" which the keyword match scores as nothing."
+        },
+        {
+          "title": "Natural, not stuffed",
+          "body": "Echo the description where you have real proof, never as a list of skills with no evidence. If your draft bends over backward to repeat the posting, a hiring manager will notice that too."
+        }
+      ]
+    },
+    {
+      "id": "step-4",
+      "title": "Step 4: Tell results with numbers, not adjectives",
+      "body": "\"Hard-working team player\" appears in every letter the manager received this week and proves nothing. A result with a number is something only you can say — and it's the difference between asserting a quality and demonstrating it.",
+      "items": [
+        {
+          "title": "Claim versus proof",
+          "body": "\"I have strong project management skills\" is a claim. \"I coordinated a six-person team to ship the client portal two weeks ahead of schedule\" is proof. One sentence of proof outweighs a paragraph of adjectives."
+        },
+        {
+          "title": "What to leave out",
+          "body": "Leave out your full work history — that's the resume's job, and the letter re-reading it aloud wastes its own lines. Leave out salary, availability logistics, flattery about the company, and apologies about what you lack. Keep the two or three results that answer this posting's biggest requirements."
+        }
+      ]
+    },
+    {
+      "id": "step-5",
+      "title": "Step 5: Close with a next step — and dodge the three classic mistakes",
+      "body": "End by asking for something specific: an interview, a call, a conversation about the timeline. \"I look forward to hearing from you\" waits passively; \"I'd welcome the chance to discuss how the onboarding project maps to your Q3 goals\" invites a reply. Then, before you finish, run your draft against the three mistakes that lose screenings most often.",
+      "items": [
+        {
+          "title": "Mistake 1: the generic opener",
+          "body": "Loses points: \"To Whom It May Concern, I am writing to apply for the position advertised.\" Costs you the salutation and the opening in one move.\nApproved: \"Dear Ms. Alvarez, Your posting for a customer success manager asks for someone who has turned around at-risk accounts — that's been most of my last two years.\""
+        },
+        {
+          "title": "Mistake 2: all adjectives, no evidence",
+          "body": "Loses points: \"I am a results-driven professional with excellent communication skills and a proven track record.\"\nApproved: \"Last year I renegotiated three vendor contracts, cutting our annual software spend by 22% — and presented the case to the board myself.\""
+        },
+        {
+          "title": "Mistake 3: the weak or passive close",
+          "body": "Loses points: \"Thank you for your time and consideration. I look forward to hearing from you at your earliest convenience.\"\nApproved: \"I'd welcome a conversation about how my enrollment work applies to your fall intake — I'm reachable any weekday at the number below.\""
+        }
+      ]
+    },
+    {
+      "id": "self-check",
+      "title": "Step 7: Check the finished draft before you send it",
+      "body": "Reading your own letter catches typos; it rarely catches the deductions — the stiff phrase, the vague claim, the requirement you never answered. That's what a second pass by the checker is for: paste your finished draft into the free cover letter checker, add the job you're targeting, and see the deductions and fixes sentence by sentence, on the spot, with no sign-up. Every step above ends at the same paste-in check — teaching you the letter is half the job; verifying yours is the other half.",
+      "items": [
+        {
+          "title": "What the check gives you",
+          "body": "A sentence-by-sentence problem list with the exact lines quoted and fixes suggested — so you revise against your own letter, not a generic template. After you fix them, check again and watch the score move."
+        },
+        {
+          "title": "When your letter lives in an email body",
+          "body": "The same check covers short application emails — use the email checker for drafts written to be sent in the message itself rather than attached."
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "question": "How long should a cover letter be?",
+      "answer": "Short enough to scan in under a minute: three or four tight paragraphs on a single page, roughly 250 to 400 words. If a paragraph re-reads your resume, cut it — length discipline is one of the six parts the checker scores. If you learn best from finished models, [the annotated cover letter examples](/cover-letter-examples/) show the right length in five full letters."
+    },
+    {
+      "question": "Do I still need a cover letter if the posting doesn't ask for one?",
+      "answer": "When it's optional, a good one is an edge and a bad one is a liability. If you write it, make it pass the same bar: real salutation, concrete opening, proof with numbers. If you'd only produce a generic one, skip it."
+    },
+    {
+      "question": "Isn't this just my resume in paragraph form?",
+      "answer": "No — and writing it that way is the most common structural mistake. The resume lists your history; the letter argues you fit one specific posting. If your letter repeats resume lines, replace them with the requirement-by-requirement proof from step 3."
+    },
+    {
+      "question": "How do I check my letter against a specific job's keywords before applying?",
+      "answer": "Paste the draft and the posting into the free checker on the home page, and the feedback includes how well your letter matches the job description. For a deeper look at keyword matching specifically, the ATS checker page breaks that score down on its own."
+    }
+  ]
+}
