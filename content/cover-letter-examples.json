@@ -72,11 +72,11 @@
     {
       "id": "losing-sentences",
       "title": "The sentences that lose points, and why",
-      "body": "These are the lines the checker flags in each sample — quoted exactly, with the reason each one costs points.",
+      "body": "The lines the checker flags in each sample, and the reason each one costs points.",
       "items": [
         {
           "title": "Administrative assistant",
-          "body": "“I am writing to express my keen interest” — a wasted opening that never mentions the posting. “A hard-working, detail-oriented team player who always goes above and beyond” — four claims, no evidence; this is the filler the checker exists to catch. “I am passionate about delivering excellence and would be a great asset” — a claim no sentence before it supports."
+          "body": "The opening two sentences spend the letter's most-read lines on filler: an opener that never mentions the posting, then four work-ethic claims with no evidence behind any of them — exactly what the checker exists to catch. The closing line promises excellence and calls the writer a great asset, but nothing earlier in the letter supports either claim."
         },
         {
           "title": "Sales",
@@ -103,7 +103,7 @@
       "items": [
         {
           "title": "Administrative assistant",
-          "body": "Before: “I am writing to express my keen interest in the Administrative Assistant role.”\nAfter: “Your posting asks for someone who can own a busy front desk without supervision — that has been my actual job for three years.”"
+          "body": "Before: the sample's generic opener (the keen-interest line quoted above).\nAfter: “Your posting asks for someone who can own a busy front desk without supervision — that has been my actual job for three years.”"
         },
         {
           "title": "Sales",
