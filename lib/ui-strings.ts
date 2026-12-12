@@ -49,6 +49,7 @@ const primary = {
   beforeAfter: "Re-check: {before} → {after}, {delta}",
   scoreBefore: "Before",
   scoreAfter: "After",
+  exportReportLink: "Download this report as a text file",
 
   limitTitle: "You've used your free full checks",
   limitUnit: "full checks",

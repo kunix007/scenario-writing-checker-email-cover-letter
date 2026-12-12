@@ -147,25 +147,39 @@ Score Length on fit (a full page, neither a paragraph nor two pages), Structure 
 async function callGemini(env, letter, jobDescription) {
   const apiKey = env.LLM_API_KEY;
   if (!apiKey) return { notConnected: true };
-  const model = env.LLM_MODEL ?? "gemini-2.5-flash";
+  const model = env.LLM_MODEL ?? "gemini-3.5-flash-lite";
   const url = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`;
-  const response = await fetch(url, {
-    method: "POST",
-    headers: { "Content-Type": "application/json", "x-goog-api-key": apiKey },
-    body: JSON.stringify({
-      systemInstruction: { parts: [{ text: SYSTEM_PROMPT }] },
-      contents: [{ role: "user", parts: [{ text: `JOB DESCRIPTION:\n${jobDescription}\n\nCOVER LETTER:\n${letter}` }] }],
-      generationConfig: { temperature: 0.2, responseMimeType: "application/json" },
-    }),
+  const payload = JSON.stringify({
+    systemInstruction: { parts: [{ text: SYSTEM_PROMPT }] },
+    contents: [{ role: "user", parts: [{ text: `JOB DESCRIPTION:\n${jobDescription}\n\nCOVER LETTER:\n${letter}` }] }],
+    generationConfig: { temperature: 0.2, responseMimeType: "application/json" },
   });
-  if (!response.ok) {
-    const detail = await response.text();
-    throw new Error(`llm_status_${response.status}: ${detail.slice(0, 300)}`);
+  // The provider throws sporadic 503 "high demand" and empty answers; one
+  // short retry on a transient failure keeps a visitor's check from dying
+  // on a spike that lasts a second.
+  let lastError = new Error("llm_unreachable");
+  for (let attempt = 0; attempt < 2; attempt++) {
+    if (attempt > 0) await new Promise((resolve) => setTimeout(resolve, 1200));
+    const response = await fetch(url, {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "x-goog-api-key": apiKey },
+      body: payload,
+    });
+    if (!response.ok) {
+      const detail = await response.text();
+      lastError = new Error(`llm_status_${response.status}: ${detail.slice(0, 300)}`);
+      if (response.status === 429 || response.status >= 500) continue;
+      throw lastError;
+    }
+    const data = await response.json();
+    const text = data?.candidates?.[0]?.content?.parts?.map((p) => p.text ?? "").join("") ?? "";
+    if (!text) {
+      lastError = new Error("empty_model_output");
+      continue;
+    }
+    return { verdict: normalizeVerdict(extractJson(text)) };
   }
-  const data = await response.json();
-  const text = data?.candidates?.[0]?.content?.parts?.map((p) => p.text ?? "").join("") ?? "";
-  if (!text) throw new Error("empty_model_output");
-  return { verdict: normalizeVerdict(extractJson(text)) };
+  throw lastError;
 }
 
 async function handleCheck(request, env) {
@@ -496,7 +510,7 @@ async function handleContact(request, env) {
 // paywall_shown, cta_click. No letter or job-description text is accepted —
 // props are kept to short scalar values.
 const EVENT_NAMES = new Set([
-  "page_view", "task_start", "task_complete", "task_error", "tool_job",
+  "page_view", "task_start", "task_complete", "task_error", "tool_job", "export",
   "price_view", "first_paid_use", "paywall_shown", "cta_click", "check_run",
 ]);
 
@@ -517,32 +531,36 @@ async function handleEvent(request, env) {
   const sid = typeof body?.sid === "string" ? body.sid.slice(0, 64) : null;
   const visit = typeof body?.visit === "string" ? body.visit.slice(0, 64) : null;
   // Idempotent: a fresh local/dev D1 without the migration applied still works.
+  // Canonical row shape: id "evt_" + 16 hex, columns id/name/path/props/
+  // occurred_at/sid — the shape the site's event record is read with.
   await runSql(
     env,
     `CREATE TABLE IF NOT EXISTS shipsite_events (
       id TEXT PRIMARY KEY,
       name TEXT NOT NULL,
       path TEXT,
-      props_json TEXT,
+      props TEXT,
       sid TEXT,
       visit TEXT,
       occurred_at TEXT NOT NULL
     )`,
   );
-  // Schema migration: a database created before props was renamed to
-  // props_json still holds the legacy "props" column, and CREATE TABLE IF
+  // Schema migration: a database created by an earlier version still holds
+  // the props column under its old name props_json, and CREATE TABLE IF
   // NOT EXISTS does nothing there. Rename the column once, then carry on.
   const tableInfo = await env.DB.prepare(`SELECT name FROM pragma_table_info('shipsite_events')`).all();
   const columns = (tableInfo?.results ?? []).map((col) => col.name);
-  if (columns.includes("props") && !columns.includes("props_json")) {
-    await runSql(env, `ALTER TABLE shipsite_events RENAME COLUMN props TO props_json`);
+  if (columns.includes("props_json") && !columns.includes("props")) {
+    await runSql(env, `ALTER TABLE shipsite_events RENAME COLUMN props_json TO props`);
   }
   await runSql(env, `CREATE INDEX IF NOT EXISTS idx_shipsite_events_name_time ON shipsite_events (name, occurred_at)`);
   await runSql(env, `CREATE INDEX IF NOT EXISTS idx_shipsite_events_visit_time ON shipsite_events (visit, occurred_at)`);
+  const eventIdBytes = crypto.getRandomValues(new Uint8Array(8));
+  const eventId = "evt_" + Array.from(eventIdBytes, (b) => b.toString(16).padStart(2, "0")).join("");
   await runSql(
     env,
-    `INSERT INTO shipsite_events (id, name, path, props_json, sid, visit, occurred_at) VALUES (?, ?, ?, ?, ?, ?, ?)`,
-    crypto.randomUUID(),
+    `INSERT INTO shipsite_events (id, name, path, props, sid, visit, occurred_at) VALUES (?, ?, ?, ?, ?, ?, ?)`,
+    eventId,
     name,
     path,
     JSON.stringify(props),
@@ -567,7 +585,7 @@ async function handleEvent(request, env) {
 // never invents a count, a comment or a name.
 async function handleConversionProof(env) {
   const weekAgo = new Date(Date.now() - 7 * DAY_MS).toISOString();
-  const notProbe = "COALESCE(json_extract(props_json, '$.probe'), 0) = 0";
+  const notProbe = "COALESCE(json_extract(props, '$.probe'), 0) = 0";
   const count = async (sql, ...binds) => {
     const res = await env.DB.prepare(sql).bind(...binds).first();
     return Number(res?.n ?? 0);
@@ -576,7 +594,7 @@ async function handleConversionProof(env) {
   try {
     const [visits7d, toolStarts7d, results7d, resultsTotal] = await Promise.all([
       count(
-        `SELECT COUNT(*) AS n FROM shipsite_events WHERE name = 'page_view' AND occurred_at >= ? AND ${notProbe} AND COALESCE(json_extract(props_json, '$.entrance'), 0) = 1`,
+        `SELECT COUNT(*) AS n FROM shipsite_events WHERE name = 'page_view' AND occurred_at >= ? AND ${notProbe} AND COALESCE(json_extract(props, '$.entrance'), 0) = 1`,
         weekAgo,
       ),
       count(

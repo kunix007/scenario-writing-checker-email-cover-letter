@@ -5,7 +5,7 @@
 // instant pre-check in the browser (real rules, zero cost) and then asks the
 // site's Worker (POST /api/check) for the full AI check.
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import type { UiStrings } from "@/lib/ui-strings";
 import { formatMessage } from "@/lib/ui-strings";
 import { nextAttemptId, track } from "@/lib/analytics";
@@ -261,6 +261,10 @@ export function CheckTool({ t, requireJob = true, salesLive = false }: CheckTool
         setStatus("done");
         setProgress(100);
         track("task_error", { attempt_id: attemptId, reason: "not_connected" });
+        // The pre-check result above is a real result the visitor keeps and
+        // uses, so the task completed for them even though the full AI check
+        // is not wired up yet (the 429 and email-only paths do the same).
+        track("task_complete", { attempt_id: attemptId, partial: true, reason: "not_connected" });
         resultRef.current?.scrollIntoView({ behavior: "smooth", block: "nearest" });
         return;
       }
@@ -277,6 +281,10 @@ export function CheckTool({ t, requireJob = true, salesLive = false }: CheckTool
       setStatus("done");
       setProgress(100);
       track("task_error", { attempt_id: attemptId, reason: "network_or_server_error" });
+        // The pre-check score above stays on the page and downloads, so the
+        // visitor's task still completed, degraded (the 429 and 503 paths do
+        // the same for their own failure reasons).
+        track("task_complete", { attempt_id: attemptId, partial: true, reason: "server_error" });
     }
   };
 
@@ -285,6 +293,38 @@ export function CheckTool({ t, requireJob = true, salesLive = false }: CheckTool
   const scoreValue = full?.score ?? precheck?.score ?? null;
   const scoreSource = full ? t.fullTitle : precheck ? t.precheckTitle : "";
   const surfaceState = scoreValue !== null ? "result" : error ? "validation_error" : undefined;
+
+  // The report a visitor can download: every score and finding the result
+  // shows, as plain text, served to the export link below as a Blob URL.
+  const reportText = useMemo(() => {
+    if (scoreValue === null) return "";
+    const lines: string[] = [full ? t.fullTitle : t.precheckTitle, `${t.scoreLabel}: ${scoreValue}/100`];
+    if (full?.summary) lines.push("", `${t.summaryTitle}:`, full.summary);
+    if (full?.dimensions?.length) {
+      lines.push("", `${t.dimensionHeader}:`);
+      for (const d of full.dimensions) {
+        lines.push(`- ${d.dimension}: ${d.score}/100`);
+        for (const n of d.notes ?? []) lines.push(`  - ${n}`);
+      }
+    }
+    if (precheck?.findings.length) {
+      lines.push("", `${t.findingsTitle}:`);
+      for (const f of precheck.findings) lines.push(`- ${f.title}: ${f.detail}`);
+    }
+    if (precheck?.matched.length) lines.push("", `${t.matchedTitle}: ${precheck.matched.join(", ")}`);
+    if (precheck?.missing.length) lines.push("", `${t.missingTitle}: ${precheck.missing.join(", ")}`);
+    return lines.join("\n");
+  }, [t, full, precheck, scoreValue]);
+  const [reportUrl, setReportUrl] = useState("");
+  useEffect(() => {
+    if (!reportText) {
+      setReportUrl("");
+      return;
+    }
+    const url = URL.createObjectURL(new Blob([reportText], { type: "text/plain;charset=utf-8" }));
+    setReportUrl(url);
+    return () => URL.revokeObjectURL(url);
+  }, [reportText]);
 
   return (
     <PaywallMoments>
@@ -451,6 +491,19 @@ export function CheckTool({ t, requireJob = true, salesLive = false }: CheckTool
                   </>
                 ) : null}
               </div>
+            ) : null}
+            {reportUrl ? (
+              <p className="tool-note tool-export">
+                <a
+                  href={reportUrl}
+                  download="cover-letter-check-report.txt"
+                  data-shipsite-export="cover-letter-check"
+                  onClick={() => {
+                    const id = attemptRef.current;
+                    track("export", id ? { format: "txt", attempt_id: id } : { format: "txt" });
+                  }}
+                >{t.exportReportLink}</a>
+              </p>
             ) : null}
           </div>
         ) : null}
