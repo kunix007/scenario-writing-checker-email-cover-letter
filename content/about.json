@@ -101,7 +101,33 @@
     {
       "id": "who-its-for",
       "title": "Who it's for",
-      "body": "It's built for job seekers applying in the English market who send out many applications and want each one checked before it goes — the letter or email is written; the question is whether it will survive the reader. It is not for HR teams or recruiters screening candidates, and not an exam or academic-writing tool: how it differs from a generator or a resume checker is in the [FAQ below](#faq).\n\nThe effort is worth it, too: Jobscan's analysis of 12.4 million job applications found that including a cover letter increased interview rates by 3.8 times, so a letter worth sending is worth checking first ([their breakdown](https://www.jobscan.co/blog/should-you-include-cover-letter/))."
+      "body": "It's built for job seekers applying in the English market who send out many applications and want each one checked before it goes — the letter or email is written; the question is whether it will survive the reader. It is not for HR teams or recruiters screening candidates, and not an exam or academic-writing tool: how it differs from a generator or a resume checker is in the [FAQ below](#faq).\n\nThe effort is worth it, too: Jobscan's analysis of 12.4 million job applications found that including a cover letter increased interview rates by 3.8 times, so a letter worth sending is worth checking first ([their breakdown](https://www.jobscan.co/blog/should-you-include-cover-letter/)).",
+      "table": {
+        "columns": [
+          "Built for",
+          "Not built for"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Job seekers applying in the English market",
+              "HR teams or recruiters screening candidates"
+            ]
+          },
+          {
+            "cells": [
+              "Applicants who send out many applications and want each one checked before it goes",
+              "Exam or academic writing"
+            ]
+          },
+          {
+            "cells": [
+              "A letter or email already written — the question is whether it survives the reader",
+              "A generator that writes the letter from scratch"
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "your-draft",
