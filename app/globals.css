@@ -100,11 +100,14 @@
 }
 .ss-section { padding-top: var(--space-section); }
 .ss-section > .ss-container > h2 { margin: 0 0 var(--space-group); }
-/* One measure across the page: headings share the reading column's width (44rem at the
-   reading size, the same line the .ss-body paragraphs read on), so right edges stop jumping. */
+/* One measure across the page: the reading column is 44rem, and the kit's own
+   measure joins it (--ss-measure: the flow paragraphs, FAQ answers and index
+   columns), so headings and stacked body text share one width and the right
+   edges stop jumping. */
+:root:root { --ss-measure: 44rem; }
 .ss-section > .ss-container > h1,
-.ss-section > .ss-container > h2 { max-width: 44rem; }
-.ss-body { color: var(--text); margin: 0 0 var(--space-group); max-width: 44rem; }
+.ss-section > .ss-container > h2 { max-width: var(--ss-measure); }
+.ss-body { color: var(--text); margin: 0 0 var(--space-group); max-width: var(--ss-measure); }
 /* Several body paragraphs (BodyText): keep the same measure, space the paragraphs */
 .ss-body-multi p { margin-bottom: 16px; }
 .ss-body-multi p:last-child { margin-bottom: 0; }
@@ -118,7 +121,7 @@
   gap: var(--space-related);
 }
 .ss-card h3 { margin: 0 0 8px; }
-.ss-card p { margin: 0 0 12px; color: var(--text-muted); max-width: 62ch; }
+.ss-card p { margin: 0 0 12px; color: var(--text-muted); max-width: var(--ss-measure); }
 .ss-card p:last-child { margin-bottom: 0; }
 
 /* ---------- Header ---------- */
@@ -252,7 +255,7 @@
   color: #cfe0d7;
   font-size: var(--type-lead);
   margin: 0;
-  max-width: 62ch;
+  max-width: var(--ss-measure);
 }
 .hero-tool { grid-area: tool; }
 .hero-aside-link { margin: 16px 0 0; color: #cfe0d7; }
@@ -424,7 +427,7 @@
   .price-tiers { grid-template-columns: 1fr; }
 }
 .price-tier-featured { grid-column: 1 / -1; }
-.price-tier-featured > * { max-width: 62ch; }
+.price-tier-featured > * { max-width: var(--ss-measure); }
 .price-tier {
   background: var(--surface);
   border-radius: var(--radius);
@@ -508,9 +511,9 @@
   padding-top: var(--space-group);
 }
 .article h1 { margin: 0 0 16px; }
-.article-lede { color: var(--text-muted); font-size: var(--type-lead); margin: 0 0 var(--space-group); }
+.article-lede { color: var(--text-muted); font-size: var(--type-lead); margin: 0 0 var(--space-group); max-width: var(--ss-measure); }
 .article-items { margin: 0; display: grid; gap: var(--space-related); }
-.article-item p { margin: 0; max-width: 44rem; }
+.article-item p { margin: 0; max-width: var(--ss-measure); }
 .article-item-title { font-weight: 700; }
 /* Cover letter examples page: the sample index beside the prose, letters as
    numbered figures, annotation lists as tables — from the shared ss kit. */
@@ -520,8 +523,8 @@
 .letter-figure { margin: var(--space-related) 0 0; }
 .letter-figure figcaption { color: var(--text-muted); font-size: 0.85rem; margin-top: 8px; }
 .article-section { padding-top: var(--space-group); }
-.article-section h2 { font-size: var(--type-heading); margin: 0 0 12px; }
-.article-section p { margin: 0 0 12px; color: var(--text); }
+.article-section h2 { font-size: var(--type-heading); margin: 0 0 12px; max-width: var(--ss-measure); }
+.article-section p { margin: 0 0 12px; color: var(--text); max-width: var(--ss-measure); }
 .article-section ul { padding-left: 20px; margin: 0 0 12px; }
 .article-section li { margin-bottom: 8px; }
 .article-return {
@@ -555,7 +558,7 @@
   gap: var(--space-related);
   justify-items: start;
 }
-.ss-closing-inner > * { max-width: 640px; }
+.ss-closing-inner > * { max-width: var(--ss-measure); }
 .ss-closing h2 { color: #f2f7f4; margin: 0; }
 
 /* ---------- Steps ---------- */
@@ -595,8 +598,8 @@ table + p, p + table { margin-top: var(--space-related); }
 .about-ctas { display: flex; flex-wrap: wrap; gap: 12px; margin: 0; }
 .about-findings { margin: 0 0 0; padding-left: 20px; }
 .about-findings li { margin-bottom: 8px; color: var(--text); }
-.about-page h1, .about-page h2, .about-page .ss-body, .about-figure { max-width: 62ch; }
+.about-page h1, .about-page h2, .about-page .ss-body, .about-figure { max-width: var(--ss-measure); }
 .about-figure { margin: 0 0 var(--space-group); }
 .about-figure img { display: block; width: 100%; height: auto; border-radius: var(--radius-control); }
 .about-report { margin: 0; }
-.about-report figcaption { margin-top: 12px; color: var(--text-muted); font-size: 0.9rem; max-width: 62ch; }
+.about-report figcaption { margin-top: 12px; color: var(--text-muted); font-size: 0.9rem; max-width: var(--ss-measure); }
