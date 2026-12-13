@@ -239,6 +239,17 @@
       "navLabel": "How to Write",
       "lastModified": "2026-12-12",
       "canonical": "/how-to-write-a-cover-letter/"
+    },
+    {
+      "path": "/cover-letter-checker-ats/",
+      "contentKey": "cover-letter-checker-ats",
+      "role": "tool_adjacent",
+      "title": "Cover Letter Checker for ATS — Beat the Resume Robots",
+      "description": "A free ATS cover letter check: see how applicant tracking systems parse your letter, which keywords are missing against the job ad, and the formatting pitfalls to fix before you apply.",
+      "index": true,
+      "navLabel": "ATS checker",
+      "lastModified": "2026-12-12",
+      "canonical": "/cover-letter-checker-ats/"
     }
   ],
   "nav": [
@@ -249,6 +260,10 @@
     {
       "label": "Email checker",
       "href": "/email-checker/"
+    },
+    {
+      "label": "ATS checker",
+      "href": "/cover-letter-checker-ats/"
     },
     {
       "label": "Scoring methodology",
