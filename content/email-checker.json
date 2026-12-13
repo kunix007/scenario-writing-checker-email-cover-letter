@@ -13,6 +13,7 @@
   "sections": [
     {
       "id": "email-first",
+      "anchors": ["what-it-checks", "keyword-match", "one-checker", "free"],
       "title": "Email checker first: paste your application email",
       "body": "This page is the site's application email checker: the same checker that scores cover letters, preset for the email that carries them, so the feedback fits the format a recruiter actually sees first.\n\nPaste your email into the checker at the top of this page — free, no sign-in for a first check — and the fix it asks for is specific: rewrite the line it flags, not the whole email.",
       "items": [
@@ -37,6 +38,7 @@
     },
     {
       "id": "opening-line",
+      "anchors": ["email-vs-letter"],
       "title": "Opening line: the role, not your resume",
       "body": "The first line names the role and the fact that your application is attached — it does not restate your resume. The most common application-email mistake is writing the cover letter twice: the email is a note that hands over the attachment, and the detailed case for hiring you lives in the letter.",
       "items": [
@@ -56,6 +58,7 @@
     },
     {
       "id": "before-after",
+      "anchors": ["report"],
       "title": "Before and after: one application email fixed",
       "body": "One application email, and the lines the check points at in it. Every fix is a line the checker names — not a rewrite of the whole email:",
       "table": {
@@ -103,6 +106,7 @@
     },
     {
       "id": "tone",
+      "anchors": ["filler-and-tone"],
       "title": "Tone: warmer than a cover letter",
       "body": "An email is read like a message, not a document: professional, but a step warmer than the letter it carries. The check flags filler phrases and overly casual wording before a recruiter reads them, quoting the exact line so you can decide what to cut — stiff openers and sign-offs included."
     },

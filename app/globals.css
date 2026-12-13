@@ -104,7 +104,14 @@
    reading size, the same line the .ss-body paragraphs read on), so right edges stop jumping. */
 .ss-section > .ss-container > h1,
 .ss-section > .ss-container > h2 { max-width: 44rem; }
-.ss-body { color: var(--text); margin: 0 0 var(--space-group); max-width: 68ch; }
+.ss-body { color: var(--text); margin: 0 0 var(--space-group); max-width: 44rem; }
+/* Several body paragraphs (BodyText): keep the same measure, space the paragraphs */
+.ss-body-multi p { margin-bottom: 16px; }
+.ss-body-multi p:last-child { margin-bottom: 0; }
+/* Hidden jump anchors (e.g. #report) at the top of their section; the sticky
+   header never covers a target */
+.ss-anchor { display: block; height: 0; overflow: hidden; }
+[id] { scroll-margin-top: calc(var(--header-h) + 16px); }
 .ss-cards {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(420px, 100%), 1fr));
@@ -407,10 +414,17 @@
 
 .price-tiers {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  /* Two tiers side by side, the featured annual card spanning both below: card
+     text then reads at a 45-90 character measure instead of ~32 */
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: var(--space-related);
   align-items: stretch;
 }
+@media (max-width: 700px) {
+  .price-tiers { grid-template-columns: 1fr; }
+}
+.price-tier-featured { grid-column: 1 / -1; }
+.price-tier-featured > * { max-width: 62ch; }
 .price-tier {
   background: var(--surface);
   border-radius: var(--radius);

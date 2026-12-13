@@ -15,6 +15,9 @@ export function EmailCheckerPage({ content, config }: { content: PageContent; co
   const renderSection = (section: PageSection) => (
     <section key={section.id} id={section.id} className="ss-section">
       <div className="ss-container">
+        {section.anchors?.map((anchor) => (
+          <span key={anchor} id={anchor} className="ss-anchor" aria-hidden="true" />
+        ))}
         {section.title ? <h2>{section.title}</h2> : null}
         {section.body ? <p className="ss-body"><InlineText text={section.body} /></p> : null}
         {section.items?.length ? (
