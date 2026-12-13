@@ -56,6 +56,8 @@ export type PageVideo = { src: string; title: string };
 
 export type PageSection = {
   id: string;
+  /** Extra jump-anchor ids this section answers (rendered as hidden spans). */
+  anchors?: string[];
   title: string;
   body: string;
   items?: { title: string; body: string; badge?: string; featured?: boolean; price?: string; pricePer?: string; priceStrike?: string; priceTerms?: string; cta?: { label: string; href?: string; soon?: boolean } }[];

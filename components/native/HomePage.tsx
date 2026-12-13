@@ -4,6 +4,7 @@
 import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
 import { CheckTool } from "./CheckTool";
 import { InlineText } from "@/components/site/InlineText";
+import { BodyText } from "@/components/site/BodyText";
 import { uiStringsFor } from "@/lib/ui-strings";
 import type { PageContent, PageSection, SiteConfig } from "@/lib/content";
 
@@ -18,17 +19,7 @@ export function HomePage({ content, config }: { content: PageContent; config: Si
     <section key={section.id} id={section.id} className="ss-section">
       <div className="ss-container">
         {section.title ? <h2>{section.title}</h2> : null}
-        {section.body ? <p className="ss-body"><InlineText text={section.body} /></p> : null}
-        {section.items?.length ? (
-          <div className="ss-cards">
-            {section.items.map((item) => (
-              <div key={item.title ?? item.body} className="card ss-card">
-                {item.title ? <h3>{item.title}</h3> : null}
-                {item.body ? <p><InlineText text={item.body} /></p> : null}
-              </div>
-            ))}
-          </div>
-        ) : null}
+        {section.body ? <BodyText text={section.body} /> : null}
         {section.table ? (
           <figure className="ss-table-wrap">
             <table>
@@ -41,8 +32,17 @@ export function HomePage({ content, config }: { content: PageContent; config: Si
                 ))}
               </tbody>
             </table>
-
           </figure>
+        ) : null}
+        {section.items?.length ? (
+          <div className="ss-cards">
+            {section.items.map((item) => (
+              <div key={item.title ?? item.body} className="card ss-card">
+                {item.title ? <h3>{item.title}</h3> : null}
+                {item.body ? <p><InlineText text={item.body} /></p> : null}
+              </div>
+            ))}
+          </div>
         ) : null}
       </div>
     </section>

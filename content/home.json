@@ -14,7 +14,16 @@
     {
       "id": "what-we-check",
       "title": "What the check reads: grammar, tone, length, job-description match",
-      "body": "The score is built from the five things hiring managers skim for first, and the full check scores each dimension — tone, structure, length, wording and keyword match — with notes you can act on.\n\nEvery finding names the exact line it saw and tells you what to do: a claim to replace with a result, a phrase to write out, a posting term to work in where it is true of you. The grammar read and the tone read run in the same pass, which is what makes this a cover letter grammar checker and a cover letter tone checker in one.",
+      "body": "The score is built from the five things hiring managers skim for first, and the full check scores each dimension — tone, structure, length, wording and keyword match — with notes you can act on.\n\nEvery finding names the exact line it saw and tells you what to do: a claim to replace with a result, a phrase to write out, a posting term to work in where it is true of you.\n\nThe grammar read and the tone read run in the same pass, which is what makes this a cover letter grammar checker and a cover letter tone checker in one.",
+      "table": {
+        "columns": ["Dimension", "What the check reads", "What a finding asks of you"],
+        "rows": [
+          { "cells": ["Grammar and structure", "The salutation, the closing sign-off and the explicit ask", "Address one reader, sign off, and ask for the interview"] },
+          { "cells": ["Length", "Your word count against the 250–400 range letters get read in", "Bring a thin or skimmed letter into that range"] },
+          { "cells": ["Tone", "Chat language (“gonna”, “awesome”), filler claims (“hard worker”, “detail-oriented”) and shouty punctuation", "Take the one-line suggestion instead of the vague warning"] },
+          { "cells": ["Job-description match", "The posting's most frequent meaningful terms, listed matched and missing", "Work the missing terms in where they are true of you"] }
+        ]
+      },
       "items": [
         {
           "title": "Grammar and structure",
@@ -73,6 +82,14 @@
       "id": "how-it-works",
       "title": "Three steps from paste to fixed letter",
       "body": "One button, [Check my letter](#check), runs both the instant pre-check and the full check.",
+      "table": {
+        "columns": ["Step", "What you do", "What you get back"],
+        "rows": [
+          { "cells": ["1. Paste the draft and the posting", "Your letter and the job description — together up to 15,000 characters", "Both checks run on one button press"] },
+          { "cells": ["2. Read the score and the flagged lines", "Nothing — the result appears on the page", "The score out of 100, each flagged line naming its fix, the posting's terms matched and missing"] },
+          { "cells": ["3. Fix the lines and re-check", "Your edited letter", "Before-and-after scores side by side — for example 71 → 100, +29"] }
+        ]
+      },
       "items": [
         {
           "title": "1. Paste the draft and the posting",
@@ -91,7 +108,7 @@
     {
       "id": "free-check",
       "title": "Free to check, no sign-up",
-      "body": "This free cover letter checker asks for no account: the pre-check runs in your browser and costs nothing, and the first full checks each day run free too. If you keep checking past the daily free allowance, the tool tells you and asks you to come back tomorrow."
+      "body": "This free cover letter checker asks for no account: the pre-check runs in your browser and costs nothing, and the first full checks each day run free too."
     },
     {
       "id": "go-deeper",
@@ -107,7 +124,7 @@
   "faq": [
     {
       "question": "Is the cover letter checker free?",
-      "answer": "Yes. The pre-check runs in your browser and costs nothing, and the first full checks each day need no sign-up. If you keep checking past the daily free allowance, the tool tells you and asks you to come back tomorrow — the checker itself never hides behind a payment on this page."
+      "answer": "Yes. This page never hides the checker behind a payment, and if you keep checking past the daily free allowance, the tool tells you and asks you to come back tomorrow."
     },
     {
       "question": "What happens to the letter I paste?",
@@ -148,7 +165,7 @@
             "name": "Is the cover letter checker free?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Yes. The pre-check runs in your browser and costs nothing, and the first full checks each day need no sign-up. If you keep checking past the daily free allowance, the tool tells you and asks you to come back tomorrow — the checker itself never hides behind a payment on this page."
+              "text": "Yes. This page never hides the checker behind a payment, and if you keep checking past the daily free allowance, the tool tells you and asks you to come back tomorrow."
             }
           },
           {
