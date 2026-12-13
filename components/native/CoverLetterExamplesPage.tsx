@@ -7,12 +7,10 @@
 
 import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
 import { InlineText } from "@/components/site/InlineText";
+import { SectionTable } from "@/components/site/SectionTable";
 import type { PageContent, PageSection, SiteConfig } from "@/lib/content";
 
 type SectionItem = NonNullable<PageSection["items"]>[number];
-
-/** Sections whose item bodies are multi-line letters or before/after pairs. */
-const LONG_FORM = new Set(["examples", "before-after"]);
 
 function Paragraphs({ text }: { text: string }) {
   const paragraphs = text.split("\n").filter((line) => line.trim().length > 0);
@@ -27,32 +25,47 @@ function Paragraphs({ text }: { text: string }) {
   );
 }
 
-function SectionItems({ section }: { section: PageSection }) {
+/** The sample letters: each one its own figure, numbered in the caption. */
+function Letters({ section }: { section: PageSection }) {
   const items = section.items ?? [];
-  if (LONG_FORM.has(section.id ?? "")) {
-    return (
-      <>
-        {items.map((item: SectionItem) => (
-          <div key={item.title} className="ss-cards">
-            <div className="ss-card">
-              <h3>{item.title}</h3>
-              <Paragraphs text={item.body ?? ""} />
-            </div>
-          </div>
-        ))}
-      </>
-    );
-  }
   return (
-    <div className="ss-cards">
-      {items.map((item: SectionItem) => (
-        <div key={item.title} className="ss-card">
-          <h3>{item.title}</h3>
-          <p>
-            <InlineText text={item.body} />
-          </p>
-        </div>
+    <>
+      {items.map((item: SectionItem, i: number) => (
+        <figure key={item.title} className="letter-figure">
+          <div className="ss-card">
+            <h3>{item.title}</h3>
+            <Paragraphs text={item.body ?? ""} />
+          </div>
+          <figcaption>Sample {i + 1} of {items.length}</figcaption>
+        </figure>
       ))}
+    </>
+  );
+}
+
+/** Sections whose items read best as a table: role / annotation. */
+const ITEM_TABLES: Record<string, [string, string]> = {
+  "losing-sentences": ["Sample", "What loses points, and why"],
+  "common-mistakes": ["Mistake", "Why it costs points"],
+};
+
+function ItemsTable({ section, columns }: { section: PageSection; columns: [string, string] }) {
+  const items = section.items ?? [];
+  return (
+    <div className="ss-table-wrap">
+      <table>
+        <thead>
+          <tr>{columns.map((c) => <th key={c} scope="col">{c}</th>)}</tr>
+        </thead>
+        <tbody>
+          {items.map((item: SectionItem) => (
+            <tr key={item.title}>
+              <th scope="row">{item.title}</th>
+              <td><InlineText text={item.body} /></td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
     </div>
   );
 }
@@ -88,12 +101,32 @@ export function CoverLetterExamplesPage({ content, config }: { content: PageCont
           <section key={section.id} id={section.id} className="ss-section">
             <div className="ss-container">
               {section.title ? <h2>{section.title}</h2> : null}
-              {section.body ? (
+              {section.id === "examples" && section.body ? (
+                <div className="ss-body" data-aside="">
+                  <div className="ss-flow">
+                    <p><InlineText text={section.body} /></p>
+                  </div>
+                  <aside className="ss-flow examples-index">
+                    <div className="ss-card">
+                      <h3>The five samples</h3>
+                      <ol>
+                        {(section.items ?? []).map((item: SectionItem) => (
+                          <li key={item.title}>{item.title}</li>
+                        ))}
+                      </ol>
+                    </div>
+                  </aside>
+                </div>
+              ) : section.body ? (
                 <p className="ss-body">
                   <InlineText text={section.body} />
                 </p>
               ) : null}
-              {section.items?.length ? <SectionItems section={section} /> : null}
+              {section.table ? <SectionTable section={section} /> : null}
+              {section.id === "examples" ? <Letters section={section} /> : null}
+              {ITEM_TABLES[section.id ?? ""] ? (
+                <ItemsTable section={section} columns={ITEM_TABLES[section.id ?? ""]} />
+              ) : null}
             </div>
           </section>
         ))}

@@ -39,7 +39,7 @@ export function HomePage({ content, config }: { content: PageContent; config: Si
             {section.items.map((item) => (
               <div key={item.title ?? item.body} className="card ss-card">
                 {item.title ? <h3>{item.title}</h3> : null}
-                {item.body ? <p><InlineText text={item.body} /></p> : null}
+                {item.body ? <BodyText text={item.body} className="ss-card-body" /> : null}
               </div>
             ))}
           </div>

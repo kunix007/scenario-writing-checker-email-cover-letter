@@ -35,14 +35,14 @@ export function ArticlePage({
               {section.body ? <p className="ss-body"><InlineText text={section.body} /></p> : null}
               <SectionTable section={section} />
               {section.items?.length ? (
-                <dl className="article-items">
+                <div className="article-items">
                   {section.items.map((item) => (
                     <div key={item.title} className="article-item">
-                      <dt>{item.title}</dt>
-                      <dd><InlineText text={item.body} /></dd>
+                      <p className="article-item-title">{item.title}</p>
+                      <p><InlineText text={item.body} /></p>
                     </div>
                   ))}
-                </dl>
+                </div>
               ) : null}
             </div>
           </section>
