@@ -68,9 +68,9 @@ export function EmailCheckerPage({ content, config }: { content: PageContent; co
             </div>
           </div>
         </section>
-        {/* The growth brief sets the order: email-specific sections first, then
-            the FAQ, then the switch back to the cover letter checker. */}
-        {sections.filter((s: PageSection) => s.id !== "switch").map(renderSection)}
+        {/* The growth brief sets the order: every content section in the copy's
+            own order first, the questions late, the page closing back at the tool. */}
+        {sections.map(renderSection)}
         {faq.length ? (
           <section id="faq" className="ss-section">
             <div className="ss-container">
@@ -86,7 +86,6 @@ export function EmailCheckerPage({ content, config }: { content: PageContent; co
             </div>
           </section>
         ) : null}
-        {sections.filter((s: PageSection) => s.id === "switch").map(renderSection)}
         <section className="ss-closing field-band">
           <div className="ss-container ss-closing-inner">
             <h2>{content.ctas?.[0]?.label ?? t.checkReady}</h2>

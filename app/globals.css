@@ -454,7 +454,7 @@
 .price-amount { font-size: 2.6rem; font-weight: 700; line-height: 1.1; }
 .price-strike { color: inherit; opacity: 0.65; text-decoration: line-through; font-size: 1.2rem; font-weight: 500; }
 .price-per { color: var(--text-muted); margin: 4px 0 0; }
-.price-terms { color: var(--text-muted); font-size: 0.9rem; margin: 4px 0 var(--space-related); }
+.price-terms { color: var(--text-muted); font-size: 0.9rem; margin: var(--space-related) 0 var(--space-related); }
 .price-includes { margin: 0 0 var(--space-group); padding-left: 20px; }
 .price-includes li { margin-bottom: 8px; }
 .price-cta { margin-top: auto; }
@@ -509,6 +509,16 @@
 }
 .article h1 { margin: 0 0 16px; }
 .article-lede { color: var(--text-muted); font-size: var(--type-lead); margin: 0 0 var(--space-group); }
+.article-items { margin: 0; display: grid; gap: var(--space-related); }
+.article-item p { margin: 0; max-width: 44rem; }
+.article-item-title { font-weight: 700; }
+/* Cover letter examples page: the sample index beside the prose, letters as
+   numbered figures, annotation lists as tables — from the shared ss kit. */
+.about-page .ss-body[data-aside] { max-width: none; gap: var(--space-related); }
+.examples-index .ss-card { height: 100%; }
+.examples-index ol { margin: 8px 0 0; padding-left: 18px; display: grid; gap: 4px; }
+.letter-figure { margin: var(--space-related) 0 0; }
+.letter-figure figcaption { color: var(--text-muted); font-size: 0.85rem; margin-top: 8px; }
 .article-section { padding-top: var(--space-group); }
 .article-section h2 { font-size: var(--type-heading); margin: 0 0 12px; }
 .article-section p { margin: 0 0 12px; color: var(--text); }

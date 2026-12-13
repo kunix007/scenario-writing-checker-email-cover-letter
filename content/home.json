@@ -97,7 +97,7 @@
         },
         {
           "title": "2. Read the score and the flagged lines",
-          "body": "The pre-check returns a score with the concrete problems it can see, each naming the line it saw — a missing salutation, no closing ask, a letter far under or over the 250–400 word range, casual phrasing like “wanna”, filler claims like “responsible for”, repeated exclamation marks — plus the posting's terms listed as matched and missing.\n\nThe full check then adds the 0–100 score bar, a short summary of the letter's overall case, and per-dimension notes ordered so the highest point loss comes first."
+          "body": "The pre-check returns a score with the concrete problems it can see, each naming the line it saw.\n\nA missing salutation, no closing ask, a letter far under or over the 250–400 word range, casual phrasing like “wanna”, filler claims like “responsible for”, repeated exclamation marks — plus the posting's terms listed as matched and missing.\n\nThe full check then adds the 0–100 score bar, a short summary of the letter's overall case, and per-dimension notes ordered so the highest point loss comes first."
         },
         {
           "title": "3. Fix the lines and re-check",

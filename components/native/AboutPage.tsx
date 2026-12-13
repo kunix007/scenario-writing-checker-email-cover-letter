@@ -4,6 +4,7 @@
 
 import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
 import { InlineText } from "@/components/site/InlineText";
+import { SectionTable } from "@/components/site/SectionTable";
 import type { PageContent, PageImage, PageSection, SiteConfig } from "@/lib/content";
 import imageManifest from "@/lib/image-manifest.json";
 
@@ -105,6 +106,7 @@ export function AboutPage({ content, config, path }: { content: PageContent; con
                   <InlineText text={section.body} />
                 </p>
               ) : null}
+              {section.table ? <SectionTable section={section} /> : null}
               {section.image ? <SectionImage image={section.image} /> : null}
               {section.items?.length ? (
                 section.id === "sample-report" ? (
