@@ -900,9 +900,9 @@
       "Checks a pasted cover letter or job application email against a pasted target job description and returns a total score with itemized feedback on tone, structure, length, wording and keyword match, plus a before/after score on recheck."
     ],
     "requiresAuth": true,
-    "requiresBilling": false
+    "requiresBilling": true
   },
-  "publicSalesAllowed": false,
+  "publicSalesAllowed": true,
   "runtimePrivacy": {
     "analytics": "aggregate",
     "requiresConsent": false
@@ -1289,14 +1289,8 @@
   "footerNote": "Scenario Writing Checker Email Cover Letter is an independent tool run by its owner. Scores are writing feedback measured against common recruiter expectations — not a guarantee of an interview, an ATS pass or an offer.",
   "contactEmail": "hello@letterfit.net",
   "attribution": false,
-  "freeFirstLaunch": {
-    "reason": "accounts_missing",
-    "deferred": [
-      "google_sign_in",
-      "live_payment_keys"
-    ]
-  },
   "analyticsTags": {
+    "ga4": "G-2QEECWQCDS",
     "cloudflare": "a486db757bb74d4e89033593b3f7501b",
     "plausible": {
       "src": "https://plausible.shipsolo.io/js/script.js",

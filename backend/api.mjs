@@ -145,39 +145,76 @@ const SYSTEM_PROMPT = `You are a hiring manager and cover-letter reviewer. You g
 Score Length on fit (a full page, neither a paragraph nor two pages), Structure on paragraph flow and a clear opening/closing, Tone on professionalism and specificity, Job keywords on how many concrete requirements from the job description the letter evidences. Notes must quote or point at the letter's own wording.`;
 
 async function callGemini(env, letter, jobDescription) {
-  const apiKey = env.LLM_API_KEY;
-  if (!apiKey) return { notConnected: true };
-  const model = env.LLM_MODEL ?? "gemini-3.5-flash-lite";
-  const url = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`;
-  const payload = JSON.stringify({
-    systemInstruction: { parts: [{ text: SYSTEM_PROMPT }] },
-    contents: [{ role: "user", parts: [{ text: `JOB DESCRIPTION:\n${jobDescription}\n\nCOVER LETTER:\n${letter}` }] }],
-    generationConfig: { temperature: 0.2, responseMimeType: "application/json" },
-  });
-  // The provider throws sporadic 503 "high demand" and empty answers; one
-  // short retry on a transient failure keeps a visitor's check from dying
-  // on a spike that lasts a second.
-  let lastError = new Error("llm_unreachable");
-  for (let attempt = 0; attempt < 2; attempt++) {
-    if (attempt > 0) await new Promise((resolve) => setTimeout(resolve, 1200));
-    const response = await fetch(url, {
-      method: "POST",
-      headers: { "Content-Type": "application/json", "x-goog-api-key": apiKey },
-      body: payload,
+  const userMessage = `JOB DESCRIPTION:\n${jobDescription}\n\nCOVER LETTER:\n${letter}`;
+  // The owner's keys decide the lanes, tried in order: an LLM_BASE_URL override
+  // points at an OpenAI-compatible chat endpoint (its key is an sk-… key) as the
+  // primary lane; the Google Gemini key is the fallback lane and the only lane
+  // when no LLM_BASE_URL is set. Either key alone keeps the checker answering,
+  // so one provider's out-of-credit or high-demand state never takes the tool
+  // down on its own.
+  const lanes = [];
+  const llmKey = env.LLM_API_KEY ?? env.GEMINI_API_KEY;
+  if (env.LLM_BASE_URL && llmKey) {
+    lanes.push({
+      url: `${env.LLM_BASE_URL.replace(/\/+$/, "")}/chat/completions`,
+      headers: { "Content-Type": "application/json", Authorization: `Bearer ${llmKey}` },
+      body: JSON.stringify({
+        model: env.LLM_MODEL ?? "gemini-3.5-flash-lite",
+        messages: [
+          { role: "system", content: SYSTEM_PROMPT },
+          { role: "user", content: userMessage },
+        ],
+        temperature: 0.2,
+        response_format: { type: "json_object" },
+      }),
+      readText: (data) => data?.choices?.[0]?.message?.content ?? "",
     });
-    if (!response.ok) {
-      const detail = await response.text();
-      lastError = new Error(`llm_status_${response.status}: ${detail.slice(0, 300)}`);
-      if (response.status === 429 || response.status >= 500) continue;
-      throw lastError;
+  }
+  if (env.GEMINI_API_KEY) {
+    lanes.push({
+      url: `https://generativelanguage.googleapis.com/v1beta/models/${env.GEMINI_MODEL ?? "gemini-3.5-flash-lite"}:generateContent`,
+      headers: { "Content-Type": "application/json", "x-goog-api-key": env.GEMINI_API_KEY },
+      body: JSON.stringify({
+        systemInstruction: { parts: [{ text: SYSTEM_PROMPT }] },
+        contents: [{ role: "user", parts: [{ text: userMessage }] }],
+        generationConfig: { temperature: 0.2, responseMimeType: "application/json" },
+      }),
+      readText: (data) => data?.candidates?.[0]?.content?.parts?.map((p) => p.text ?? "").join("") ?? "",
+    });
+  }
+  if (!lanes.length) return { notConnected: true };
+  // The providers throw sporadic 503 "high demand" and empty answers; one
+  // short retry per lane on a transient failure keeps a visitor's check from
+  // dying on a spike that lasts a second.
+  let lastError = new Error("llm_unreachable");
+  for (const lane of lanes) {
+    for (let attempt = 0; attempt < 2; attempt++) {
+      if (attempt > 0) await new Promise((resolve) => setTimeout(resolve, 1200));
+      let response;
+      try {
+        response = await fetch(lane.url, {
+          method: "POST",
+          headers: lane.headers,
+          body: lane.body,
+        });
+      } catch (err) {
+        lastError = err instanceof Error ? err : new Error(String(err));
+        continue;
+      }
+      if (!response.ok) {
+        const detail = await response.text();
+        lastError = new Error(`llm_status_${response.status}: ${detail.slice(0, 300)}`);
+        if (response.status === 429 || response.status >= 500) continue;
+        break; // not a transient failure: this lane is out, try the next lane
+      }
+      const data = await response.json();
+      const text = lane.readText(data);
+      if (!text) {
+        lastError = new Error("empty_model_output");
+        continue;
+      }
+      return { verdict: normalizeVerdict(extractJson(text)) };
     }
-    const data = await response.json();
-    const text = data?.candidates?.[0]?.content?.parts?.map((p) => p.text ?? "").join("") ?? "";
-    if (!text) {
-      lastError = new Error("empty_model_output");
-      continue;
-    }
-    return { verdict: normalizeVerdict(extractJson(text)) };
   }
   throw lastError;
 }

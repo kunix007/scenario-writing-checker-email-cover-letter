@@ -1,6 +1,6 @@
 // The pricing page: tiers side by side, one comparison table, the FAQ.
-// The site launches free-first, so today nothing is buyable: the paid
-// cards say sign-up isn't live yet and nothing links to a checkout.
+// Every paid tier's call to action is its checkout link: the Worker's
+// /api/pay/checkout opens the provider's hosted page for that tier's price.
 
 import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
 import { ConversionProof } from "@/components/site/ConversionProof";
@@ -57,7 +57,14 @@ export function PricingPage({ content, config, path }: { content: PageContent; c
                       {plan.cta.soon || !plan.cta.href ? (
                         <button type="button" className="btn price-cta-soon" disabled>{plan.cta.label}</button>
                       ) : (
-                        <a className="btn btn-primary" href={plan.cta.href}>{plan.cta.label}</a>
+                        <a
+                          className="btn btn-primary"
+                          href={plan.cta.href}
+                          data-shipsite-checkout
+                          data-product={plan.cta.product ?? ""}
+                        >
+                          {plan.cta.label}
+                        </a>
                       )}
                     </p>
                   ) : null}
@@ -65,9 +72,6 @@ export function PricingPage({ content, config, path }: { content: PageContent; c
               ))}
             </div>
             <ConversionProof />
-            <div className="price-coming" role="status">
-              <p>{t.proComingSoon}</p>
-            </div>
           </div>
         </section>
         {compare?.table ? (

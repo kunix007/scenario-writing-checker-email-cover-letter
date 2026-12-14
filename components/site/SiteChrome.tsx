@@ -11,6 +11,7 @@ import { usePathname } from "next/navigation";
 import type { SiteConfig } from "@/lib/site-config";
 import { uiStringsFor } from "@/lib/ui-strings";
 import { EventsReporter } from "@/components/site/EventsReporter";
+import { AccountArea } from "@/components/AccountArea";
 
 const join = (...names: Array<string | false | null | undefined>) => names.filter(Boolean).join(" ");
 
@@ -45,6 +46,7 @@ export function SiteHeader({ config, currentPath }: { config: SiteConfig; curren
           ))}
         </nav>
         <div className="site-header-end">
+          <AccountArea />
           <button
             type="button"
             className="site-menu-btn"
@@ -68,6 +70,7 @@ export function SiteHeader({ config, currentPath }: { config: SiteConfig; curren
               {item.label}
             </a>
           ))}
+          <AccountArea layout="list" />
         </div>
       </div>
     </header>
