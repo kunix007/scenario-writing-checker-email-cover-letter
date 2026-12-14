@@ -124,6 +124,28 @@
 .ss-card p { margin: 0 0 12px; color: var(--text-muted); max-width: var(--ss-measure); }
 .ss-card p:last-child { margin-bottom: 0; }
 
+/* The guide's ready-to-adapt template letters: the letter keeps its own line
+   breaks and reads as a letter, clearly apart from body copy. */
+.template-letter {
+  margin: 0 0 12px;
+  padding: 16px;
+  background: var(--surface-alt);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  font-size: 0.9rem;
+  line-height: 1.55;
+  color: var(--text);
+  white-space: pre-line;
+  overflow-wrap: break-word;
+}
+.template-cta a {
+  font-weight: 600;
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.template-cta a:hover { color: var(--accent-line); }
+
 /* ---------- Header ---------- */
 
 .site-header {

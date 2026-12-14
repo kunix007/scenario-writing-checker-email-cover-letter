@@ -11,6 +11,7 @@ import { formatMessage } from "@/lib/ui-strings";
 import { nextAttemptId, track } from "@/lib/analytics";
 import { PaywallMoments, OfferCard, LimitCard, WaitCompare } from "@/components/Paywall";
 import { ENTRY_OFFER, PLAN_LIMITS } from "@/lib/entry-offer";
+import { templateById } from "@/lib/templates";
 export type CheckToolProps = {
   t: UiStrings;
   /** When false (the email preset), the check runs without a job description. */
@@ -158,6 +159,19 @@ export function CheckTool({ t, requireJob = true, salesLive = false }: CheckTool
   const attemptRef = useRef<string | null>(null);
   const statusRef = useRef<"idle" | "working" | "done" | "error">("idle");
   const buttonRef = useRef<HTMLButtonElement | null>(null);
+  // A template link from the guide (/?template=<id>#check) lands the chosen
+  // template in the letter field, ready to adapt against the pasted posting.
+  // Applied once, on mount, before any other effect touches the field.
+  const templateAppliedRef = useRef(false);
+  useEffect(() => {
+    if (templateAppliedRef.current) return;
+    templateAppliedRef.current = true;
+    const id = new URLSearchParams(window.location.search).get("template");
+    if (!id) return;
+    const tpl = templateById(id);
+    if (tpl) setLetter(tpl.text);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   const ready = letter.trim().length > 0 && letter.length + job.length <= MAX_CHARS;
 
