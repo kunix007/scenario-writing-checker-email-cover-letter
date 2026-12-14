@@ -71,6 +71,14 @@ export function PricingPage({ content, config, path }: { content: PageContent; c
                 </div>
               ))}
             </div>
+            {/* Where a subscriber manages or cancels: the same place the FAQ
+                and the terms name. Visible signed out too — a buyer must be
+                able to find cancellation without signing in first. */}
+            <p className="price-manage">
+              <a href="/api/pay/portal" data-shipsite-billing-portal>
+                Already on Pro? Manage or cancel your subscription
+              </a>
+            </p>
             <ConversionProof />
           </div>
         </section>

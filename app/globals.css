@@ -496,6 +496,7 @@
 .price-strike { color: inherit; opacity: 0.65; text-decoration: line-through; font-size: 1.2rem; font-weight: 500; }
 .price-per { color: var(--text-muted); margin: 4px 0 0; }
 .price-terms { color: var(--text-muted); font-size: 0.9rem; margin: var(--space-related) 0 var(--space-related); }
+.price-manage { margin: var(--space-group) 0 0; font-size: 0.95rem; }
 .price-includes { margin: 0 0 var(--space-group); padding-left: 20px; }
 .price-includes li { margin-bottom: 8px; }
 .price-cta { margin-top: auto; }
