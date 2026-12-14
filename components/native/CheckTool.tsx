@@ -390,9 +390,11 @@ export function CheckTool({ t, requireJob = true, salesLive = false }: CheckTool
     <PaywallMoments>
     <section ref={rootRef} id="check" className="tool-card" aria-label={t.checkReady} data-capability="cover-letter-check" data-operation="text-transform" data-state={surfaceState}>
       <div className="tool-inputs">
+      {status !== "working" ? (
       <p className="tool-sample">
         <button
           type="button"
+          className="btn btn-outline"
           data-jtbd-action="sample"
           onClick={() => {
             setLetter(SAMPLE_LETTER);
@@ -404,6 +406,7 @@ export function CheckTool({ t, requireJob = true, salesLive = false }: CheckTool
         </button>{" "}
         — loads a realistic draft and posting and runs the check straight away.
       </p>
+      ) : null}
       <div className="tool-field">
         <label htmlFor="letter">{t.toolLetterLabel}</label>
         <textarea
