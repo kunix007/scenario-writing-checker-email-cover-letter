@@ -221,12 +221,12 @@ async function handleCheck(request, env) {
   try {
     const outcome = await callGemini(env, letter, jobDescription);
     if (outcome.notConnected) {
-      return json({ error: "llm_not_connected", message: "The checker isn't connected to its scoring service yet — check back shortly." }, 503);
+      return json({ error: "llm_not_connected", message: "The checker's scoring service is not configured yet — the site's API key is missing. Please try again later." }, 503);
     }
     result = outcome.verdict;
   } catch (error) {
     console.error(`check_failed: ${error?.message ?? error}`);
-    return json({ error: "check_failed", message: "The checker couldn't score this letter — please try again in a moment." }, 502);
+    return json({ error: "check_failed", message: "The checker couldn't score this letter — please try again later." }, 503);
   }
 
   // The count moves only once the provider answered: a failed call costs

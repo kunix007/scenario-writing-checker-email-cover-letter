@@ -23,6 +23,47 @@ export type CheckToolProps = {
 
 const MAX_CHARS = 15000;
 
+// The "Try a sample letter" demo inputs: a realistic ~290-word draft with the
+// kind of flaws the checker flags (filler phrases, a loose match to the
+// posting) and a matching job description, so a visitor can see a real scored
+// result without pasting anything. Plain strings on purpose — the button only
+// fills the two fields and runs the existing check; nothing extra is fetched.
+const SAMPLE_LETTER = `Dear Hiring Manager,
+
+I am writing to express my interest in the Marketing Coordinator position at Ridgeline Media. I have wanted to work in marketing since college, and your company seems like a really great place to do it. I am a hard worker and a team player, and I have always been passionate about social media.
+
+In my current role I am responsible for scheduling posts for our social media accounts and helping with our weekly email newsletters. I also help keep our publishing schedule organized, and last quarter I supported a small campaign that brought in about 400 new newsletter signups, which I was very excited about.
+
+I am organized and I enjoy keeping projects moving, and my coworkers often ask me to review their emails before they send them, which I take as a compliment. During a previous internship I updated pages in WordPress and proofread every post before it went live, and since then I have been teaching myself analytics tools on my own. I am happiest when a messy list of tasks becomes a plan that everyone can follow.
+
+Outside of work I run a small book blog where I post twice a month. It has taught me a lot about writing for an audience and sticking to a publishing schedule, and I would bring that same consistency to Ridgeline Media every day.
+
+I do not have direct experience with paid advertising yet, but I am a fast learner and I would love the chance to grow that skill on your team. I am applying to a few other positions as well, but yours is definitely one of my top choices.
+
+Thank you for your time and consideration. I look forward to hearing from you.
+
+Sincerely,
+Jordan Ellis`;
+
+const SAMPLE_JOB = `Position: Marketing Coordinator at Ridgeline Media (Portland, OR — hybrid)
+
+About the role
+We are hiring a marketing coordinator to support campaigns from planning through reporting. You will work with the marketing manager and the design team to schedule social media posts, draft email newsletters, and keep the content calendar moving.
+
+What you will do
+- Schedule and publish social media posts across Instagram, LinkedIn and Facebook
+- Draft email newsletters in Mailchimp and report on opens and clicks
+- Maintain the content calendar and coordinate blog publishing
+- Track campaign performance in Google Analytics and prepare monthly reports
+- Help plan webinars and in-person events
+
+What we are looking for
+- One to three years of experience in marketing or communications
+- Familiarity with Mailchimp and Google Analytics
+- Sharp writing and careful proofreading
+- Comfortable coordinating several projects at once and meeting deadlines`;
+
+
 type Precheck = {
   score: number;
   findings: { title: string; detail: string }[];
@@ -175,14 +216,19 @@ export function CheckTool({ t, requireJob = true, salesLive = false }: CheckTool
 
   const ready = letter.trim().length > 0 && letter.length + job.length <= MAX_CHARS;
 
-  const start = async () => {
+  const start = async (letterOverride?: string, jobOverride?: string) => {
+    // The sample button passes the new text straight in: its setState calls
+    // have not landed yet by the time start runs, so state would still be
+    // empty here.
+    const letterText = letterOverride ?? letter;
+    const jobText = jobOverride ?? job;
     const clearResult = () => {
       setPrecheck(null);
       setFull(null);
       setBeforeScore(null);
       setRequested(false);
     };
-    if (letter.trim().length === 0) {
+    if (letterText.trim().length === 0) {
       setError(t.errorEmptyLetter);
       setStatus("error");
       setQuota(false);
@@ -190,7 +236,7 @@ export function CheckTool({ t, requireJob = true, salesLive = false }: CheckTool
       document.getElementById("letter")?.focus();
       return;
     }
-    if (job.trim().length === 0) {
+    if (jobText.trim().length === 0) {
       if (requireJob) {
         setError(t.errorEmptyJob);
         setStatus("error");
@@ -210,7 +256,7 @@ export function CheckTool({ t, requireJob = true, salesLive = false }: CheckTool
       track("task_start", firstOnly ? { attempt_id: onlyId } : { attempt_id: onlyId, retry: true });
       if (precheck !== null) track("tool_job", { next: "retry", attempt_id: onlyId });
       setBeforeScore(emailOnlyScore);
-      setPrecheck(runPrecheck(letter, ""));
+      setPrecheck(runPrecheck(letterText, ""));
       setFull(null);
       setStatus("working");
       setProgress(40);
@@ -225,7 +271,7 @@ export function CheckTool({ t, requireJob = true, salesLive = false }: CheckTool
       }, 800);
       return;
     }
-    if (letter.length + job.length > MAX_CHARS) {
+    if (letterText.length + jobText.length > MAX_CHARS) {
       setError(formatMessage(t.errorTooLong, { limit: MAX_CHARS.toLocaleString() }));
       setStatus("error");
       setQuota(false);
@@ -243,7 +289,7 @@ export function CheckTool({ t, requireJob = true, salesLive = false }: CheckTool
     setStatus("working");
     setRequested(true);
     setBeforeScore(previousScore);
-    const pre = runPrecheck(letter, job);
+    const pre = runPrecheck(letterText, jobText);
     setPrecheck(pre);
     setProgress(5);
     setStage(t.progressReading);
@@ -258,7 +304,7 @@ export function CheckTool({ t, requireJob = true, salesLive = false }: CheckTool
       const res = await fetch("/api/check", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ letter, job_description: job }),
+        body: JSON.stringify({ letter: letterText, job_description: jobText }),
       });
       ticks.forEach((tick) => window.clearTimeout(tick));
       if (res.status === 429) {
@@ -344,6 +390,20 @@ export function CheckTool({ t, requireJob = true, salesLive = false }: CheckTool
     <PaywallMoments>
     <section ref={rootRef} id="check" className="tool-card" aria-label={t.checkReady} data-capability="cover-letter-check" data-operation="text-transform" data-state={surfaceState}>
       <div className="tool-inputs">
+      <p className="tool-sample">
+        <button
+          type="button"
+          data-jtbd-action="sample"
+          onClick={() => {
+            setLetter(SAMPLE_LETTER);
+            setJob(SAMPLE_JOB);
+            void start(SAMPLE_LETTER, SAMPLE_JOB);
+          }}
+        >
+          Try a sample letter
+        </button>{" "}
+        — loads a realistic draft and posting and runs the check straight away.
+      </p>
       <div className="tool-field">
         <label htmlFor="letter">{t.toolLetterLabel}</label>
         <textarea
@@ -374,7 +434,7 @@ export function CheckTool({ t, requireJob = true, salesLive = false }: CheckTool
         data-jtbd-action="full-check"
         className={`btn btn-primary tool-primary${ready ? "" : " btn-not-ready"}`}
         aria-disabled={!ready ? "true" : undefined}
-        onClick={start}
+        onClick={() => start()}
       >
         {status === "working" ? t.checkWorking : ready ? t.checkReady : t.checkNotReady}
       </button>
