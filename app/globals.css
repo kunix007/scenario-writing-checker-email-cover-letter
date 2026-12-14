@@ -307,18 +307,18 @@
 }
 .tool-hint { font-weight: 400; color: var(--text-muted); font-size: 0.9rem; }
 .tool-primary { width: 100%; min-height: 56px; font-size: 1.1rem; }
-.tool-sample { margin: 0 0 var(--space-related); font-size: 0.95rem; color: var(--text-muted); }
-.tool-sample > button {
-  background: none;
-  border: none;
-  padding: 0;
-  font: inherit;
-  font-weight: 600;
-  color: var(--accent);
-  text-decoration: underline;
-  cursor: pointer;
+/* Not ready yet: outlined, not the accent fill — the solid accent belongs to
+   the ready primary only, and aria-disabled in the markup names the state. */
+.tool-primary.btn-not-ready {
+  background: var(--accent-soft);
+  border-color: var(--accent-line);
+  color: var(--accent-line);
+  cursor: not-allowed;
 }
-.tool-sample > button:hover { color: var(--accent-line); }
+.tool-primary.btn-not-ready:hover,
+.tool-primary.btn-not-ready:active { background: var(--accent-soft); }
+.tool-sample { margin: 0 0 var(--space-related); font-size: 0.95rem; color: var(--text-muted); }
+.tool-sample > .btn { min-height: 44px; vertical-align: middle; margin-right: 4px; }
 .tool-status { margin: var(--space-related) 0 0; }
 .tool-progress {
   margin-top: var(--space-related);
