@@ -4,6 +4,7 @@
 
 import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
 import { InlineText } from "@/components/site/InlineText";
+import { BodyText } from "@/components/site/BodyText";
 import { SectionTable } from "@/components/site/SectionTable";
 import type { PageContent, PageImage, PageSection, SiteConfig } from "@/lib/content";
 import imageManifest from "@/lib/image-manifest.json";
@@ -101,11 +102,7 @@ export function AboutPage({ content, config, path }: { content: PageContent; con
           <section key={section.id} id={section.id} className="ss-section">
             <div className="ss-container">
               {section.title ? <h2>{section.title}</h2> : null}
-              {section.body ? (
-                <p className="ss-body">
-                  <InlineText text={section.body} />
-                </p>
-              ) : null}
+              {section.body ? <BodyText text={section.body} /> : null}
               {section.table ? <SectionTable section={section} /> : null}
               {section.image ? <SectionImage image={section.image} /> : null}
               {section.items?.length ? (

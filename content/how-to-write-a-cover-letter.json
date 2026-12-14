@@ -54,7 +54,7 @@
         "columns": ["Block", "Its one job", "What the reader checks"],
         "rows": [
           { "cells": ["Salutation", "Name a human reader", "Is it addressed to someone specific, or at least to the hiring manager?"] },
-          { "cells": ["Opening (two lines)", "Name the role and one reason you fit", "Do the first two lines say anything the subject line did not?"] },
+          { "cells": ["Opening (two lines)", "Earn the second paragraph", "Do the first two lines say anything the subject line did not?"] },
           { "cells": ["Middle paragraph(s)", "Prove the fit, requirement by requirement", "Is there evidence — a number, a project, a tool — for each top requirement?"] },
           { "cells": ["Closing", "Refer back and ask for the next step", "Is there an explicit ask, not just “thank you for your time”?"] },
           { "cells": ["Sign-off", "End professionally, give contact details", "“Sincerely” or “Best regards”, your name, and one way to reach you."] }
