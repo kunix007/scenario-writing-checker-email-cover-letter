@@ -1290,6 +1290,7 @@
   "contactEmail": "hello@letterfit.net",
   "attribution": false,
   "analyticsTags": {
+    "ga4": "G-2QEECWQCDS",
     "cloudflare": "a486db757bb74d4e89033593b3f7501b",
     "plausible": {
       "src": "https://plausible.shipsolo.io/js/script.js",

@@ -145,15 +145,35 @@ const SYSTEM_PROMPT = `You are a hiring manager and cover-letter reviewer. You g
 Score Length on fit (a full page, neither a paragraph nor two pages), Structure on paragraph flow and a clear opening/closing, Tone on professionalism and specificity, Job keywords on how many concrete requirements from the job description the letter evidences. Notes must quote or point at the letter's own wording.`;
 
 async function callGemini(env, letter, jobDescription) {
-  const apiKey = env.LLM_API_KEY;
+  const apiKey = env.LLM_API_KEY ?? env.GEMINI_API_KEY;
   if (!apiKey) return { notConnected: true };
   const model = env.LLM_MODEL ?? "gemini-3.5-flash-lite";
-  const url = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`;
   const payload = JSON.stringify({
     systemInstruction: { parts: [{ text: SYSTEM_PROMPT }] },
     contents: [{ role: "user", parts: [{ text: `JOB DESCRIPTION:\n${jobDescription}\n\nCOVER LETTER:\n${letter}` }] }],
     generationConfig: { temperature: 0.2, responseMimeType: "application/json" },
   });
+  // The owner's key decides the provider: an LLM_BASE_URL override points at
+  // an OpenAI-compatible chat endpoint (its key is an sk-… key), otherwise the
+  // key is a Google Gemini key and the request goes to the Gemini API.
+  const baseUrl = env.LLM_BASE_URL;
+  const url = baseUrl
+    ? `${baseUrl.replace(/\/+$/, "")}/chat/completions`
+    : `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`;
+  const headers = baseUrl
+    ? { "Content-Type": "application/json", Authorization: `Bearer ${apiKey}` }
+    : { "Content-Type": "application/json", "x-goog-api-key": apiKey };
+  const body = baseUrl
+    ? JSON.stringify({
+        model,
+        messages: [
+          { role: "system", content: SYSTEM_PROMPT },
+          { role: "user", content: `JOB DESCRIPTION:\n${jobDescription}\n\nCOVER LETTER:\n${letter}` },
+        ],
+        temperature: 0.2,
+        response_format: { type: "json_object" },
+      })
+    : payload;
   // The provider throws sporadic 503 "high demand" and empty answers; one
   // short retry on a transient failure keeps a visitor's check from dying
   // on a spike that lasts a second.
@@ -162,8 +182,8 @@ async function callGemini(env, letter, jobDescription) {
     if (attempt > 0) await new Promise((resolve) => setTimeout(resolve, 1200));
     const response = await fetch(url, {
       method: "POST",
-      headers: { "Content-Type": "application/json", "x-goog-api-key": apiKey },
-      body: payload,
+      headers,
+      body,
     });
     if (!response.ok) {
       const detail = await response.text();
@@ -172,7 +192,9 @@ async function callGemini(env, letter, jobDescription) {
       throw lastError;
     }
     const data = await response.json();
-    const text = data?.candidates?.[0]?.content?.parts?.map((p) => p.text ?? "").join("") ?? "";
+    const text = baseUrl
+      ? data?.choices?.[0]?.message?.content ?? ""
+      : data?.candidates?.[0]?.content?.parts?.map((p) => p.text ?? "").join("") ?? "";
     if (!text) {
       lastError = new Error("empty_model_output");
       continue;
