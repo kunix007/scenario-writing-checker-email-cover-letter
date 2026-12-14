@@ -1,57 +1,62 @@
-// The /how-to-write-a-cover-letter/ guide: the seven steps, the classic
-// mistakes and the send-it self-check, written for the reader who is still
-// drafting. Same shell, type, measure and section system as
+// The /how-to-write-a-cover-letter/ guide: the seven steps, the paragraph
+// map, the classic mistakes, three ready-to-adapt templates, tailoring,
+// length and the self-check. Same shell, type, measure and section system as
 // /cover-letter-examples/ and /methodology/; every word comes from
-// content/how-to-write-a-cover-letter.json. The mistakes' before/after
-// bodies are split on line breaks into paragraphs; everything else uses the
-// shared ss-cards grid.
+// content/how-to-write-a-cover-letter.json. The templates render from
+// lib/templates.ts — the same source the checker on / loads when opened as
+// /?template=<id>#check, so a template is directly usable in the tool.
 
 import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
 import { InlineText } from "@/components/site/InlineText";
+import { BodyText } from "@/components/site/BodyText";
+import { TEMPLATES } from "@/lib/templates";
 import type { PageContent, PageSection, SiteConfig } from "@/lib/content";
 
 type SectionItem = NonNullable<PageSection["items"]>[number];
 
-/** Sections whose item bodies are multi-line before/after pairs. */
-const LONG_FORM = new Set(["step-5"]);
-
-function Paragraphs({ text }: { text: string }) {
-  const paragraphs = text.split("\n").filter((line) => line.trim().length > 0);
+function SectionTable({ table }: { table: NonNullable<PageSection["table"]> }) {
   return (
-    <>
-      {paragraphs.map((line, i) => (
-        <p key={i}>
-          <InlineText text={line} />
-        </p>
+    <figure className="ss-table-wrap">
+      <table>
+        <thead>
+          <tr>{table.columns.map((h) => <th key={h} scope="col">{h}</th>)}</tr>
+        </thead>
+        <tbody>
+          {table.rows.map((row) => (
+            <tr key={row.cells.join("|")}>{row.cells.map((cell, i) => <td key={i}>{cell}</td>)}</tr>
+          ))}
+        </tbody>
+      </table>
+    </figure>
+  );
+}
+
+/** The three template cards: full letter, then the link that loads it into the checker. */
+function TemplateCards() {
+  return (
+    <div className="ss-cards">
+      {TEMPLATES.map((tpl) => (
+        <div key={tpl.id} className="ss-card">
+          <h3>{tpl.label}</h3>
+          <BodyText text={tpl.when} className="ss-card-body" />
+          <pre className="template-letter">{tpl.text}</pre>
+          <p className="template-cta">
+            <a href={`/?template=${tpl.id}#check`}>Open this template in the checker</a>
+          </p>
+        </div>
       ))}
-    </>
+    </div>
   );
 }
 
 function SectionItems({ section }: { section: PageSection }) {
   const items = section.items ?? [];
-  if (LONG_FORM.has(section.id ?? "")) {
-    return (
-      <>
-        {items.map((item: SectionItem) => (
-          <div key={item.title} className="ss-cards">
-            <div className="ss-card">
-              <h3>{item.title}</h3>
-              <Paragraphs text={item.body ?? ""} />
-            </div>
-          </div>
-        ))}
-      </>
-    );
-  }
   return (
     <div className="ss-cards">
       {items.map((item: SectionItem) => (
         <div key={item.title} className="ss-card">
           <h3>{item.title}</h3>
-          <p>
-            <InlineText text={item.body} />
-          </p>
+          <BodyText text={item.body ?? ""} className="ss-card-body" />
         </div>
       ))}
     </div>
@@ -89,11 +94,9 @@ export function HowToWriteCoverLetterPage({ content, config }: { content: PageCo
           <section key={section.id} id={section.id} className="ss-section">
             <div className="ss-container">
               {section.title ? <h2>{section.title}</h2> : null}
-              {section.body ? (
-                <p className="ss-body">
-                  <InlineText text={section.body} />
-                </p>
-              ) : null}
+              {section.body ? <BodyText text={section.body} /> : null}
+              {section.id === "templates" ? <TemplateCards /> : null}
+              {section.table ? <SectionTable table={section.table} /> : null}
               {section.items?.length ? <SectionItems section={section} /> : null}
             </div>
           </section>
