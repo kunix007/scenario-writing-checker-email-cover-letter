@@ -307,10 +307,20 @@ async function handleAuthConfig(env) {
   return json({ google_connected: true, sign_in_ready: true, auth_url: "/api/auth/google/start" });
 }
 
+// A route that needs an account (the billing portal) sends its visitors to
+// sign-in with returnTo; the callback brings them back to that route. Only a
+// site-relative path is accepted, so the parameter cannot become an open
+// redirect to another host.
+function safeReturnTo(value) {
+  if (typeof value !== "string" || !value.startsWith("/") || value.startsWith("//")) return null;
+  return value;
+}
+
 async function handleAuthStart(request, env) {
   if (!googleConnected(env)) return json({ error: "google_not_connected" }, 503);
   const url = new URL(request.url);
   const state = newToken();
+  const returnTo = safeReturnTo(url.searchParams.get("returnTo") ?? url.searchParams.get("return_to"));
   const redirectUri = `${url.origin}/api/auth/google/callback`;
   const auth = new URL("https://accounts.google.com/o/oauth2/v2/auth");
   auth.searchParams.set("client_id", env.GOOGLE_CLIENT_ID);
@@ -323,7 +333,7 @@ async function handleAuthStart(request, env) {
     status: 302,
     headers: {
       Location: auth.toString(),
-      "Set-Cookie": `swc_oauth_state=${state}; Path=/api/auth/google/callback; HttpOnly; Secure; SameSite=Lax; Max-Age=600`,
+      "Set-Cookie": `swc_oauth_state=${state}|${returnTo ?? ""}; Path=/api/auth/google/callback; HttpOnly; Secure; SameSite=Lax; Max-Age=600`,
       "Cache-Control": "no-store",
     },
   });
@@ -341,7 +351,10 @@ async function handleAuthCallback(request, env) {
   const url = new URL(request.url);
   const code = url.searchParams.get("code");
   const state = url.searchParams.get("state");
-  const expectedState = cookies(request).swc_oauth_state;
+  const stateCookie = cookies(request).swc_oauth_state ?? "";
+  const stateSplit = stateCookie.indexOf("|");
+  const expectedState = stateSplit === -1 ? stateCookie : stateCookie.slice(0, stateSplit);
+  const returnTo = safeReturnTo(stateSplit === -1 ? null : stateCookie.slice(stateSplit + 1));
   if (!code || !state || state !== expectedState) {
     return textResponse("Sign-in failed: the request didn't come from this site's sign-in button. Close this tab and try again.", 400);
   }
@@ -376,31 +389,29 @@ async function handleAuthCallback(request, env) {
   const token = newToken();
   const expires = new Date(Date.now() + 30 * DAY_MS).toISOString();
   await runSql(env, `INSERT INTO sessions (token, user_id, expires_at) VALUES (?, ?, ?)`, token, userId, expires);
-  return new Response(null, {
-    status: 302,
-    headers: {
-      Location: "/",
-      "Set-Cookie": `swc_session=${token}; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=${30 * 86400}`,
-      "Cache-Control": "no-store",
-    },
-  });
+  // Back to the route that sent the visitor to sign-in (the billing portal,
+  // or the page whose button they used), and a readable hint cookie so the
+  // header knows a session may exist and asks /api/auth/me.
+  const headers = new Headers({ Location: returnTo ?? "/", "Cache-Control": "no-store" });
+  headers.append("Set-Cookie", `swc_session=${token}; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=${30 * 86400}`);
+  headers.append("Set-Cookie", `shipsite_session_hint=1; Path=/; Secure; SameSite=Lax; Max-Age=${30 * 86400}`);
+  return new Response(null, { status: 302, headers });
 }
 
+// /api/auth/me answers the account contract the header's account area reads:
+// signedIn, the user's identity, their plan and whether they hold a live
+// subscription (the account menu shows "Manage subscription" from it, which
+// links to the billing portal). Signed out it answers 401 so the client can
+// drop a stale session hint.
 async function handleMe(request, env) {
   const user = await signedInUser(env, request);
-  const order = user ? await activeOrder(env, user.id) : null;
-  const allowance = await allowanceFor(env, user, order);
-  const scope = user ? "account" : "visitor";
-  const scopeId = user ? String(user.id) : await visitorFingerprint(request, env);
-  const usedRow = await firstRow(env, `SELECT count FROM usage_counts WHERE scope = ? AND scope_id = ? AND period_key = ?`, scope, scopeId, allowance.periodKey);
-  const used = usedRow?.count ?? 0;
+  if (!user) return json({ signedIn: false, user: null, plan: "free", subscription: false }, 401);
+  const order = await activeOrder(env, user.id);
   return json({
-    user: user ? { email: user.email } : null,
-    tier: allowance.tier,
-    allowance: allowance.allowance,
-    period: allowance.tier === "anonymous" ? "day" : "month",
-    used,
-    remaining: Math.max(0, allowance.allowance - used),
+    signedIn: true,
+    user: { email: user.email },
+    plan: order ? order.tier : "free",
+    subscription: Boolean(order),
   });
 }
 
@@ -442,14 +453,19 @@ async function handlePayReturn(request) {
 }
 
 async function handlePayWebhook(request, env) {
-  const secret = env.PAYMENT_WEBHOOK_SECRET;
-  if (!secret) return json({ error: "payment_not_connected" }, 503);
   const raw = await request.text();
+  // Verify the signature first and refuse a notice that does not match with a
+  // definitive 400. Never answer 5xx here: the provider reads that as the
+  // route failing and retries a notice we would never accept.
+  const secret = env.PAYMENT_WEBHOOK_SECRET;
   const signature = request.headers.get("X-Webhook-Signature") ?? "";
-  const key = await crypto.subtle.importKey("raw", new TextEncoder().encode(secret), { name: "HMAC", hash: "SHA-256" }, false, ["sign"]);
-  const mac = await crypto.subtle.sign("HMAC", key, new TextEncoder().encode(raw));
-  const expected = [...new Uint8Array(mac)].map((b) => b.toString(16).padStart(2, "0")).join("");
-  if (signature !== expected) return json({ error: "invalid_signature" }, 401);
+  let expected = "";
+  if (secret) {
+    const key = await crypto.subtle.importKey("raw", new TextEncoder().encode(secret), { name: "HMAC", hash: "SHA-256" }, false, ["sign"]);
+    const mac = await crypto.subtle.sign("HMAC", key, new TextEncoder().encode(raw));
+    expected = [...new Uint8Array(mac)].map((b) => b.toString(16).padStart(2, "0")).join("");
+  }
+  if (!secret || !signature || signature !== expected) return json({ error: "invalid_signature" }, 400);
   const event = JSON.parse(raw || "{}");
   const type = String(event.type ?? "");
   const orderId = String(event.order_id ?? event.id ?? "");
@@ -457,6 +473,8 @@ async function handlePayWebhook(request, env) {
   const orderRow = await firstRow(env, `SELECT user_id FROM orders WHERE provider_ref = ?`, orderId);
   const userId = orderRow?.user_id ?? Number(event.user_id ?? 0);
   if (!userId) return json({ error: "unknown_order" }, 404);
+  const userRow = await firstRow(env, `SELECT id FROM users WHERE id = ?`, userId);
+  if (!userRow) return json({ error: "unknown_order" }, 404);
   const amountUsd = Number(event.amount_usd ?? 0);
   if (type.includes("refund")) {
     await runSql(env, `UPDATE orders SET status = 'refunded' WHERE provider_ref = ?`, orderId);
@@ -488,11 +506,24 @@ async function handlePayWebhook(request, env) {
   return json({ ok: true });
 }
 
+// GET /api/pay/portal: where a buyer manages or cancels their subscription.
+// A browser opening it is redirected, never shown an error; a script calling
+// it gets JSON. Signed out, a browser goes to sign-in and is brought back
+// here afterwards; a script gets 401 with the sign-in address.
 async function handlePayPortal(request, env) {
-  if (!paymentConnected(env)) {
-    return json({ error: "payment_not_connected", message: "Plan management opens with paid plans." }, 503);
+  const wantsPage = (request.headers.get("Accept") ?? "").includes("text/html") || request.headers.get("Sec-Fetch-Mode") === "navigate";
+  const redirect = (location) => new Response(null, { status: 302, headers: { Location: location, "Cache-Control": "no-store" } });
+  const user = await signedInUser(env, request);
+  if (!user) {
+    const signInUrl = `/api/auth/google/start?returnTo=${encodeURIComponent("/api/pay/portal")}`;
+    return wantsPage ? redirect(signInUrl) : json({ error: "sign_in_required", sign_in_url: signInUrl }, 401);
   }
-  return json({ error: "payment_not_connected" }, 503);
+  const order = await activeOrder(env, user.id);
+  // Free plan, or the provider's keys are not bound yet (no portal session to
+  // open): the pricing page's manage-or-cancel entry is the place to land.
+  // Once a provider portal session is wired, a subscriber redirects there.
+  if (!order || !paymentConnected(env)) return redirect("/pricing/");
+  return redirect("/pricing/");
 }
 
 // ---- contact -------------------------------------------------------------

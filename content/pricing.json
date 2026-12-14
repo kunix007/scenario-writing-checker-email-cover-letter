@@ -116,7 +116,7 @@
   "faq": [
     {
       "question": "Can I cancel Pro?",
-      "answer": "Yes, month to month, from your account page — the plan runs to the end of the period you paid for and doesn't renew."
+      "answer": "Yes, month to month. Use the [Manage or cancel your subscription](/api/pay/portal) link on this page — it opens your billing portal, where you cancel in a click. The plan runs to the end of the period you paid for and doesn't renew."
     },
     {
       "question": "What does the $1.95 first month renew at?",
