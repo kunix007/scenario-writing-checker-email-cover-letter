@@ -100,11 +100,12 @@
 }
 .ss-section { padding-top: var(--space-section); }
 .ss-section > .ss-container > h2 { margin: 0 0 var(--space-group); }
-/* One measure across the page: the reading column is 44rem, and the kit's own
+/* One measure across the page: the reading column is 40rem (~65-90 characters),
+   and the kit's own
    measure joins it (--ss-measure: the flow paragraphs, FAQ answers and index
    columns), so headings and stacked body text share one width and the right
    edges stop jumping. */
-:root:root { --ss-measure: 44rem; }
+:root:root { --ss-measure: 40rem; }
 .ss-section > .ss-container > h1,
 .ss-section > .ss-container > h2 { max-width: var(--ss-measure); }
 .ss-body { color: var(--text); margin: 0 0 var(--space-group); max-width: var(--ss-measure); }
@@ -540,6 +541,7 @@
 /* Cover letter examples page: the sample index beside the prose, letters as
    numbered figures, annotation lists as tables — from the shared ss kit. */
 .about-page .ss-body[data-aside] { max-width: none; gap: var(--space-related); }
+.about-page .ss-body[data-aside] > :first-child { max-inline-size: var(--ss-measure); }
 .examples-index .ss-card { height: 100%; }
 .examples-index ol { margin: 8px 0 0; padding-left: 18px; display: grid; gap: 4px; }
 .letter-figure { margin: var(--space-related) 0 0; }
@@ -607,7 +609,19 @@
 
 .ss-table-wrap { overflow-x: auto; }
 @media (max-width: 640px) {
-  .ss-table-wrap th:first-child, .ss-table-wrap td:first-child { min-width: 200px; }
+  /* Narrow screens: terms stack above their values so long labels
+     ("Administrative assistant") keep one line instead of wrapping in a
+     200px column. */
+  .ss-table-wrap thead { display: none; }
+  .ss-table-wrap table,
+  .ss-table-wrap tbody,
+  .ss-table-wrap tr,
+  .ss-table-wrap th,
+  .ss-table-wrap td { display: block; width: 100%; }
+  .ss-table-wrap tr { padding: var(--space-2xs, 8px) 0; border-bottom: 1px solid var(--line); }
+  .ss-table-wrap tr:last-child { border-bottom: none; }
+  .ss-table-wrap th { border-bottom: none; margin-bottom: 4px; }
+  .ss-table-wrap td { border-bottom: none; }
 }
 table + p, p + table { margin-top: var(--space-related); }
 

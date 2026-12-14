@@ -15,7 +15,7 @@
       "id": "email-first",
       "anchors": ["what-it-checks", "keyword-match", "one-checker", "free"],
       "title": "Email checker first: paste your application email",
-      "body": "This page is the site's application email checker: the same checker that scores cover letters, preset for the email that carries them, so the feedback fits the format a recruiter actually sees first.\n\nPaste your email into the checker at the top of this page — free, no sign-in for a first check — and the fix it asks for is specific: rewrite the line it flags, not the whole email.",
+      "body": "This page is the site's job application email checker: the same checker that scores cover letters, preset for the email that carries them, so the feedback fits the format a recruiter actually sees first.\n\nPaste your email into the checker at the top of this page — free, no sign-in for a first check — and the fix it asks for is specific: rewrite the line it flags, not the whole email.",
       "items": [
         {
           "title": "What the report includes",
@@ -27,7 +27,7 @@
         },
         {
           "title": "One checker, not a separate tool",
-          "body": "This is the same checker that scores cover letters on our home page, preset here for the email."
+          "body": "This job application email checker is the same one that scores cover letters on our home page, preset here for the email."
         }
       ]
     },
@@ -113,7 +113,7 @@
     {
       "id": "follow-up",
       "title": "The follow-up email: timing and wording",
-      "body": "A follow-up email after application is welcome once: about a week to ten days after you applied, if you haven't heard back. Keep it to three sentences — the role, when you applied, and an offer to provide anything else — and don't attach the application again. The checker applies the same subject-line and length rules to a follow-up, so run it through here before it goes."
+      "body": "A follow-up email after application is welcome once: about a week to ten days after you applied, if you haven't heard back. Keep it to three sentences — the role, when you applied, and an offer to provide anything else — and don't attach the application again. The checker applies the same subject-line and length rules to a follow-up, so run it through this job application email checker before it goes."
     },
     {
       "id": "switch",

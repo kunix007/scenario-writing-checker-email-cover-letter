@@ -31,7 +31,7 @@
         },
         {
           "title": "Length",
-          "body": "Roughly 250–400 words is the range letters get read in — shorter reads as thin, much longer gets skimmed. The findings quote your actual word count against that range."
+          "body": "Roughly 250–400 words is the range letters get read in — the same one-page, three-to-four-paragraph span Jobscan's [writing guide](https://www.jobscan.co/blog/how-to-write-a-cover-letter/) gives. Shorter reads as thin, much longer gets skimmed. The findings quote your actual word count against that range."
         },
         {
           "title": "Tone",
@@ -46,7 +46,7 @@
     {
       "id": "before-after",
       "title": "A before/after pair, from the checker's own scoring",
-      "body": "Every finding names the line it saw and the fix it wants. Here is what that looks like on real lines: the checker flags the middle version, and the right-hand version is what the finding asks you to write instead. Fix the flagged lines, run the check again, and the tool shows your two scores side by side — for example 71 → 100, +29 — so you can see whether an edit moved the letter.",
+      "body": "Every finding names the line it saw and the fix it wants. Here is what that looks like on real lines: the checker flags the middle version, and the right-hand version is what the finding asks you to write instead. Fix the flagged lines, run the check again, and the tool shows your two scores side by side — for example 71 → 100, +29 — so you can see whether an edit moved the letter. The order of the fixes follows the read itself: recruiters spend about seven seconds on the opening, which is why [Jobscan's guide to starting a cover letter](https://www.jobscan.co/blog/how-to-start-a-cover-letter/) and the checker both put the first two lines first — a cover letter checker can tell you before the recruiter does whether yours earns the rest.",
       "table": {
         "columns": [
           "What the checker flags",
@@ -113,12 +113,12 @@
     {
       "id": "go-deeper",
       "title": "Go deeper: cover letter examples and the writing guide",
-      "body": "For finished letters, [cover letter examples](/cover-letter-examples/) shows before-and-after drafts by role with the losing lines marked. For writing, the [step-by-step guide to writing a cover letter](/how-to-write-a-cover-letter/) takes you from salutation to closing. And [the methodology page](/methodology/) explains exactly how the score is built, dimension by dimension."
+      "body": "For finished letters, [cover letter examples](/cover-letter-examples/) shows before-and-after drafts by role with the losing lines marked. For writing, the [step-by-step guide to writing a cover letter](/how-to-write-a-cover-letter/) takes you from salutation to closing. And [the methodology page](/methodology/) explains exactly how the score is built, dimension by dimension. Each is a way into the same cover letter checker: the examples are scored drafts, the guide is the method behind the score, the methodology is the scoring itself."
     },
     {
       "id": "closing",
       "title": "Fix it, then send it",
-      "body": "Scroll back to the checker, paste your latest draft, and check it again — the before-and-after score shows whether your edit moved the letter."
+      "body": "Scroll back to the checker, paste your latest draft, and check it again — the before-and-after score shows whether your edit moved the letter. It is worth the loop: Jobscan's analysis of 12.4 million applications found a letter raises interview chances [3.8 times over](https://www.jobscan.co/blog/should-you-include-cover-letter/), so a letter worth sending is worth one more read."
     }
   ],
   "faq": [
