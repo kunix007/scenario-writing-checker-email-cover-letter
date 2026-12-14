@@ -369,6 +369,9 @@
     padding: 20px;
   }
   #check .tool-inputs { grid-area: inputs; min-width: 0; }
+  /* One group, one width: the sample button fills the input column like the fields */
+  #check .tool-sample > .btn { display: block; width: 100%; margin-right: 0; }
+  #check .tool-sample { margin-top: 0; }
   #check .tool-output { grid-area: output; min-width: 0; }
   #check .tool-offer, #check .tool-limit { grid-area: offer; margin-top: 4px; min-width: 0; }
   #check .tool-result { margin-top: 0; }

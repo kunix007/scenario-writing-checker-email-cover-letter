@@ -390,23 +390,6 @@ export function CheckTool({ t, requireJob = true, salesLive = false }: CheckTool
     <PaywallMoments>
     <section ref={rootRef} id="check" className="tool-card" aria-label={t.checkReady} data-capability="cover-letter-check" data-operation="text-transform" data-state={surfaceState}>
       <div className="tool-inputs">
-      {status !== "working" ? (
-      <p className="tool-sample">
-        <button
-          type="button"
-          className="btn btn-outline"
-          data-jtbd-action="sample"
-          onClick={() => {
-            setLetter(SAMPLE_LETTER);
-            setJob(SAMPLE_JOB);
-            void start(SAMPLE_LETTER, SAMPLE_JOB);
-          }}
-        >
-          Try a sample letter
-        </button>{" "}
-        — loads a realistic draft and posting and runs the check straight away.
-      </p>
-      ) : null}
       <div className="tool-field">
         <label htmlFor="letter">{t.toolLetterLabel}</label>
         <textarea
@@ -441,6 +424,23 @@ export function CheckTool({ t, requireJob = true, salesLive = false }: CheckTool
       >
         {status === "working" ? t.checkWorking : ready ? t.checkReady : t.checkNotReady}
       </button>
+      {status !== "working" ? (
+      <p className="tool-sample">
+        <button
+          type="button"
+          className="btn btn-outline"
+          data-jtbd-action="sample"
+          onClick={() => {
+            setLetter(SAMPLE_LETTER);
+            setJob(SAMPLE_JOB);
+            void start(SAMPLE_LETTER, SAMPLE_JOB);
+          }}
+        >
+          Try a sample letter
+        </button>{" "}
+        — loads a realistic draft and posting and runs the check straight away.
+      </p>
+      ) : null}
       {error && scoreValue === null ? (
         <div className="tool-result">
           <p role="alert" className="tool-error">{error}</p>
