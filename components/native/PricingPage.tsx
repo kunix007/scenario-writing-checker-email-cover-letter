@@ -4,6 +4,8 @@
 
 import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
 import { ConversionProof } from "@/components/site/ConversionProof";
+import { CheckoutSoon } from "@/components/site/CheckoutSoon";
+import { PricingCta } from "@/components/site/PricingCta";
 import { InlineText } from "@/components/site/InlineText";
 import { uiStringsFor } from "@/lib/ui-strings";
 import type { PageContent, PageSection, SiteConfig } from "@/lib/content";
@@ -38,6 +40,7 @@ export function PricingPage({ content, config, path }: { content: PageContent; c
                 <InlineText text={plansSection.body} />
               </p>
             ) : null}
+            <CheckoutSoon />
             <div className="price-tiers">
               {plans.map((plan, i) => (
                 <div key={plan.title ?? i} className={`price-tier${plan.featured ? " price-tier-featured" : ""}`}>
@@ -53,21 +56,15 @@ export function PricingPage({ content, config, path }: { content: PageContent; c
                   {plan.body ? <p><InlineText text={plan.body} /></p> : null}
                   {plan.priceTerms ? <p className="price-terms">{plan.priceTerms}</p> : null}
                   {plan.cta ? (
-                    <p className="price-cta">
-                      {plan.cta.soon || !plan.cta.href ? (
-                        <button type="button" className="btn price-cta-soon" disabled>{plan.cta.label}</button>
-                      ) : (
-                        <a
-                          className="btn btn-primary"
-                          href={plan.cta.href}
-                          data-shipsite-checkout
-                          data-product={plan.cta.product ?? ""}
-                        >
-                          {plan.cta.label}
-                        </a>
-                      )}
-                    </p>
-                  ) : null}
+            <p className="price-cta">
+              <PricingCta
+                label={plan.cta.label}
+                href={plan.cta.href}
+                product={plan.cta.product}
+                soon={plan.cta.soon}
+              />
+            </p>
+          ) : null}
                 </div>
               ))}
             </div>

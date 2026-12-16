@@ -1,9 +1,10 @@
 "use client";
 
 // The cover letter checker, the site's product. Two inputs (the letter and
-// the job description), one primary action. Pressing it always computes an
-// instant pre-check in the browser (real rules, zero cost) and then asks the
-// site's Worker (POST /api/check) for the full AI check.
+// the job description), one primary action. Pressing it sends both to the
+// site's Worker (POST /api/check), which calls the scoring service; every
+// score and finding on screen comes from the backend's answer, and the
+// backend's not-connected answer is shown as the tool's not-connected state.
 
 import { useEffect, useMemo, useRef, useState } from "react";
 import type { UiStrings } from "@/lib/ui-strings";
@@ -64,125 +65,13 @@ What we are looking for
 - Comfortable coordinating several projects at once and meeting deadlines`;
 
 
-type Precheck = {
-  score: number;
-  findings: { title: string; detail: string }[];
-  matched: string[];
-  missing: string[];
-};
-
 type FullCheck = {
   score: number;
+  verdict?: string;
   dimensions: { dimension: string; score: number; notes: string[] }[];
   summary: string;
+  keywords?: string[];
 };
-
-const STOPWORDS = new Set(
-  "the a an and or but if to of in on for with at by from as is are was were be been being will would can could should may might must you your yours we our us they their them he she his her it its this that these those i me my mine not no do does did done have has had having will there here what which who whom how when where why all any each other more most some such only own same than too very just about into over under again further then once your you're with without within work working role position job company team candidate experience years strong ability able plus preferred requirements responsibilities qualifications benefits salary apply application please include new using use used help helps need needs make makes also across per via up out".split(
-    " ",
-  ),
-);
-
-function tokenize(text: string): string[] {
-  return (text.toLowerCase().match(/[a-z][a-z'+-]*/g) ?? []).filter((w) => w.length > 2 && !STOPWORDS.has(w));
-}
-
-function keywordList(text: string): string[] {
-  const counts = new Map<string, number>();
-  const isKeyword = (w: string) => w.length > 2 && !STOPWORDS.has(w);
-  // Walk the raw word sequence: pairs must be truly adjacent in the posting,
-  // so a phrase like "registered nurse" is counted while junk pairs that only
-  // form after stopwords are dropped ("hiring registered", "license five").
-  const raw = text.toLowerCase().match(/[a-z][a-z'+-]*/g) ?? [];
-  for (const w of raw) if (isKeyword(w)) counts.set(w, (counts.get(w) ?? 0) + 1);
-  // The posting's own two-word phrases ("registered nurse", "patient care")
-  // are the terms a letter most needs to echo — weight them above singles so
-  // they always surface in the chips.
-  for (let i = 0; i + 1 < raw.length; i++) {
-    const a = raw[i];
-    const b = raw[i + 1];
-    if (!isKeyword(a) || !isKeyword(b)) continue;
-    const pair = `${a} ${b}`;
-    counts.set(pair, (counts.get(pair) ?? 0) + 3);
-  }
-  return [...counts.entries()]
-    .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))
-    .slice(0, 12)
-    .map(([w]) => w);
-}
-
-const CASUAL = [
-  ["gonna", "Spell out “going to” — casual contractions read as careless in a letter."],
-  ["wanna", "Spell out “want to” — a hiring manager reads “wanna” as sloppy."],
-  ["kinda", "“Kind of” said carelessly: write it out or cut the hedge."],
-  ["stuff", "“Stuff” is vague — name the concrete things you did."],
-  ["awesome", "“Awesome” is chat language — pick a precise word for what impressed you."],
-  ["lol", "Text-speak has no place in an application."],
-] as const;
-
-const FILLER = [
-  ["team player", "“Team player” is claimed by everyone — show one collaboration instead."],
-  ["hard worker", "“Hard worker” is asserted, not shown — give one result you delivered."],
-  ["detail-oriented", "Show attention to detail with one precise fact, not the phrase itself."],
-  ["self-starter", "“Self-starter” says nothing a result wouldn't say better."],
-  ["responsible for", "“Responsible for” hides your impact — say what you achieved."],
-  ["passionate about", "Everyone is passionate — say what you built or shipped."],
-] as const;
-
-function runPrecheck(letter: string, job: string): Precheck {
-  const findings: { title: string; detail: string }[] = [];
-  let score = 100;
-  const words = letter.trim().split(/\s+/).filter(Boolean);
-  const lower = letter.toLowerCase();
-
-  if (!/(^|\n)\s*(dear|hello|hi|to the hiring|good morning|good afternoon)/i.test(letter)) {
-    findings.push({ title: "No salutation", detail: "Open with “Dear Hiring Manager” or a named reader — letters that skip it read as mass-mailed." });
-    score -= 12;
-  }
-  if (!/(sincerely|best regards|kind regards|regards|thank you for your (time|consideration)|look forward to)/i.test(letter)) {
-    findings.push({ title: "No closing or ask", detail: "Close with a sign-off and an explicit ask — usually a line requesting an interview." });
-    score -= 12;
-  }
-  if (words.length < 120) {
-    findings.push({ title: "Very short", detail: `The letter runs about ${words.length} words; hiring managers expect roughly 250–400. Say more about one relevant result.` });
-    score -= 15;
-  } else if (words.length > 600) {
-    findings.push({ title: "Too long", detail: `About ${words.length} words — over 500, letters get skimmed. Cut to one page.` });
-    score -= 10;
-  }
-  for (const [phrase, note] of CASUAL) {
-    if (new RegExp(`\\b${phrase}\\b`, "i").test(lower)) {
-      findings.push({ title: `Casual phrasing: “${phrase}”`, detail: note });
-      score -= 4;
-    }
-  }
-  for (const [phrase, note] of FILLER) {
-    if (lower.includes(phrase)) {
-      findings.push({ title: `Filler phrase: “${phrase}”`, detail: note });
-      score -= 3;
-    }
-  }
-  if (/!{2,}/.test(letter)) {
-    findings.push({ title: "Repeated exclamation marks", detail: "Multiple “!!” marks read as shouty in professional writing — one, at most." });
-    score -= 3;
-  }
-
-  const keywords = keywordList(job);
-  const letterTokens = new Set(tokenize(letter));
-  const hasKeyword = (k: string) => (k.includes(" ") ? k.split(" ").every((w) => letterTokens.has(w)) : letterTokens.has(k));
-  const matched = keywords.filter(hasKeyword);
-  const missing = keywords.filter((k) => !hasKeyword(k));
-  const coverage = keywords.length ? matched.length / keywords.length : 1;
-  if (coverage < 0.3 && keywords.length >= 6) {
-    findings.push({ title: "Letter doesn't speak the job's language", detail: "Few of the job description's key terms appear in your letter — mirror its words where they're true of you." });
-    score -= 20;
-  } else if (coverage < 0.6 && keywords.length >= 6) {
-    findings.push({ title: "Loosely matched to the job", detail: "Some of the posting's key terms are missing. Work the accurate ones in naturally." });
-    score -= 10;
-  }
-
-  return { score: Math.max(0, Math.min(100, score)), findings, matched, missing };
-}
 
 export function CheckTool({ t, requireJob = true, salesLive = false }: CheckToolProps) {
   const [letter, setLetter] = useState("");
@@ -190,12 +79,11 @@ export function CheckTool({ t, requireJob = true, salesLive = false }: CheckTool
   const [status, setStatus] = useState<"idle" | "working" | "done" | "error">("idle");
   const [stage, setStage] = useState("");
   const [progress, setProgress] = useState(0);
-  const [precheck, setPrecheck] = useState<Precheck | null>(null);
   const [full, setFull] = useState<FullCheck | null>(null);
   const [beforeScore, setBeforeScore] = useState<number | null>(null);
   const [error, setError] = useState("");
   const [quota, setQuota] = useState(false);
-  const [requested, setRequested] = useState(false);
+  const [notConnected, setNotConnected] = useState(false);
   const resultRef = useRef<HTMLDivElement | null>(null);
   const attemptRef = useRef<string | null>(null);
   const statusRef = useRef<"idle" | "working" | "done" | "error">("idle");
@@ -223,10 +111,8 @@ export function CheckTool({ t, requireJob = true, salesLive = false }: CheckTool
     const letterText = letterOverride ?? letter;
     const jobText = jobOverride ?? job;
     const clearResult = () => {
-      setPrecheck(null);
       setFull(null);
       setBeforeScore(null);
-      setRequested(false);
     };
     if (letterText.trim().length === 0) {
       setError(t.errorEmptyLetter);
@@ -236,39 +122,15 @@ export function CheckTool({ t, requireJob = true, salesLive = false }: CheckTool
       document.getElementById("letter")?.focus();
       return;
     }
-    if (jobText.trim().length === 0) {
-      if (requireJob) {
-        setError(t.errorEmptyJob);
-        setStatus("error");
-        setQuota(false);
-        clearResult();
-        document.getElementById("job-description")?.focus();
-        return;
-      }
-      // The email preset: no job description pasted, so the instant pre-check
-      // runs alone in the browser and nothing is sent anywhere.
-      setError("");
+    // The email preset (requireJob false) sends the letter alone: an empty
+    // job description is a valid backend input, so the same /api/check call
+    // runs for both paths and nothing is scored in the browser.
+    if (jobText.trim().length === 0 && requireJob) {
+      setError(t.errorEmptyJob);
+      setStatus("error");
       setQuota(false);
-      const emailOnlyScore = full?.score ?? precheck?.score ?? null;
-      const firstOnly = attemptRef.current === null;
-      const onlyId = attemptRef.current ?? nextAttemptId();
-      attemptRef.current = onlyId;
-      track("task_start", firstOnly ? { attempt_id: onlyId } : { attempt_id: onlyId, retry: true });
-      if (precheck !== null) track("tool_job", { next: "retry", attempt_id: onlyId });
-      setBeforeScore(emailOnlyScore);
-      setPrecheck(runPrecheck(letterText, ""));
-      setFull(null);
-      setStatus("working");
-      setProgress(40);
-      setStage(t.progressReading);
-      window.setTimeout(() => {
-        setProgress(100);
-        setStage("");
-        setStatus("done");
-        statusRef.current = "done";
-        track("task_complete", { attempt_id: onlyId, partial: true });
-        resultRef.current?.scrollIntoView({ behavior: "smooth", block: "nearest" });
-      }, 800);
+      clearResult();
+      document.getElementById("job-description")?.focus();
       return;
     }
     if (letterText.length + jobText.length > MAX_CHARS) {
@@ -280,17 +142,14 @@ export function CheckTool({ t, requireJob = true, salesLive = false }: CheckTool
     }
     setError("");
     setQuota(false);
-    const previousScore = full?.score ?? precheck?.score ?? null;
+    setNotConnected(false);
+    const previousScore = full?.score ?? null;
     const firstAttempt = attemptRef.current === null;
     const attemptId = attemptRef.current ?? nextAttemptId();
     attemptRef.current = attemptId;
     track("task_start", firstAttempt ? { attempt_id: attemptId } : { attempt_id: attemptId, retry: true });
-    if (precheck !== null) track("tool_job", { next: "retry", attempt_id: attemptId });
     setStatus("working");
-    setRequested(true);
     setBeforeScore(previousScore);
-    const pre = runPrecheck(letterText, jobText);
-    setPrecheck(pre);
     setProgress(5);
     setStage(t.progressReading);
     const ticks = [40, 70, 90].map((value, index) => {
@@ -311,20 +170,28 @@ export function CheckTool({ t, requireJob = true, salesLive = false }: CheckTool
         setQuota(true);
         setStatus("done");
         statusRef.current = "done";
-        track("task_complete", { attempt_id: attemptId, partial: true });
+        track("task_error", { attempt_id: attemptId, reason: "quota" });
         setProgress(100);
         resultRef.current?.scrollIntoView({ behavior: "smooth", block: "nearest" });
         return;
       }
       if (res.status === 503) {
+        const body = (await res.json().catch(() => null)) as { error?: string } | null;
+        const code = body?.error ?? "";
+        if (code === "api_key_missing" || code === "payment_not_connected") {
+          // The backend's not-connected answer is the tool's own result state
+          // here: a plain "not connected yet" notice in the result area.
+          setNotConnected(true);
+          setStatus("done");
+          setProgress(100);
+          track("task_error", { attempt_id: attemptId, reason: code });
+          resultRef.current?.scrollIntoView({ behavior: "smooth", block: "nearest" });
+          return;
+        }
         setError(t.errorNotConnected);
         setStatus("done");
         setProgress(100);
         track("task_error", { attempt_id: attemptId, reason: "not_connected" });
-        // The pre-check result above is a real result the visitor keeps and
-        // uses, so the task completed for them even though the full AI check
-        // is not wired up yet (the 429 and email-only paths do the same).
-        track("task_complete", { attempt_id: attemptId, partial: true, reason: "not_connected" });
         resultRef.current?.scrollIntoView({ behavior: "smooth", block: "nearest" });
         return;
       }
@@ -341,24 +208,20 @@ export function CheckTool({ t, requireJob = true, salesLive = false }: CheckTool
       setStatus("done");
       setProgress(100);
       track("task_error", { attempt_id: attemptId, reason: "network_or_server_error" });
-        // The pre-check score above stays on the page and downloads, so the
-        // visitor's task still completed, degraded (the 429 and 503 paths do
-        // the same for their own failure reasons).
-        track("task_complete", { attempt_id: attemptId, partial: true, reason: "server_error" });
     }
   };
 
   const rootRef = useRef<HTMLElement>(null);
 
-  const scoreValue = full?.score ?? precheck?.score ?? null;
-  const scoreSource = full ? t.fullTitle : precheck ? t.precheckTitle : "";
-  const surfaceState = scoreValue !== null ? "result" : error ? "validation_error" : undefined;
+  const scoreValue = full?.score ?? null;
+  const scoreSource = full ? t.fullTitle : "";
+  const surfaceState = scoreValue !== null ? "result" : notConnected ? "not_connected" : error ? "validation_error" : undefined;
 
   // The report a visitor can download: every score and finding the result
   // shows, as plain text, served to the export link below as a Blob URL.
   const reportText = useMemo(() => {
     if (scoreValue === null) return "";
-    const lines: string[] = [full ? t.fullTitle : t.precheckTitle, `${t.scoreLabel}: ${scoreValue}/100`];
+    const lines: string[] = [t.fullTitle, `${t.scoreLabel}: ${scoreValue}/100`];
     if (full?.summary) lines.push("", `${t.summaryTitle}:`, full.summary);
     if (full?.dimensions?.length) {
       lines.push("", `${t.dimensionHeader}:`);
@@ -367,14 +230,9 @@ export function CheckTool({ t, requireJob = true, salesLive = false }: CheckTool
         for (const n of d.notes ?? []) lines.push(`  - ${n}`);
       }
     }
-    if (precheck?.findings.length) {
-      lines.push("", `${t.findingsTitle}:`);
-      for (const f of precheck.findings) lines.push(`- ${f.title}: ${f.detail}`);
-    }
-    if (precheck?.matched.length) lines.push("", `${t.matchedTitle}: ${precheck.matched.join(", ")}`);
-    if (precheck?.missing.length) lines.push("", `${t.missingTitle}: ${precheck.missing.join(", ")}`);
+    if (full?.keywords?.length) lines.push("", `${t.missingTitle}: ${full.keywords.join(", ")}`);
     return lines.join("\n");
-  }, [t, full, precheck, scoreValue]);
+  }, [t, full, scoreValue]);
   const [reportUrl, setReportUrl] = useState("");
   useEffect(() => {
     if (!reportText) {
@@ -521,37 +379,14 @@ export function CheckTool({ t, requireJob = true, salesLive = false }: CheckTool
                 </ul>
               </div>
             ) : null}
-            {precheck?.findings.length ? (
-              <div className="tool-findings">
-                <h3>{t.findingsTitle}</h3>
-                <ul>
-                  {precheck.findings.map((f) => (
-                    <li key={f.title}>
-                      <strong>{f.title}</strong> — {f.detail}
-                    </li>
-                  ))}
-                </ul>
-                <p className="tool-note">{requested ? t.precheckNoteSent : t.precheckNote}</p>
-              </div>
-            ) : null}
-            {precheck && precheck.matched.length + precheck.missing.length > 0 ? (
+            {full?.keywords?.length ? (
               <div className="tool-keywords">
-                <h3>{t.matchedTitle}</h3>
+                <h3>{t.missingTitle}</h3>
                 <ul className="tool-chips">
-                  {precheck.matched.map((k) => (
-                    <li key={k} className="chip chip-hit">{k}</li>
+                  {full.keywords.map((k) => (
+                    <li key={k} className="chip chip-miss">{k}</li>
                   ))}
                 </ul>
-                {precheck.missing.length ? (
-                  <>
-                    <h3>{t.missingTitle}</h3>
-                    <ul className="tool-chips">
-                      {precheck.missing.map((k) => (
-                        <li key={k} className="chip chip-miss">{k}</li>
-                      ))}
-                    </ul>
-                  </>
-                ) : null}
               </div>
             ) : null}
             {reportUrl ? (
@@ -567,6 +402,10 @@ export function CheckTool({ t, requireJob = true, salesLive = false }: CheckTool
                 >{t.exportReportLink}</a>
               </p>
             ) : null}
+          </div>
+        ) : notConnected ? (
+          <div className="tool-result tool-result-soon" data-tool-output="cover-letter-check" role="status">
+            <p>{t.errorNotConnected}</p>
           </div>
         ) : null}
       </div>

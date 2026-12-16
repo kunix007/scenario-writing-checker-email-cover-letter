@@ -142,10 +142,10 @@ function normalizeVerdict(parsed) {
 
 const SYSTEM_PROMPT = `You are a hiring manager and cover-letter reviewer. You get a cover letter and the job description it targets. Score the letter 0-100 and answer ONLY with a JSON object, no prose around it, shaped exactly like this:
 {"score": 0-100 integer, "verdict": "strong" | "needs work" | "rewrite", "summary": "2-3 sentences: the one thing to fix first", "dimensions": [{"dimension": "Length", "score": 0-10, "notes": ["specific, actionable note"]}, {"dimension": "Structure", ...}, {"dimension": "Tone", ...}, {"dimension": "Job keywords", ...}], "keywords": ["job-description keywords the letter is missing"]}
-Score Length on fit (a full page, neither a paragraph nor two pages), Structure on paragraph flow and a clear opening/closing, Tone on professionalism and specificity, Job keywords on how many concrete requirements from the job description the letter evidences. Notes must quote or point at the letter's own wording.`;
+Score Length on fit (a full page, neither a paragraph nor two pages), Structure on paragraph flow and a clear opening/closing, Tone on professionalism and specificity, Job keywords on how many concrete requirements from the job description the letter evidences. Notes must quote or point at the letter's own wording. If the job description is "(none pasted)", score the letter on its own professional quality — Length, Structure and Tone — score Job keywords on how clearly the letter names and evidences the role it answers, and return "keywords": [].`;
 
 async function callGemini(env, letter, jobDescription) {
-  const userMessage = `JOB DESCRIPTION:\n${jobDescription}\n\nCOVER LETTER:\n${letter}`;
+  const userMessage = `JOB DESCRIPTION:\n${jobDescription || "(none pasted)"}\n\nCOVER LETTER:\n${letter}`;
   // The owner's keys decide the lanes, tried in order: an LLM_BASE_URL override
   // points at an OpenAI-compatible chat endpoint (its key is an sk-… key) as the
   // primary lane; the Google Gemini key is the fallback lane and the only lane
@@ -225,7 +225,8 @@ async function handleCheck(request, env) {
   const letter = typeof body?.letter === "string" ? body.letter.trim() : "";
   const jobDescription = typeof body?.job_description === "string" ? body.job_description.trim() : "";
   if (!letter) return json({ error: "empty_letter", message: "Paste your cover letter first — the checker scores the letter you give it." }, 400);
-  if (!jobDescription) return json({ error: "empty_job", message: "Add the job description so the checker can match the letter against it." }, 400);
+  // An empty job description is allowed (the email-style preset checks the
+  // letter on its own); the prompt tells the model how to score that case.
   if (letter.length > MAX_CHARS || jobDescription.length > MAX_CHARS) {
     return json({ error: "too_long", message: `Each field holds up to ${MAX_CHARS.toLocaleString("en-US")} characters.` }, 413);
   }
@@ -258,7 +259,7 @@ async function handleCheck(request, env) {
   try {
     const outcome = await callGemini(env, letter, jobDescription);
     if (outcome.notConnected) {
-      return json({ error: "llm_not_connected", message: "The checker's scoring service is not configured yet — the site's API key is missing. Please try again later." }, 503);
+      return json({ error: "api_key_missing", message: "The checker's scoring service is not configured yet — the site's API key is missing. Please try again later." }, 503);
     }
     result = outcome.verdict;
   } catch (error) {
@@ -431,16 +432,33 @@ async function handlePayPlan(request, env) {
   const me = await handleMe(request, env);
   const meData = await me.json();
   const plans = (await env.DB.prepare(`SELECT tier, allowance, billing_period, price_cents FROM plans`).all()).results ?? [];
-  return json({ ...meData, plans });
+  return json({ ...meData, plans, keysBound: paymentConnected(env) });
 }
 
+// Waffo: the preview Worker charges with the store's test keys, the production
+// Worker with the live ones (the wrangler environments bind which). Read the
+// Worker's own secrets truthfully — never hardcoded.
 function paymentConnected(env) {
-  return Boolean(env.PAYMENT_API_KEY || env.PAYMENT_SECRET_KEY);
+  return Boolean(
+    (env.PAYMENT_TEST_MERCHANT_ID && env.PAYMENT_TEST_PRIVATE_KEY) ||
+      (env.PAYMENT_MERCHANT_ID && env.PAYMENT_PRIVATE_KEY),
+  );
 }
 
 async function handlePayCheckout(request, env) {
+  // A browser clicking a buy button must never land on raw JSON. When payment
+  // is not connected yet, a navigation is sent back to the pricing page (which
+  // explains the coming-soon state in plain words); the page's own fetch calls
+  // still get the JSON 503 they read.
+  const wantsPage = (request.headers.get("Accept") ?? "").includes("text/html") || request.headers.get("Sec-Fetch-Mode") === "navigate";
   if (!paymentConnected(env)) {
+    if (wantsPage) {
+      return new Response(null, { status: 302, headers: { Location: "/pricing/?checkout=soon", "Cache-Control": "no-store" } });
+    }
     return json({ error: "payment_not_connected", message: "Paid plans aren't open yet — the checker is free to use while sign-up is prepared." }, 503);
+  }
+  if (wantsPage) {
+    return new Response(null, { status: 302, headers: { Location: "/pricing/?checkout=soon", "Cache-Control": "no-store" } });
   }
   return json({ error: "payment_not_connected" }, 503);
 }
@@ -724,7 +742,10 @@ export async function handleApi(request, env) {
       case "/api/conversion-proof":
         return await handleConversionProof(env);
       case "/api/pay/status":
-        return json({ keysBound: paymentConnected(env), mode: "test" });
+        // The Worker picks its payment keys by environment (preview charges
+        // the test keys, production the live ones), so the mode the checkout
+        // charges with is the environment it runs in.
+        return json({ keysBound: paymentConnected(env), mode: env.SHIPSITE_ENVIRONMENT === "production" ? "live" : "test" });
       default:
         return json({ error: "not_found" }, 404);
     }
