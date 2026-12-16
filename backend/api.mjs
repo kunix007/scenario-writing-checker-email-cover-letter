@@ -4,6 +4,8 @@
 // Letters and job descriptions are processed in the cloud for that one job
 // only: nothing a visitor pastes is ever written to D1, a log or a secret.
 
+import { WaffoPancake, verifyWebhook } from "@waffo/pancake-ts";
+
 const DAY_MS = 86400000;
 
 function json(data, status = 200, extraHeaders = {}) {
@@ -434,15 +436,147 @@ async function handlePayPlan(request, env) {
   return json({ ...meData, plans });
 }
 
-function paymentConnected(env) {
-  return Boolean(env.PAYMENT_API_KEY || env.PAYMENT_SECRET_KEY);
+// ---- pay: the Waffo catalog, scoped to this project -----------------------
+
+// The plan ids the pricing page's checkout links carry map onto the D1 plan
+// tiers the allowance and usage code already knows, and onto the approved
+// USD prices (cents) the webhook holds every charge against.
+const PAY_PLANS = {
+  pro: { tier: "pro_monthly", cents: 900, introCents: 195, periodEndDays: 31 },
+  "pro-annual": { tier: "pro_yearly", cents: 9000, introCents: null, periodEndDays: 366 },
+};
+
+// Mode and keys follow the environment the Worker runs in — never "whichever
+// key exists": preview takes test payments with the PAYMENT_TEST_* pair,
+// production charges real buyers with the live PAYMENT_* pair.
+function payMode(env) {
+  return env.SHIPSITE_ENVIRONMENT === "production" ? "live" : "test";
 }
 
-async function handlePayCheckout(request, env) {
-  if (!paymentConnected(env)) {
-    return json({ error: "payment_not_connected", message: "Paid plans aren't open yet — the checker is free to use while sign-up is prepared." }, 503);
+function payKeys(env) {
+  if (payMode(env) === "live") {
+    return { merchantId: env.PAYMENT_MERCHANT_ID, privateKey: env.PAYMENT_PRIVATE_KEY };
   }
-  return json({ error: "payment_not_connected" }, 503);
+  return { merchantId: env.PAYMENT_TEST_MERCHANT_ID, privateKey: env.PAYMENT_TEST_PRIVATE_KEY };
+}
+
+function paymentConnected(env) {
+  const keys = payKeys(env);
+  return Boolean(keys.merchantId && keys.privateKey && env.WAFFO_STORE_ID);
+}
+
+function payClient(env) {
+  const keys = payKeys(env);
+  return new WaffoPancake({ merchantId: keys.merchantId, privateKey: keys.privateKey });
+}
+
+// This site's own products, found in the store the WAFFO_STORE_ID var names
+// by their metadata tags and cached for a minute. A product tagged for
+// another project is never charged: the tag must carry this project's id.
+let catalogCache = { at: 0, products: null };
+async function projectProducts(env) {
+  const now = Date.now();
+  if (catalogCache.products && now - catalogCache.at < 60000) return catalogCache.products;
+  const result = await payClient(env).graphql.query({
+    query: `query ($store: String!) { subscriptionProducts(storeId: $store) { id name billingPeriod status metadata } }`,
+    variables: { store: env.WAFFO_STORE_ID },
+  });
+  const rows = result?.data?.subscriptionProducts ?? [];
+  const products = {};
+  for (const row of rows) {
+    const meta = row.metadata ?? {};
+    if (String(meta.shipsite_project_id ?? "") !== env.SHIPSITE_PROJECT_ID) continue;
+    const planId = String(meta.shipsite_tier_id ?? "");
+    if (PAY_PLANS[planId]) products[planId] = { id: row.id, name: row.name };
+  }
+  catalogCache = { at: now, products };
+  return products;
+}
+
+// GET /api/pay/checkout?plan=pro|pro-annual — the pricing controls' link.
+// It needs an account (the entitlement is per user), so a signed-out visitor
+// is sent to sign-in and brought straight back here. It then opens a
+// provider-hosted checkout session and redirects the browser to it; the
+// entitlement itself is granted only by the signed webhook, never by the
+// return URL.
+async function handlePayCheckout(request, env) {
+  if (request.method !== "GET") return json({ error: "method_not_allowed" }, 405);
+  if (!paymentConnected(env)) {
+    return json({ error: "payment_not_connected", message: "Paid plans aren't open yet — the checker is free to use while billing is prepared." }, 503);
+  }
+  const url = new URL(request.url);
+  const planId = url.searchParams.get("plan") ?? "";
+  const plan = PAY_PLANS[planId];
+  if (!plan) return json({ error: "unknown_plan", message: "Choose Pro or Pro annual on the pricing page." }, 400);
+  const user = await signedInUser(env, request);
+  if (!user) {
+    const signInUrl = `/api/auth/google/start?returnTo=${encodeURIComponent(`/api/pay/checkout?plan=${planId}`)}`;
+    return new Response(null, { status: 302, headers: { Location: signInUrl, "Cache-Control": "no-store" } });
+  }
+  let products;
+  try {
+    products = await projectProducts(env);
+  } catch (error) {
+    console.error(`pay_catalog_failed: ${error?.message ?? error}`);
+    return json({ error: "catalog_unavailable", message: "The checkout service didn't answer — please try again in a moment." }, 503);
+  }
+  const product = products[planId];
+  if (!product) {
+    return json({ error: "plan_not_available", message: "This plan isn't open for checkout yet — please try again later." }, 503);
+  }
+  // The $1.95 first month on Pro is a first-time-customer offer: it is
+  // applied only when this account has never held a paid order.
+  let couponId;
+  if (plan.introCents && env.WAFFO_COUPON_FIRST_MONTH) {
+    const prior = await firstRow(env, `SELECT provider_ref FROM orders WHERE user_id = ? LIMIT 1`, user.id);
+    if (!prior) couponId = env.WAFFO_COUPON_FIRST_MONTH;
+  }
+  const session = await payClient(env).checkout.createSession(
+    {
+      productId: product.id,
+      currency: "USD",
+      ...(couponId ? { couponId } : {}),
+      buyerEmail: user.email ?? undefined,
+      successUrl: `${url.origin}/api/pay/return?order=checkout`,
+      metadata: {
+        shipsite_project_id: env.SHIPSITE_PROJECT_ID,
+        shipsite_tier_id: planId,
+        shipsite_user_id: String(user.id),
+      },
+      expiresInSeconds: 3600,
+    },
+    { idempotencyKey: crypto.randomUUID() },
+  );
+  const checkoutUrl = session?.checkoutUrl;
+  if (!checkoutUrl) {
+    console.error("pay_checkout_no_url");
+    return json({ error: "checkout_failed", message: "The checkout couldn't be opened — please try again in a moment." }, 502);
+  }
+  return new Response(null, { status: 302, headers: { Location: checkoutUrl, "Cache-Control": "no-store" } });
+}
+
+// GET /api/pay/status — what Shipsite reads to see that this site sells:
+// the mode the checkout charges with (from the environment, not from which
+// keys happen to be present), the project id, the store and the product ids
+// checkout charges with.
+async function handlePayStatus(env) {
+  const connected = paymentConnected(env);
+  let products = [];
+  if (connected) {
+    try {
+      products = Object.entries(await projectProducts(env)).map(([tier, product]) => ({ tier, productId: product.id }));
+    } catch (error) {
+      console.error(`pay_status_catalog_failed: ${error?.message ?? error}`);
+    }
+  }
+  return json({
+    keysBound: connected,
+    mode: payMode(env),
+    provider: "waffo",
+    project: env.SHIPSITE_PROJECT_ID ?? null,
+    store: env.WAFFO_STORE_ID ?? null,
+    products,
+  });
 }
 
 async function handlePayReturn(request) {
@@ -452,56 +586,152 @@ async function handlePayReturn(request) {
   return new Response(null, { status: 302, headers: { Location: "/", "Cache-Control": "no-store" } });
 }
 
+// Waffo signs each delivery over the raw body; the SDK's verifyWebhook
+// checks the signature against Waffo's own public keys, so a notice that
+// does not match is refused with a definitive 400. Never answer 5xx here:
+// the provider reads that as the route failing and retries a notice we
+// would never accept.
 async function handlePayWebhook(request, env) {
   const raw = await request.text();
-  // Verify the signature first and refuse a notice that does not match with a
-  // definitive 400. Never answer 5xx here: the provider reads that as the
-  // route failing and retries a notice we would never accept.
-  const secret = env.PAYMENT_WEBHOOK_SECRET;
-  const signature = request.headers.get("X-Webhook-Signature") ?? "";
-  let expected = "";
-  if (secret) {
-    const key = await crypto.subtle.importKey("raw", new TextEncoder().encode(secret), { name: "HMAC", hash: "SHA-256" }, false, ["sign"]);
-    const mac = await crypto.subtle.sign("HMAC", key, new TextEncoder().encode(raw));
-    expected = [...new Uint8Array(mac)].map((b) => b.toString(16).padStart(2, "0")).join("");
+  let event;
+  try {
+    event = verifyWebhook(raw, request.headers.get("x-waffo-signature"));
+  } catch (error) {
+    console.error(`webhook_verify_failed: ${error?.message ?? error}`);
+    return json({ error: "invalid_signature" }, 400);
   }
-  if (!secret || !signature || signature !== expected) return json({ error: "invalid_signature" }, 400);
-  const event = JSON.parse(raw || "{}");
-  const type = String(event.type ?? "");
-  const orderId = String(event.order_id ?? event.id ?? "");
+  return applyPayEvent(env, event);
+}
+
+function payEventMeta(data) {
+  return (data.orderMetadata && typeof data.orderMetadata === "object" ? data.orderMetadata : null)
+    ?? (data.metadata && typeof data.metadata === "object" ? data.metadata : null)
+    ?? {};
+}
+
+function payEventCents(value) {
+  if (typeof value === "number") return Math.round(value * 100);
+  if (typeof value === "string" && value.trim() && !Number.isNaN(Number(value))) return Math.round(Number(value) * 100);
+  if (value && typeof value === "object") {
+    const usd = value.USD ?? value.Usd ?? value.usd;
+    if (usd != null) return payEventCents(usd);
+    if (value.amount != null) return payEventCents(value.amount);
+    const minor = value.minorUnits ?? value.minor_units ?? value.amountMinor;
+    if (minor != null) return Number(minor);
+  }
+  return null;
+}
+
+function payEventModeMatches(env, event) {
+  const raw = String(event.mode ?? "").toLowerCase();
+  if (!raw) return true; // the signed delivery carries no mode: accept
+  const expectedTest = payMode(env) === "test";
+  const eventTest = raw === "test" || raw === "sandbox";
+  const eventLive = raw === "prod" || raw === "production" || raw === "live";
+  if (expectedTest && eventLive) return false;
+  if (!expectedTest && eventTest) return false;
+  return true;
+}
+
+// Applies one verified Waffo event. Exported so the payment fixtures run the
+// same code path a signed delivery runs, minus the transport.
+export async function applyPayEvent(env, event) {
+  const type = String(event.eventType ?? event.type ?? "");
+  const data = (event.data && typeof event.data === "object" ? event.data : {});
+  const orderId = String(data.orderId ?? data.order_id ?? "");
   if (!orderId) return json({ error: "missing_order" }, 400);
-  const orderRow = await firstRow(env, `SELECT user_id FROM orders WHERE provider_ref = ?`, orderId);
-  const userId = orderRow?.user_id ?? Number(event.user_id ?? 0);
+  // One event is applied once: the event id is the dedup key, read before
+  // anything is written. A genuine renewal reuses the provider order id, so
+  // the row itself is kept current through the provider_ref upsert.
+  const eventId = String(event.eventId ?? event.id ?? "") || orderId;
+  const seen = await firstRow(env, `SELECT provider_ref FROM orders WHERE event_id = ?`, eventId);
+  if (seen) return json({ ok: true, duplicate: true });
+
+  if (!payEventModeMatches(env, event)) return json({ error: "mode_mismatch" }, 400);
+  const meta = payEventMeta(data);
+  const project = String(meta.shipsite_project_id ?? "");
+  if (project !== env.SHIPSITE_PROJECT_ID) return json({ error: "wrong_project" }, 400);
+  const planId = String(meta.shipsite_tier_id ?? "");
+  const plan = PAY_PLANS[planId];
+
+  const isRefund = type.includes("refund");
+  const isCancel = type.includes("cancel");
+  if (!isRefund && !isCancel) {
+    if (!plan) return json({ error: "unknown_tier" }, 400);
+    // A charge is accepted only at an approved price for the tier it claims:
+    // the plan price, or the first-period intro price on Pro.
+    const approved = plan.introCents ? [plan.cents, plan.introCents] : [plan.cents];
+    const cents = payEventCents(data.chargedAmount ?? data.amount);
+    if (cents == null || !approved.includes(cents)) {
+      return json({ error: "amount_mismatch", expected_usd_cents: approved, got_usd_cents: cents }, 400);
+    }
+  }
+
+  // The entitlement belongs to an account: the checkout session's metadata
+  // names it, the buyer's email is the fallback, and an event for a buyer
+  // with no account at all grants nothing.
+  let userId = Number(meta.shipsite_user_id ?? 0) || 0;
+  if (userId) {
+    const row = await firstRow(env, `SELECT id FROM users WHERE id = ?`, userId);
+    if (!row) userId = 0;
+  }
+  if (!userId) {
+    const email = String(data.buyerEmail ?? data.buyer_email ?? "");
+    if (email) {
+      const row = await firstRow(env, `SELECT id FROM users WHERE email = ?`, email);
+      userId = row?.id ?? 0;
+    }
+  }
   if (!userId) return json({ error: "unknown_order" }, 404);
-  const userRow = await firstRow(env, `SELECT id FROM users WHERE id = ?`, userId);
-  if (!userRow) return json({ error: "unknown_order" }, 404);
-  const amountUsd = Number(event.amount_usd ?? 0);
-  if (type.includes("refund")) {
+
+  if (isRefund) {
     await runSql(env, `UPDATE orders SET status = 'refunded' WHERE provider_ref = ?`, orderId);
     await runSql(
       env,
       `INSERT OR IGNORE INTO orders (user_id, provider_ref, tier, status, event_id) VALUES (?, ?, ?, 'refund_event', ?)`,
       userId,
-      `${orderId}:refund:${event.event_id ?? ""}`,
-      String(event.tier ?? ""),
-      String(event.event_id ?? orderId),
+      `${orderId}:refund:${eventId}`,
+      plan ? plan.tier : "",
+      eventId,
     );
-  } else if (type.includes("cancel")) {
+  } else if (isCancel) {
     await runSql(env, `UPDATE orders SET status = 'cancelled' WHERE provider_ref = ?`, orderId);
   } else {
-    const periodEnd = new Date(Date.now() + 31 * DAY_MS).toISOString();
+    const periodEnd = new Date(Date.now() + plan.periodEndDays * DAY_MS).toISOString();
     await runSql(
       env,
       `INSERT INTO orders (user_id, provider_ref, tier, status, period_end, event_id) VALUES (?, ?, ?, 'active', ?, ?)
-       ON CONFLICT (provider_ref) DO UPDATE SET status = 'active', period_end = ?, event_id = ?`,
+       ON CONFLICT (provider_ref) DO UPDATE SET status = 'active', period_end = excluded.period_end, event_id = excluded.event_id, user_id = excluded.user_id, tier = excluded.tier`,
       userId,
       orderId,
-      String(event.tier ?? "pro_monthly"),
+      plan.tier,
       periodEnd,
-      String(event.event_id ?? ""),
-      periodEnd,
-      String(event.event_id ?? ""),
+      eventId,
     );
+    // The owner's revenue record: one event per purchase, with the tier and
+    // the amount that actually cleared. Analytics never fails the webhook.
+    try {
+      await runSql(env, `CREATE TABLE IF NOT EXISTS shipsite_events (
+        id TEXT PRIMARY KEY, name TEXT NOT NULL, path TEXT, props TEXT, sid TEXT, visit TEXT, occurred_at TEXT NOT NULL)`);
+      const bytes = crypto.getRandomValues(new Uint8Array(8));
+      const eid = "evt_" + Array.from(bytes, (b) => b.toString(16).padStart(2, "0")).join("");
+      await runSql(
+        env,
+        `INSERT OR IGNORE INTO shipsite_events (id, name, path, props, occurred_at) VALUES (?, 'first_paid_use', '/api/pay/webhook', ?, ?)`,
+        eid,
+        JSON.stringify({
+          tier: plan.tier,
+          tier_id: planId,
+          amount_usd: payEventCents(data.chargedAmount ?? data.amount) / 100,
+          provider: "waffo",
+          mode: payMode(env),
+          order_id: orderId,
+        }),
+        new Date().toISOString(),
+      );
+    } catch (error) {
+      console.error(`pay_analytics_failed: ${error?.message ?? error}`);
+    }
   }
   return json({ ok: true });
 }
@@ -724,7 +954,7 @@ export async function handleApi(request, env) {
       case "/api/conversion-proof":
         return await handleConversionProof(env);
       case "/api/pay/status":
-        return json({ keysBound: paymentConnected(env), mode: "test" });
+        return await handlePayStatus(env);
       default:
         return json({ error: "not_found" }, 404);
     }
