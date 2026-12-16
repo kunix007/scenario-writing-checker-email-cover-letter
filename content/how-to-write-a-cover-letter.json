@@ -195,7 +195,7 @@
     },
     {
       "question": "How do I check my letter against a specific job's keywords before applying?",
-      "answer": "Paste the draft and the posting into the [free checker](/#check), and the feedback includes how well your letter matches the job description — the terms you hit and the ones you missed. For a deeper look at keyword matching specifically, the [ATS checker page](/cover-letter-checker-ats/) breaks that score down on its own."
+      "answer": "Paste the draft and the posting into the [free checker](/#check), and the feedback includes how well your letter matches the job description — the terms you hit and the ones you missed. For a deeper look at keyword matching specifically, the [cover letter checker ats](/cover-letter-checker-ats/) breaks that score down on its own."
     },
     {
       "question": "How long should it take to write one?",
@@ -203,7 +203,7 @@
     },
     {
       "question": "Should the letter be a PDF attachment or the email body?",
-      "answer": "Whichever the posting asks for; when it says neither, a PDF attached to a short application email is the safe default. If the letter travels as an email, run the whole thing through the [email checker](/email-checker/) as well — it scores the subject line and the application email as one message."
+      "answer": "Whichever the posting asks for; when it says neither, a PDF attached to a short application email is the safe default. If the letter travels as an email, run the whole thing through the [job application email checker](/email-checker/) as well — it scores the subject line and the application email as one message."
     },
     {
       "question": "What if I don't know the hiring manager's name?",
