@@ -185,17 +185,24 @@ async function callGemini(env, letter, jobDescription) {
   if (!lanes.length) return { notConnected: true };
   // The providers throw sporadic 503 "high demand" and empty answers; one
   // short retry per lane on a transient failure keeps a visitor's check from
-  // dying on a spike that lasts a second.
+  // dying on a spike that lasts a second. The whole loop runs against a hard
+  // deadline so a hung provider socket can never leave the visitor's button
+  // spinning without an answer — past the deadline the check fails fast with
+  // a clear error instead.
+  const deadline = Date.now() + 9500;
   let lastError = new Error("llm_unreachable");
   for (const lane of lanes) {
     for (let attempt = 0; attempt < 2; attempt++) {
       if (attempt > 0) await new Promise((resolve) => setTimeout(resolve, 1200));
+      const remainingMs = deadline - Date.now();
+      if (remainingMs < 1500) throw lastError;
       let response;
       try {
         response = await fetch(lane.url, {
           method: "POST",
           headers: lane.headers,
           body: lane.body,
+          signal: AbortSignal.timeout(remainingMs),
         });
       } catch (err) {
         lastError = err instanceof Error ? err : new Error(String(err));

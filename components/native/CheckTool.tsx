@@ -215,7 +215,14 @@ export function CheckTool({ t, requireJob = true, salesLive = false }: CheckTool
 
   const scoreValue = full?.score ?? null;
   const scoreSource = full ? t.fullTitle : "";
-  const surfaceState = scoreValue !== null ? "result" : notConnected ? "not_connected" : error ? "validation_error" : undefined;
+  // Terminal states, named for what the visitor got: a scored result is
+  // "success"; every refusal the tool can answer with (quota, server not
+  // configured, network) is "error" and always carries visible output text.
+  const surfaceState = scoreValue !== null
+    ? "success"
+    : notConnected || error || quota
+      ? "error"
+      : undefined;
 
   // The report a visitor can download: every score and finding the result
   // shows, as plain text, served to the export link below as a Blob URL.
@@ -300,11 +307,11 @@ export function CheckTool({ t, requireJob = true, salesLive = false }: CheckTool
       </p>
       ) : null}
       {error && scoreValue === null ? (
-        <div className="tool-result">
+        <div className="tool-result" data-tool-output="cover-letter-check">
           <p role="alert" className="tool-error">{error}</p>
         </div>
       ) : error ? (
-        <p role="alert" className="tool-error">{error}</p>
+        <p role="alert" className="tool-error" data-tool-output="cover-letter-check">{error}</p>
       ) : null}
       {status === "working" ? (
         <div className="tool-progress">
@@ -410,7 +417,7 @@ export function CheckTool({ t, requireJob = true, salesLive = false }: CheckTool
         ) : null}
       </div>
       {quota ? (
-        <div className="tool-limit">
+        <div className="tool-limit" data-tool-output="cover-letter-check">
           <LimitCard
             offer={ENTRY_OFFER}
             dense
