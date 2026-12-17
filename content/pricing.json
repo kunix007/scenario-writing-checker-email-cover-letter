@@ -38,8 +38,9 @@
           "title": "Pro annual",
           "badge": "Best value",
           "featured": true,
-          "price": "$90",
-          "pricePer": "per year, billed yearly — $7.50/mo equivalent, save 17%",
+          "price": "$7.50",
+          "pricePer": "/mo",
+          "priceNote": "save 17% — billed $90 yearly",
           "body": "The same plan as monthly Pro at the year's rate: 120 full AI checks a month for a job search that will run longer than three months.",
           "priceTerms": "Beside monthly Pro at $9/month: twelve months on monthly billing total $108, so the yearly plan saves 17%. A first year on monthly costs $100.95 with the $1.95 new-customer intro ($1.95, then 11 × $9); from the second year on, the yearly plan saves $18 a year.",
           "cta": { "label": "Get Pro annual — $90 a year", "href": "/api/pay/checkout?plan=pro-annual", "product": "pro-annual" }

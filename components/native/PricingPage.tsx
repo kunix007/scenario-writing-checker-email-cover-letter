@@ -49,6 +49,7 @@ export function PricingPage({ content, config, path }: { content: PageContent; c
                     <p className="price-line">
                       <span className="price-amount">{plan.price}</span>
                       {plan.priceStrike ? <s className="price-strike">{plan.priceStrike}</s> : null}
+                      {plan.priceNote ? <span className="price-note">{plan.priceNote}</span> : null}
                     </p>
                   ) : null}
                   {plan.pricePer ? <p className="price-per">{plan.pricePer}</p> : null}
