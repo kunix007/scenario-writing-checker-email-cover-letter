@@ -242,41 +242,18 @@ export function CheckTool({ t, requireJob = true, salesLive = false }: CheckTool
       document.getElementById("letter")?.focus();
       return;
     }
-    if (jobText.trim().length === 0) {
-      if (requireJob) {
-        setError(t.errorEmptyJob);
-        setStatus("error");
-        setQuota(false);
-        clearResult();
-        document.getElementById("job-description")?.focus();
-        return;
-      }
-      // The email preset: no job description pasted, so the instant pre-check
-      // runs alone in the browser and nothing is sent anywhere.
-      setError("");
+    if (jobText.trim().length === 0 && requireJob) {
+      setError(t.errorEmptyJob);
+      setStatus("error");
       setQuota(false);
-      const emailOnlyScore = full?.score ?? precheck?.score ?? null;
-      const firstOnly = attemptRef.current === null;
-      const onlyId = attemptRef.current ?? nextAttemptId();
-      attemptRef.current = onlyId;
-      track("task_start", firstOnly ? { attempt_id: onlyId } : { attempt_id: onlyId, retry: true });
-      if (precheck !== null) track("tool_job", { next: "retry", attempt_id: onlyId });
-      setBeforeScore(emailOnlyScore);
-      setPrecheck(runPrecheck(letterText, ""));
-      setFull(null);
-      setStatus("working");
-      setProgress(40);
-      setStage(t.progressReading);
-      window.setTimeout(() => {
-        setProgress(100);
-        setStage("");
-        setStatus("done");
-        statusRef.current = "done";
-        track("task_complete", { attempt_id: onlyId, partial: true });
-        resultRef.current?.scrollIntoView({ behavior: "smooth", block: "nearest" });
-      }, 800);
+      clearResult();
+      document.getElementById("job-description")?.focus();
       return;
     }
+    // The email preset runs with no job description pasted: the backend scores
+    // the letter alone (POST /api/check, job_description: ""), so this path is
+    // the same server check as the full one below — nothing runs in the
+    // browser.
     if (letterText.length + jobText.length > MAX_CHARS) {
       setError(formatMessage(t.errorTooLong, { limit: MAX_CHARS.toLocaleString() }));
       setStatus("error");

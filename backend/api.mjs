@@ -4,6 +4,8 @@
 // Letters and job descriptions are processed in the cloud for that one job
 // only: nothing a visitor pastes is ever written to D1, a log or a secret.
 
+import { WaffoPancake } from "@waffo/pancake-ts";
+
 const DAY_MS = 86400000;
 
 function json(data, status = 200, extraHeaders = {}) {
@@ -144,8 +146,19 @@ const SYSTEM_PROMPT = `You are a hiring manager and cover-letter reviewer. You g
 {"score": 0-100 integer, "verdict": "strong" | "needs work" | "rewrite", "summary": "2-3 sentences: the one thing to fix first", "dimensions": [{"dimension": "Length", "score": 0-10, "notes": ["specific, actionable note"]}, {"dimension": "Structure", ...}, {"dimension": "Tone", ...}, {"dimension": "Job keywords", ...}], "keywords": ["job-description keywords the letter is missing"]}
 Score Length on fit (a full page, neither a paragraph nor two pages), Structure on paragraph flow and a clear opening/closing, Tone on professionalism and specificity, Job keywords on how many concrete requirements from the job description the letter evidences. Notes must quote or point at the letter's own wording.`;
 
+// Letter-alone variant for the email preset: no job description was pasted, so
+// the keyword-matching part of the shape and the scoring guidance are skipped
+// and the model judges the letter on its own.
+const SYSTEM_PROMPT_LETTER_ONLY = `You are a hiring manager and cover-letter reviewer. You get a cover letter with no job description attached. Score the letter 0-100 on its own and answer ONLY with a JSON object, no prose around it, shaped exactly like this:
+{"score": 0-100 integer, "verdict": "strong" | "needs work" | "rewrite", "summary": "2-3 sentences: the one thing to fix first", "dimensions": [{"dimension": "Length", "score": 0-10, "notes": ["specific, actionable note"]}, {"dimension": "Structure", ...}, {"dimension": "Tone", ...}], "keywords": []}
+Score Length on fit (a full page, neither a paragraph nor two pages), Structure on paragraph flow and a clear opening/closing, Tone on professionalism and specificity. Leave "keywords" empty: no job description was given, so nothing can be matched against it. Notes must quote or point at the letter's own wording.`;
+
 async function callGemini(env, letter, jobDescription) {
-  const userMessage = `JOB DESCRIPTION:\n${jobDescription}\n\nCOVER LETTER:\n${letter}`;
+  const hasJob = jobDescription.length > 0;
+  const systemPrompt = hasJob ? SYSTEM_PROMPT : SYSTEM_PROMPT_LETTER_ONLY;
+  const userMessage = hasJob
+    ? `JOB DESCRIPTION:\n${jobDescription}\n\nCOVER LETTER:\n${letter}`
+    : `COVER LETTER:\n${letter}`;
   // The owner's keys decide the lanes, tried in order: an LLM_BASE_URL override
   // points at an OpenAI-compatible chat endpoint (its key is an sk-… key) as the
   // primary lane; the Google Gemini key is the fallback lane and the only lane
@@ -161,7 +174,7 @@ async function callGemini(env, letter, jobDescription) {
       body: JSON.stringify({
         model: env.LLM_MODEL ?? "gemini-3.5-flash-lite",
         messages: [
-          { role: "system", content: SYSTEM_PROMPT },
+          { role: "system", content: systemPrompt },
           { role: "user", content: userMessage },
         ],
         temperature: 0.2,
@@ -175,7 +188,7 @@ async function callGemini(env, letter, jobDescription) {
       url: `https://generativelanguage.googleapis.com/v1beta/models/${env.GEMINI_MODEL ?? "gemini-3.5-flash-lite"}:generateContent`,
       headers: { "Content-Type": "application/json", "x-goog-api-key": env.GEMINI_API_KEY },
       body: JSON.stringify({
-        systemInstruction: { parts: [{ text: SYSTEM_PROMPT }] },
+        systemInstruction: { parts: [{ text: systemPrompt }] },
         contents: [{ role: "user", parts: [{ text: userMessage }] }],
         generationConfig: { temperature: 0.2, responseMimeType: "application/json" },
       }),
@@ -225,7 +238,9 @@ async function handleCheck(request, env) {
   const letter = typeof body?.letter === "string" ? body.letter.trim() : "";
   const jobDescription = typeof body?.job_description === "string" ? body.job_description.trim() : "";
   if (!letter) return json({ error: "empty_letter", message: "Paste your cover letter first — the checker scores the letter you give it." }, 400);
-  if (!jobDescription) return json({ error: "empty_job", message: "Add the job description so the checker can match the letter against it." }, 400);
+  // job_description is optional: the email preset checks the letter alone,
+  // so an empty job description is valid and the model scores the letter
+  // without keyword matching (see callGemini).
   if (letter.length > MAX_CHARS || jobDescription.length > MAX_CHARS) {
     return json({ error: "too_long", message: `Each field holds up to ${MAX_CHARS.toLocaleString("en-US")} characters.` }, 413);
   }
@@ -441,15 +456,91 @@ async function handlePayPlan(request, env) {
   return json({ ...meData, plans, sales_live: paymentConnected(env) && plans.length > 0 });
 }
 
-function paymentConnected(env) {
-  return Boolean(env.PAYMENT_API_KEY || env.PAYMENT_SECRET_KEY);
+// ---- Waffo payments -------------------------------------------------------
+// The Worker picks its keys and product ids by the environment it runs in:
+// the preview charges with the PAYMENT_TEST_* test keys, production with the
+// live PAYMENT_* keys (piped on as secrets, never in wrangler.toml). Product
+// ids come from wrangler.toml vars (WAFFO_PRODUCT_*) and are this site's own
+// Waffo store's products, one per paid tier.
+
+function payKeys(env) {
+  const test = env.SHIPSITE_ENVIRONMENT !== "production";
+  const merchantId = test ? env.PAYMENT_TEST_MERCHANT_ID : env.PAYMENT_MERCHANT_ID;
+  const privateKey = test ? env.PAYMENT_TEST_PRIVATE_KEY : env.PAYMENT_PRIVATE_KEY;
+  return { test, merchantId, privateKey, bound: Boolean(merchantId && privateKey) };
 }
 
+function payClient(env) {
+  const keys = payKeys(env);
+  if (!keys.bound) return null;
+  return new WaffoPancake({ merchantId: keys.merchantId, privateKey: keys.privateKey, environment: keys.test ? "test" : "prod" });
+}
+
+function paymentConnected(env) {
+  return payKeys(env).bound;
+}
+
+// Plan -> this site's product id, read from the Worker's own vars, never a
+// literal or an empty fallback.
+function productIdFor(env, plan) {
+  const map = {
+    pro: env.WAFFO_PRODUCT_PRO_MONTHLY,
+    pro_monthly: env.WAFFO_PRODUCT_PRO_MONTHLY,
+    "pro-monthly": env.WAFFO_PRODUCT_PRO_MONTHLY,
+    "pro-annual": env.WAFFO_PRODUCT_PRO_ANNUAL,
+    pro_annual: env.WAFFO_PRODUCT_PRO_ANNUAL,
+  };
+  return map[String(plan ?? "").trim()] ?? "";
+}
+
+async function handlePayStatus(env) {
+  const keys = payKeys(env);
+  return json({
+    provider: "waffo",
+    keysBound: keys.bound,
+    mode: keys.test ? "test" : "live",
+    project: String(env.SHIPSITE_PROJECT_ID ?? ""),
+    store: String(env.WAFFO_STORE_ID ?? ""),
+    products: {
+      pro_monthly: env.WAFFO_PRODUCT_PRO_MONTHLY || null,
+      pro_annual: env.WAFFO_PRODUCT_PRO_ANNUAL || null,
+    },
+  });
+}
+
+// GET /api/pay/checkout?plan=pro|pro-annual — creates a Waffo checkout
+// session for the tier's product and sends the browser to Waffo's hosted
+// checkout page. A signed-in buyer gets an authenticated session attributed
+// to their account; everyone else an anonymous one.
 async function handlePayCheckout(request, env) {
   if (!paymentConnected(env)) {
     return json({ error: "payment_not_connected", message: "Paid plans aren't open yet — the checker is free to use while sign-up is prepared." }, 503);
   }
-  return json({ error: "payment_not_connected" }, 503);
+  const url = new URL(request.url);
+  const productId = productIdFor(env, url.searchParams.get("plan"));
+  if (!productId) return json({ error: "unknown_plan", message: "Pick a plan on the pricing page." }, 400);
+  const client = payClient(env);
+  let checkoutUrl = "";
+  try {
+    const user = await signedInUser(env, request);
+    if (user) {
+      const result = await client.checkout.authenticated.create({
+        productId,
+        currency: "USD",
+        buyerIdentity: `user_${user.id}`,
+        buyerEmail: user.email || undefined,
+      });
+      checkoutUrl = result?.checkoutUrl ?? "";
+    } else {
+      const result = await client.checkout.anonymous.create({ productId, currency: "USD" });
+      checkoutUrl = result?.checkoutUrl ?? "";
+    }
+  } catch (error) {
+    console.error(`pay_checkout_error: ${error?.message ?? error}`);
+    return json({ error: "checkout_failed", message: "The payment provider did not open a checkout session. Please try again." }, 502);
+  }
+  if (!checkoutUrl) return json({ error: "checkout_failed", message: "The payment provider did not return a checkout page. Please try again." }, 502);
+  return new Response(null, { status: 302, headers: { Location: checkoutUrl, "Cache-Control": "no-store" } });
 }
 
 async function handlePayReturn(request) {
@@ -464,50 +555,64 @@ async function handlePayWebhook(request, env) {
   // Verify the signature first and refuse a notice that does not match with a
   // definitive 400. Never answer 5xx here: the provider reads that as the
   // route failing and retries a notice we would never accept.
-  const secret = env.PAYMENT_WEBHOOK_SECRET;
-  const signature = request.headers.get("X-Webhook-Signature") ?? "";
-  let expected = "";
-  if (secret) {
-    const key = await crypto.subtle.importKey("raw", new TextEncoder().encode(secret), { name: "HMAC", hash: "SHA-256" }, false, ["sign"]);
-    const mac = await crypto.subtle.sign("HMAC", key, new TextEncoder().encode(raw));
-    expected = [...new Uint8Array(mac)].map((b) => b.toString(16).padStart(2, "0")).join("");
+  // Waffo signs every webhook itself (X-Waffo-Signature: t=…,v1=…) with its
+  // own key; the SDK carries the provider's public keys, so verification
+  // needs no stored secret. Refuse a notice that does not verify with a
+  // definitive 400 — never 5xx, which the provider would retry.
+  const client = payClient(env);
+  if (!client) return json({ error: "payment_not_connected" }, 503);
+  const signature = request.headers.get("X-Waffo-Signature") ?? "";
+  let event;
+  try {
+    event = client.webhooks.verify(raw, signature, { environment: payKeys(env).test ? "test" : "prod" });
+  } catch {
+    return json({ error: "invalid_signature" }, 400);
   }
-  if (!secret || !signature || signature !== expected) return json({ error: "invalid_signature" }, 400);
-  const event = JSON.parse(raw || "{}");
-  const type = String(event.type ?? "");
-  const orderId = String(event.order_id ?? event.id ?? "");
+  const data = event?.data ?? {};
+  const type = String(event?.type ?? event?.event_type ?? "");
+  const orderId = String(data?.order?.id ?? data?.orderId ?? data?.order_id ?? event?.order_id ?? event?.id ?? "");
   if (!orderId) return json({ error: "missing_order" }, 400);
   const orderRow = await firstRow(env, `SELECT user_id FROM orders WHERE provider_ref = ?`, orderId);
-  const userId = orderRow?.user_id ?? Number(event.user_id ?? 0);
+  let userId = orderRow?.user_id ?? 0;
+  if (!userId) {
+    const identity = String(data?.buyerIdentity ?? data?.customer?.externalId ?? event?.user_id ?? "");
+    userId = Number(identity.replace(/^user_/, "")) || 0;
+  }
   if (!userId) return json({ error: "unknown_order" }, 404);
   const userRow = await firstRow(env, `SELECT id FROM users WHERE id = ?`, userId);
   if (!userRow) return json({ error: "unknown_order" }, 404);
-  const amountUsd = Number(event.amount_usd ?? 0);
+  const productId = String(data?.product?.id ?? data?.productId ?? data?.product_id ?? "");
+  const tier = productId === env.WAFFO_PRODUCT_PRO_ANNUAL ? "pro_annual"
+    : productId === env.WAFFO_PRODUCT_PRO_MONTHLY ? "pro_monthly"
+    : String(event?.tier ?? "pro_monthly");
+  const amountUsd = Number(data?.amountUsd ?? data?.amount_usd ?? data?.order?.amountTotal ?? event?.amount_usd ?? 0);
+  const eventId = String(event?.id ?? data?.id ?? orderId);
   if (type.includes("refund")) {
     await runSql(env, `UPDATE orders SET status = 'refunded' WHERE provider_ref = ?`, orderId);
     await runSql(
       env,
       `INSERT OR IGNORE INTO orders (user_id, provider_ref, tier, status, event_id) VALUES (?, ?, ?, 'refund_event', ?)`,
       userId,
-      `${orderId}:refund:${event.event_id ?? ""}`,
-      String(event.tier ?? ""),
-      String(event.event_id ?? orderId),
+      `${orderId}:refund:${eventId}`,
+      tier,
+      eventId,
     );
   } else if (type.includes("cancel")) {
     await runSql(env, `UPDATE orders SET status = 'cancelled' WHERE provider_ref = ?`, orderId);
   } else {
-    const periodEnd = new Date(Date.now() + 31 * DAY_MS).toISOString();
+    const days = tier === "pro_annual" ? 366 : 31;
+    const periodEnd = new Date(Date.now() + days * DAY_MS).toISOString();
     await runSql(
       env,
       `INSERT INTO orders (user_id, provider_ref, tier, status, period_end, event_id) VALUES (?, ?, ?, 'active', ?, ?)
        ON CONFLICT (provider_ref) DO UPDATE SET status = 'active', period_end = ?, event_id = ?`,
       userId,
       orderId,
-      String(event.tier ?? "pro_monthly"),
+      tier,
       periodEnd,
-      String(event.event_id ?? ""),
+      eventId,
       periodEnd,
-      String(event.event_id ?? ""),
+      eventId,
     );
   }
   return json({ ok: true });
@@ -731,7 +836,7 @@ export async function handleApi(request, env) {
       case "/api/conversion-proof":
         return await handleConversionProof(env);
       case "/api/pay/status":
-        return json({ keysBound: paymentConnected(env), mode: "test" });
+        return await handlePayStatus(env);
       default:
         return json({ error: "not_found" }, 404);
     }
