@@ -173,6 +173,8 @@ export function CheckTool({ t, requireJob = true, salesLive = false }: CheckTool
       ticks.forEach((tick) => window.clearTimeout(tick));
       if (res.status === 429) {
         setQuota(true);
+        setFull(null);
+        setBeforeScore(null);
         setStatus("done");
         statusRef.current = "done";
         track("task_complete", { attempt_id: attemptId, partial: true });
@@ -186,6 +188,8 @@ export function CheckTool({ t, requireJob = true, salesLive = false }: CheckTool
         // state — no score, nothing computed here in the browser.
         const body = (await res.json().catch(() => null)) as { message?: string } | null;
         setNotConnected(body?.message ?? t.errorNotConnected);
+        setFull(null);
+        setBeforeScore(null);
         setStatus("done");
         setProgress(100);
         track("task_error", { attempt_id: attemptId, reason: "not_connected" });
@@ -194,7 +198,20 @@ export function CheckTool({ t, requireJob = true, salesLive = false }: CheckTool
       }
       if (!res.ok) throw new Error(String(res.status));
       const data = (await res.json()) as { result?: FullCheck | null };
-      setFull(data?.result ?? null);
+      if (!data?.result) {
+        // A 200 with no scored result is still a failed check: the visitor
+        // gets the same error surface as a network failure, never a silent
+        // empty result area.
+        setError(t.errorNetwork);
+        setFull(null);
+        setBeforeScore(null);
+        setStatus("error");
+        setProgress(100);
+        track("task_error", { attempt_id: attemptId, reason: "empty_result" });
+        resultRef.current?.scrollIntoView({ behavior: "smooth", block: "nearest" });
+        return;
+      }
+      setFull(data.result);
       setStatus("done");
       setProgress(100);
       track("task_complete", { attempt_id: attemptId, partial: false, score: data?.result?.score ?? null });
@@ -202,6 +219,8 @@ export function CheckTool({ t, requireJob = true, salesLive = false }: CheckTool
     } catch {
       ticks.forEach((tick) => window.clearTimeout(tick));
       setError(t.errorNetwork);
+      setFull(null);
+      setBeforeScore(null);
       setStatus("done");
       setProgress(100);
       track("task_error", { attempt_id: attemptId, reason: "network_or_server_error" });
@@ -212,7 +231,19 @@ export function CheckTool({ t, requireJob = true, salesLive = false }: CheckTool
 
   const scoreValue = full?.score ?? null;
   const scoreSource = t.fullTitle;
-  const surfaceState = scoreValue !== null ? "result" : notConnected ? "not_connected" : error ? "validation_error" : undefined;
+  // The section's state always lands on a terminal value once the check has
+  // finished: a score is "success"; a not-connected answer, a validation or
+  // network error, an empty server result or the quota card is "error". The
+  // status fallback keeps the section from sitting in "(none)" after the
+  // fetch resolves, whatever path the answer took.
+  const surfaceState =
+    scoreValue !== null
+      ? "success"
+      : notConnected || error || quota
+        ? "error"
+        : status === "done" || status === "error"
+          ? "error"
+          : undefined;
 
   // The report a visitor can download: every score and finding the result
   // shows, as plain text, served to the export link below as a Blob URL.
@@ -296,7 +327,7 @@ export function CheckTool({ t, requireJob = true, salesLive = false }: CheckTool
       </p>
       ) : null}
       {error && scoreValue === null ? (
-        <div className="tool-result">
+        <div className="tool-result" data-tool-output="cover-letter-check" data-state="error">
           <p role="alert" className="tool-error">{error}</p>
         </div>
       ) : error ? (
@@ -321,7 +352,7 @@ export function CheckTool({ t, requireJob = true, salesLive = false }: CheckTool
       </div>
       <div ref={resultRef} aria-live="polite" className="tool-output">
         {scoreValue === null && notConnected ? (
-          <div className="tool-result" data-tool-output="cover-letter-check" data-state="not_connected">
+          <div className="tool-result" data-tool-output="cover-letter-check" data-state="error">
             <p role="alert" className="tool-error">{notConnected}</p>
           </div>
         ) : null}
@@ -397,7 +428,7 @@ export function CheckTool({ t, requireJob = true, salesLive = false }: CheckTool
         ) : null}
       </div>
       {quota ? (
-        <div className="tool-limit">
+        <div className="tool-limit" data-tool-output="cover-letter-check" data-state="error">
           <LimitCard
             offer={ENTRY_OFFER}
             dense
