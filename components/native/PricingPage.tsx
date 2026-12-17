@@ -7,6 +7,7 @@ import { ConversionProof } from "@/components/site/ConversionProof";
 import { InlineText } from "@/components/site/InlineText";
 import { uiStringsFor } from "@/lib/ui-strings";
 import { PlanCheckoutCta } from "@/components/native/PayGate";
+import { RestorePurchase } from "@/components/native/RestorePurchase";
 import type { PageContent, PageSection, SiteConfig } from "@/lib/content";
 
 /** The paid column of the comparison table, from the pricing contract. */
@@ -65,6 +66,13 @@ export function PricingPage({ content, config, path }: { content: PageContent; c
                 Already on Pro? Manage or cancel your subscription
               </a>
             </p>
+            {/* Guest buyers: a guest checkout creates no account, so the
+                restore path is signing in — the Worker matches the
+                Google-verified email to the paid order server-side. */}
+            <RestorePurchase
+              label="Paid as a guest? Sign in to restore your purchase"
+              note="Restoring a guest purchase opens once sign-in is connected."
+            />
             <ConversionProof />
           </div>
         </section>

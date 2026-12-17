@@ -85,16 +85,32 @@ async function signedInUser(env, request) {
   return { id: row.id, googleSub: row.google_sub, email: row.email };
 }
 
-async function activeOrder(env, userId) {
+// The signed-in visitor's live subscription. A guest checkout has no
+// account, so its order carries the buyer's email (user_id NULL) instead;
+// once a Google sign-in verifies that same address, the order is matched
+// server-side here — and claimed, so the entitlement then lives on the
+// account. Nothing is granted from a checkout's return URL: only this
+// database match, fed by the verified webhook, returns the entitlement.
+async function activeOrder(env, user) {
+  const userId = typeof user === "object" && user !== null ? user.id : user;
+  const email = typeof user === "object" && user !== null ? (user.email ?? "") : "";
+  const now = new Date().toISOString();
   const row = await firstRow(
     env,
-    `SELECT tier, period_end FROM orders WHERE user_id = ? AND status = 'active' ORDER BY id DESC LIMIT 1`,
+    `SELECT id, tier, period_end, user_id FROM orders
+     WHERE status = 'active'
+       AND (user_id = ? OR (user_id IS NULL AND email IS NOT NULL AND lower(email) = lower(?)))
+     ORDER BY id DESC LIMIT 1`,
     userId,
+    email,
   );
   if (!row) return null;
-  if (row.period_end && row.period_end < new Date().toISOString()) {
-    await runSql(env, `UPDATE orders SET status = 'expired' WHERE user_id = ? AND status = 'active' AND period_end < ?`, userId, new Date().toISOString());
+  if (row.period_end && row.period_end < now) {
+    await runSql(env, `UPDATE orders SET status = 'expired' WHERE status = 'active' AND period_end < ?`, now);
     return null;
+  }
+  if (!row.user_id && email) {
+    await runSql(env, `UPDATE orders SET user_id = ? WHERE id = ? AND user_id IS NULL`, userId, row.id);
   }
   return row;
 }
@@ -246,7 +262,7 @@ async function handleCheck(request, env) {
   }
 
   const user = await signedInUser(env, request);
-  const order = user ? await activeOrder(env, user.id) : null;
+  const order = user ? await activeOrder(env, user) : null;
   const allowance = await allowanceFor(env, user, order);
   const scope = user ? "account" : "visitor";
   const scopeId = user ? String(user.id) : await visitorFingerprint(request, env);
@@ -421,7 +437,7 @@ async function handleAuthCallback(request, env) {
 async function handleMe(request, env) {
   const user = await signedInUser(env, request);
   if (!user) return json({ signedIn: false, user: null, plan: "free", subscription: false }, 401);
-  const order = await activeOrder(env, user.id);
+  const order = await activeOrder(env, user);
   return json({
     signedIn: true,
     user: { email: user.email },
@@ -572,15 +588,25 @@ async function handlePayWebhook(request, env) {
   const type = String(event?.type ?? event?.event_type ?? "");
   const orderId = String(data?.order?.id ?? data?.orderId ?? data?.order_id ?? event?.order_id ?? event?.id ?? "");
   if (!orderId) return json({ error: "missing_order" }, 400);
-  const orderRow = await firstRow(env, `SELECT user_id FROM orders WHERE provider_ref = ?`, orderId);
+  const orderRow = await firstRow(env, `SELECT id, user_id FROM orders WHERE provider_ref = ?`, orderId);
   let userId = orderRow?.user_id ?? 0;
   if (!userId) {
     const identity = String(data?.buyerIdentity ?? data?.customer?.externalId ?? event?.user_id ?? "");
     userId = Number(identity.replace(/^user_/, "")) || 0;
+    if (userId) {
+      const userRow = await firstRow(env, `SELECT id FROM users WHERE id = ?`, userId);
+      if (!userRow) userId = 0;
+    }
   }
-  if (!userId) return json({ error: "unknown_order" }, 404);
-  const userRow = await firstRow(env, `SELECT id FROM users WHERE id = ?`, userId);
-  if (!userRow) return json({ error: "unknown_order" }, 404);
+  // A guest checkout has no account at all: the provider's webhook carries
+  // the buyer's email instead. Record it on the order (user_id NULL) so a
+  // later Google sign-in with the same address is matched server-side in
+  // activeOrder — the checkout's return URL itself never grants anything.
+  const buyerEmail =
+    String(data?.buyerEmail ?? data?.buyer_email ?? data?.customer?.email ?? data?.order?.email ?? "")
+      .trim()
+      .toLowerCase() || null;
+  if (!userId && !orderRow && !buyerEmail) return json({ error: "unknown_order" }, 404);
   const productId = String(data?.product?.id ?? data?.productId ?? data?.product_id ?? "");
   const tier = productId === env.WAFFO_PRODUCT_PRO_ANNUAL ? "pro_annual"
     : productId === env.WAFFO_PRODUCT_PRO_MONTHLY ? "pro_monthly"
@@ -592,7 +618,7 @@ async function handlePayWebhook(request, env) {
     await runSql(
       env,
       `INSERT OR IGNORE INTO orders (user_id, provider_ref, tier, status, event_id) VALUES (?, ?, ?, 'refund_event', ?)`,
-      userId,
+      userId > 0 ? userId : null,
       `${orderId}:refund:${eventId}`,
       tier,
       eventId,
@@ -604,9 +630,10 @@ async function handlePayWebhook(request, env) {
     const periodEnd = new Date(Date.now() + days * DAY_MS).toISOString();
     await runSql(
       env,
-      `INSERT INTO orders (user_id, provider_ref, tier, status, period_end, event_id) VALUES (?, ?, ?, 'active', ?, ?)
+      `INSERT INTO orders (user_id, email, provider_ref, tier, status, period_end, event_id) VALUES (?, ?, ?, ?, 'active', ?, ?)
        ON CONFLICT (provider_ref) DO UPDATE SET status = 'active', period_end = ?, event_id = ?`,
-      userId,
+      userId > 0 ? userId : null,
+      buyerEmail,
       orderId,
       tier,
       periodEnd,
@@ -630,7 +657,7 @@ async function handlePayPortal(request, env) {
     const signInUrl = `/api/auth/google/start?returnTo=${encodeURIComponent("/api/pay/portal")}`;
     return wantsPage ? redirect(signInUrl) : json({ error: "sign_in_required", sign_in_url: signInUrl }, 401);
   }
-  const order = await activeOrder(env, user.id);
+  const order = await activeOrder(env, user);
   // Free plan, or the provider's keys are not bound yet (no portal session to
   // open): the pricing page's manage-or-cancel entry is the place to land.
   // Once a provider portal session is wired, a subscriber redirects there.
