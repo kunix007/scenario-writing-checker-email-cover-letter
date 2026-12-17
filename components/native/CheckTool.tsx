@@ -70,6 +70,7 @@ type FullCheck = {
   score: number;
   dimensions: { dimension: string; score: number; notes: string[] }[];
   summary: string;
+  keywords?: string[];
 };
 
 export function CheckTool({ t, requireJob = true, salesLive = false }: CheckToolProps) {
@@ -258,6 +259,9 @@ export function CheckTool({ t, requireJob = true, salesLive = false }: CheckTool
         for (const n of d.notes ?? []) lines.push(`  - ${n}`);
       }
     }
+    if (full?.keywords?.length) {
+      lines.push("", `${t.keywordsHeader}:`, ...full.keywords.map((k) => `- ${k}`));
+    }
     return lines.join("\n");
   }, [t, full, scoreValue]);
   const [reportUrl, setReportUrl] = useState("");
@@ -357,7 +361,7 @@ export function CheckTool({ t, requireJob = true, salesLive = false }: CheckTool
           </div>
         ) : null}
         {scoreValue !== null ? (
-          <div className="tool-result" data-tool-output="cover-letter-check" data-state="result">
+          <div className="tool-result" data-tool-output="cover-letter-check" data-state="success">
             <div className="tool-score">
               {beforeScore !== null ? (
                 <span className="tool-score-cell tool-score-before">
@@ -407,6 +411,16 @@ export function CheckTool({ t, requireJob = true, salesLive = false }: CheckTool
                         </ul>
                       ) : null}
                     </li>
+                  ))}
+                </ul>
+              </div>
+            ) : null}
+            {full?.keywords?.length ? (
+              <div className="tool-keywords">
+                <h3>{t.keywordsHeader}</h3>
+                <ul>
+                  {full.keywords.map((k) => (
+                    <li key={k}>{k}</li>
                   ))}
                 </ul>
               </div>

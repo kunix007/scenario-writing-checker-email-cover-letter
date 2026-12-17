@@ -418,6 +418,8 @@
 }
 @keyframes bar-in { from { transform: scaleX(0); } }
 .tool-summary { margin: 8px 0 0; color: var(--text-muted); }
+.tool-keywords { margin-top: var(--space-related); }
+.tool-keywords ul { margin: 0; padding-left: 1.2em; }
 .tool-dimensions { margin-top: var(--space-related); }
 .tool-dimensions th, .tool-dimensions td { vertical-align: top; }
 .tool-dimensions td strong { display: block; font-size: 1.2rem; }

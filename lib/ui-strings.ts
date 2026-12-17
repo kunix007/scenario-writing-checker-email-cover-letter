@@ -40,6 +40,7 @@ const primary = {
   scoreLabel: "Score",
   summaryTitle: "In short",
   dimensionHeader: "What the check looked at",
+  keywordsHeader: "Keywords from the posting",
   beforeAfter: "Re-check: {before} → {after}, {delta}",
   scoreBefore: "Before",
   scoreAfter: "After",
