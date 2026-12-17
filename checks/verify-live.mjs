@@ -142,10 +142,10 @@ const run = async () => {
     page.on("requestfailed", (r) => { if (r.url().startsWith(URL)) result.failedRequests.push(r.url()); });
     page.on("response", (r) => { if (r.url().startsWith(URL) && r.status() >= 400) result.failedRequests.push(`${r.status()} ${r.url()}`); });
     page.on("response", async (r) => {
-      // The designed not-connected path: /api/check answers 503 llm_not_connected
+      // The designed not-connected path: /api/check answers 503 api_key_missing
       // while the owner's LLM_API_KEY is not yet set; the tool shows its fallback.
       if (r.url().startsWith(URL) && r.status() === 503 && r.url().includes("/api/check")) {
-        try { const b = await r.json(); if (b?.error === "llm_not_connected") result.failedRequests = result.failedRequests.filter((x) => !x.includes("/api/check")); } catch {}
+        try { const b = await r.json(); if (b?.error === "api_key_missing") result.failedRequests = result.failedRequests.filter((x) => !x.includes("/api/check")); } catch {}
       }
     });
     for (const route of ["/", "/pricing/", "/contact/", "/privacy/", "/terms/", "/refunds/"]) {

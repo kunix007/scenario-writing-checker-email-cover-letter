@@ -33,15 +33,9 @@ const primary = {
   errorEmptyJob: "Paste the job description — the checker needs it to match your letter.",
   errorTooLong: "The letter and job description together are limited to {limit} characters. Trim them and check again.",
   errorQuota: "You've used the free checks on this plan. The full AI check needs Pro.",
-  errorNotConnected: "The full AI check isn't connected yet. Your instant pre-check above still ran, entirely in your browser.",
+  errorNotConnected: "The full AI check isn't connected yet — the site's scoring service is missing its API key. Please try again later.",
   errorNetwork: "The check couldn't be completed just now. Try again in a moment.",
 
-  precheckTitle: "Instant pre-check",
-  precheckNote: "Ran in your browser. Nothing was sent anywhere.",
-  precheckNoteSent: "Pre-check ran in your browser; the letter and job description went to this site's server for the full AI check.",
-  findingsTitle: "Fix these lines",
-  matchedTitle: "Job description keywords your letter already uses",
-  missingTitle: "Job description keywords your letter doesn't use",
   fullTitle: "Full check result",
   scoreLabel: "Score",
   summaryTitle: "In short",
@@ -53,7 +47,7 @@ const primary = {
 
   limitTitle: "You've used your free full checks",
   limitUnit: "full checks",
-  limitWorkaround: "You can keep running the instant pre-check in your browser as often as you like.",
+  limitWorkaround: "Your free checks reset at the start of each month — Pro lifts the monthly limit.",
   limitFreeLabel: "Free plan",
   limitPaidLabel: "Pro",
 
@@ -65,8 +59,8 @@ const primary = {
   trustRefundLead: "refunds follow our ",
   trustRefundPolicy: "refunds policy",
 
-  waitTitle: "The free check is instant — Pro's full review is worth the short wait",
-  waitFreeLabel: "Free pre-check",
+  waitTitle: "The check takes a few seconds — Pro's full review is worth the short wait",
+  waitFreeLabel: "Free check",
   waitPaidLabel: "Pro full review",
 
   contactEmailLabel: "Your email, for the reply",

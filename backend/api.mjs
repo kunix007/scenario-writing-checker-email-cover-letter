@@ -289,7 +289,7 @@ async function handleCheck(request, env) {
   try {
     const outcome = await callGemini(env, letter, jobDescription);
     if (outcome.notConnected) {
-      return json({ error: "llm_not_connected", message: "The checker's scoring service is not configured yet — the site's API key is missing. Please try again later." }, 503);
+      return json({ error: "api_key_missing", message: "The checker's scoring service is not configured yet — the site's API key is missing. Please try again later." }, 503);
     }
     result = outcome.verdict;
   } catch (error) {
