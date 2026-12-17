@@ -28,6 +28,29 @@ export function AtsCheckerPage({ content, config }: { content: PageContent; conf
             ))}
           </div>
         ) : null}
+        {section.example ? (
+          <div className="worked-example">
+            {section.example.stages.map((stage) => (
+              <div key={stage.label} className="card ss-card worked-example-stage">
+                <div className="worked-example-head">
+                  <h3>{stage.label}</h3>
+                  {stage.score ? (
+                    <span className={stage.scoreTone === "good" ? "chip chip-hit" : "chip chip-miss"}>
+                      Score: {stage.score}
+                    </span>
+                  ) : null}
+                </div>
+                {stage.body ? <p><InlineText text={stage.body} /></p> : null}
+                {stage.letter ? <div className="template-letter">{stage.letter}</div> : null}
+                {stage.issues?.length ? (
+                  <ul className="worked-example-issues">
+                    {stage.issues.map((issue) => <li key={issue.slice(0, 48)}><InlineText text={issue} /></li>)}
+                  </ul>
+                ) : null}
+              </div>
+            ))}
+          </div>
+        ) : null}
         {section.table ? (
           <figure className="ss-table-wrap">
             <table>

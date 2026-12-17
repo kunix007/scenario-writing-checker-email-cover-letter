@@ -69,6 +69,50 @@
       ]
     },
     {
+      "id": "worked-example",
+      "title": "Worked example: one registered nurse letter, checked twice",
+      "body": "One letter, three stages. Dana Ruiz, a registered nurse, applied to a day clinic whose posting asks for an active RN license, five years of patient care, IV administration and teamwork. She ran her first draft through the [cover letter checker ATS](#check) on this page, applied what it found, and re-checked. The scores below are from that one worked example; the [scoring methodology](/methodology/) explains how each dimension is weighted, and the [cover letter examples](/cover-letter-examples/) page has finished letters in more roles.",
+      "example": {
+        "stages": [
+          {
+            "label": "Stage 1 — the original draft, checked",
+            "score": "43/100",
+            "scoreTone": "bad",
+            "body": "Dana's first draft was polite and honest, and the check still scored it 43/100. The concrete ATS issues it reported, heaviest first:",
+            "letter": "To Whom It May Concern,\n\nI am writing to express my interest in a position at your clinic. I have been a nurse for several years and have relevant experience in a variety of settings. I am a hard worker and a team player who always goes the extra mile.\n\n[Skills table: Patient care — Excellent · IV therapy — Good · Teamwork — Very good]\n\nThank you for your time and consideration.\nDana Ruiz",
+            "issues": [
+              "No keywords from the job description: the posting asks for a registered nurse with an active RN license, five years of patient care, IV administration and teamwork — the letter says only “a nurse”, “several years” and “relevant experience”, so a recruiter's search for the posting's terms hits nothing.",
+              "Skills presented in a table: the parser reads each row straight across, so skill and rating scramble into one broken line and the words score nothing.",
+              "Contact details in the decorative page header: parsers often skip headers, so the parsed record carries no name or email.",
+              "Missing section headers: no headline or opening line names the role — “a position at your clinic” gives the keyword filter nothing to rank against."
+            ]
+          },
+          {
+            "label": "Stage 2 — the fixes, applied",
+            "body": "Four mechanical fixes, no new claims — everything the revised letter says was already true of Dana:",
+            "letter": "Dana Ruiz · dana.ruiz@email.com · (555) 014-2298\n\nApplication for Registered Nurse — Day Clinic, Riverside Clinic\n\nDear Hiring Manager,\n\nI am applying for the registered nurse position at Riverside Clinic. I hold an active RN license and bring six years of patient care experience in fast-paced clinic settings, including IV administration.\n\nOn night rotations I led a team of four nurses, coordinating handoffs across a 24-bed unit — the teamwork your posting asks for, practiced daily.\n\nThank you for your consideration.\n\nSincerely,\nDana Ruiz",
+            "issues": [
+              "The job ad's exact phrases worked in as true statements: “registered nurse”, “active RN license”, “six years of patient care” (more than the required five), “IV administration” and “teamwork”.",
+              "The table became one plain paragraph — the same facts, in a single-column flow the parser reads in order.",
+              "Name, email and phone moved into the letter body, out of the page header.",
+              "A headline added: “Application for Registered Nurse — Day Clinic, Riverside Clinic”."
+            ]
+          },
+          {
+            "label": "Stage 3 — re-check after revision",
+            "score": "91/100",
+            "scoreTone": "good",
+            "body": "Dana pasted the revised letter against the same job ad, and the re-check reported the before/after score it always shows on a second run: “43 → 91, +48”. What moved:",
+            "issues": [
+              "Keyword match: the four required terms are all present now, in the posting's own words, each attached to something Dana actually did.",
+              "Parsing: single column, no table, contact details in the body — the scrambling and missing-contact notes are gone.",
+              "Structure: the headline names the role and employer, and the salutation and closing are in place."
+            ]
+          }
+        ]
+      }
+    },
+    {
       "id": "switch",
       "title": "Now run the check",
       "body": "The tool above is the site's [free cover letter checker](/) with the checks that matter to a screening filter in front: the job ad's keywords, the salutation and closing, length, and the filler phrases filters and humans both discount. If you want to see how the score is built, the [scoring methodology](/methodology/) documents every dimension, and [how to write a cover letter](/how-to-write-a-cover-letter/) walks the whole letter step by step."

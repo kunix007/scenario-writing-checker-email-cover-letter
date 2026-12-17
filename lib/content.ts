@@ -54,6 +54,19 @@ export type PageTable = {
 
 export type PageVideo = { src: string; title: string };
 
+/** One stage of a worked example (the ATS page's before/after/re-check). */
+export type PageExampleStage = {
+  label: string;
+  /** The stage's score, e.g. "43/100" — shown as a chip. */
+  score?: string;
+  /** bad = misses (red chip), good = hits (green chip). */
+  scoreTone?: "bad" | "good";
+  body?: string;
+  /** The letter text itself; keeps its own line breaks. */
+  letter?: string;
+  issues?: string[];
+};
+
 export type PageSection = {
   id: string;
   /** Extra jump-anchor ids this section answers (rendered as hidden spans). */
@@ -65,6 +78,7 @@ export type PageSection = {
   video?: PageVideo;
   table?: PageTable;
   steps?: { title: string; body: string; image?: PageImage }[];
+  example?: { stages: PageExampleStage[] };
 };
 
 export type PageContent = {

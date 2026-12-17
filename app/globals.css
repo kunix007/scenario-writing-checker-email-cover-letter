@@ -147,6 +147,25 @@
 }
 .template-cta a:hover { color: var(--accent-line); }
 
+/* The ATS page's worked example: one letter at three stages (original check,
+   revised draft, re-check). Each stage is a card with a score chip, the letter
+   kept apart as its own pre-line block, and the concrete issues as a list. */
+.worked-example { display: grid; gap: var(--space-related); }
+.worked-example-stage .ss-body { margin: 0 0 12px; }
+.worked-example-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px 16px;
+  margin: 0 0 12px;
+}
+.worked-example-head h3 { margin: 0; }
+.worked-example .template-letter { margin: 0; }
+.worked-example-issues { margin: 12px 0 0; padding-left: 20px; }
+.worked-example-issues li { margin-bottom: 8px; color: var(--text); }
+.worked-example-issues li:last-child { margin-bottom: 0; }
+
 /* ---------- Header ---------- */
 
 .site-header {
