@@ -6,6 +6,7 @@ import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
 import { ConversionProof } from "@/components/site/ConversionProof";
 import { InlineText } from "@/components/site/InlineText";
 import { uiStringsFor } from "@/lib/ui-strings";
+import { PlanCheckoutCta } from "@/components/native/PayGate";
 import type { PageContent, PageSection, SiteConfig } from "@/lib/content";
 
 /** The paid column of the comparison table, from the pricing contract. */
@@ -52,22 +53,7 @@ export function PricingPage({ content, config, path }: { content: PageContent; c
                   {plan.pricePer ? <p className="price-per">{plan.pricePer}</p> : null}
                   {plan.body ? <p><InlineText text={plan.body} /></p> : null}
                   {plan.priceTerms ? <p className="price-terms">{plan.priceTerms}</p> : null}
-                  {plan.cta ? (
-                    <p className="price-cta">
-                      {plan.cta.soon || !plan.cta.href ? (
-                        <button type="button" className="btn price-cta-soon" disabled>{plan.cta.label}</button>
-                      ) : (
-                        <a
-                          className="btn btn-primary"
-                          href={plan.cta.href}
-                          data-shipsite-checkout
-                          data-product={plan.cta.product ?? ""}
-                        >
-                          {plan.cta.label}
-                        </a>
-                      )}
-                    </p>
-                  ) : null}
+                  {plan.cta ? <PlanCheckoutCta cta={plan.cta} note={t.ctaComingSoon} /> : null}
                 </div>
               ))}
             </div>

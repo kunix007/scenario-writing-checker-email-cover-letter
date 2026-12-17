@@ -214,7 +214,9 @@ function Checkout({ moment, offer, marks, salesLive = true, soonLabel, dense = f
     // Free-first launch: sales not live, so no checkout control and no link into /api/pay.
     return (
       <>
-        <button type="button" disabled style={{ ...buttonStyle, cursor: "default" }}>{soonLabel ?? offer.button}</button>
+        {/* Sales not live: the control stays in the tree with its checkout
+            hook, disabled, and the coming-soon words stand in for the link. */}
+        <button type="button" disabled aria-disabled="true" data-shipsite-checkout data-product={offer.tierId} style={{ ...buttonStyle, cursor: "default" }}>{soonLabel ?? offer.button}</button>
         {offer.terms ? <p style={termsStyle}>{offer.terms}</p> : null}
         {trust}
       </>

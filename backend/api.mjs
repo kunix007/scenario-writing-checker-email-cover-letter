@@ -430,8 +430,15 @@ async function handleLogout(request, env) {
 async function handlePayPlan(request, env) {
   const me = await handleMe(request, env);
   const meData = await me.json();
-  const plans = (await env.DB.prepare(`SELECT tier, allowance, billing_period, price_cents FROM plans`).all()).results ?? [];
-  return json({ ...meData, plans });
+  let plans = [];
+  try {
+    plans = (await env.DB.prepare(`SELECT tier, allowance, billing_period, price_cents FROM plans`).all()).results ?? [];
+  } catch {
+    plans = [];
+  }
+  // Whether the paid plans are actually sellable: payment keys bound and the
+  // plans seeded. The pages' purchase controls gate on this field.
+  return json({ ...meData, plans, sales_live: paymentConnected(env) && plans.length > 0 });
 }
 
 function paymentConnected(env) {

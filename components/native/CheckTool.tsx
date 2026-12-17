@@ -10,6 +10,7 @@ import type { UiStrings } from "@/lib/ui-strings";
 import { formatMessage } from "@/lib/ui-strings";
 import { nextAttemptId, track } from "@/lib/analytics";
 import { PaywallMoments, OfferCard, LimitCard, WaitCompare } from "@/components/Paywall";
+import { usePayReady } from "./PayGate";
 import { ENTRY_OFFER, PLAN_LIMITS } from "@/lib/entry-offer";
 import { templateById } from "@/lib/templates";
 export type CheckToolProps = {
@@ -185,6 +186,11 @@ function runPrecheck(letter: string, job: string): Precheck {
 }
 
 export function CheckTool({ t, requireJob = true, salesLive = false }: CheckToolProps) {
+  // The offer cards sell only when the backend reports the plan ready
+  // (GET /api/pay/plan's sales_live): the config's publicSalesAllowed alone
+  // is not enough. Until it answers, the cards show their coming-soon state.
+  const payReady = usePayReady();
+  const salesGate = salesLive && payReady === true;
   const [letter, setLetter] = useState("");
   const [job, setJob] = useState("");
   const [status, setStatus] = useState<"idle" | "working" | "done" | "error">("idle");
@@ -580,7 +586,7 @@ export function CheckTool({ t, requireJob = true, salesLive = false }: CheckTool
             freeLabel={t.limitFreeLabel}
             paidLabel={t.limitPaidLabel}
             formatValue={(value) => `${value} ${t.limitUnit}`}
-            salesLive={salesLive}
+            salesLive={salesGate}
             soonLabel={t.ctaComingSoon}
           />
           <p className="tool-note">{t.limitWorkaround}</p>
@@ -594,7 +600,7 @@ export function CheckTool({ t, requireJob = true, salesLive = false }: CheckTool
             offer={ENTRY_OFFER}
             title={t.offerResultTitle}
             bullets={[t.offerBulletFullReview, t.offerBulletChecks, t.offerBulletRecheck]}
-            salesLive={salesLive}
+            salesLive={salesGate}
             soonLabel={t.ctaComingSoon}
           />
         </div>
