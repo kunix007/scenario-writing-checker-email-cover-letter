@@ -23,7 +23,7 @@
     {
       "id": "new-to-the-tool",
       "title": "New to the checker?",
-      "body": "If you have not run a check yet, [read what Scenario Writing Checker does](/about/): how the check works, what it looks for in a draft and a sample report."
+      "body": "If you have not run a check yet, [read about Scenario Writing Checker](/about/): how the check works, what it looks for in a draft and a sample report."
     }
   ],
   "schema": {
