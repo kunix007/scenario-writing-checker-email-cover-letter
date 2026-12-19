@@ -531,7 +531,7 @@
 
 .contact-grid {
   display: grid;
-  grid-template-columns: minmax(280px, 3fr) minmax(0, 4fr);
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--space-group);
   align-items: start;
 }
@@ -546,7 +546,6 @@
 .contact-status { margin: 0; color: var(--text-muted); }
 .contact-aside h2 { margin: 0 0 12px; font-size: var(--type-heading); }
 .contact-aside ul { padding-left: 20px; }
-@media (max-width: 900px) { .contact-grid { grid-template-columns: 1fr; } }
 
 /* ---------- Article (legal / refunds) ---------- */
 
