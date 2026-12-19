@@ -35,6 +35,61 @@ function fetchPayReady(): Promise<boolean> {
   return inflight;
 }
 
+/** A tier's row in the plans table, as /api/pay/plan reports it. */
+export type PlanRow = { tier: string; allowance: number; billing_period: string };
+let planRows: PlanRow[] | null = null;
+let planRowsInflight: Promise<PlanRow[]> | null = null;
+
+function fetchPlanRows(): Promise<PlanRow[]> {
+  if (planRows) return Promise.resolve(planRows);
+  if (!planRowsInflight) {
+    planRowsInflight = fetch("/api/pay/plan", { headers: { Accept: "application/json" } })
+      .then((response) => (response.ok ? response.json() : null))
+      .then((body) => {
+        planRows = Array.isArray(body?.plans) ? (body.plans as PlanRow[]) : [];
+        return planRows;
+      })
+      .catch(() => {
+        planRows = [];
+        return planRows;
+      });
+  }
+  return planRowsInflight;
+}
+
+function usePayPlanRows(): PlanRow[] | null {
+  const [rows, setRows] = useState<PlanRow[] | null>(planRows);
+  useEffect(() => {
+    let alive = true;
+    fetchPlanRows().then((value) => {
+      if (alive) setRows(value);
+    });
+    return () => {
+      alive = false;
+    };
+  }, []);
+  return rows;
+}
+
+/** One allowance figure in the comparison table, read from /api/pay/plan's
+ * answer — the same plans table the checker's quota enforces — so the page
+ * never restates a number the Worker decides. The approved copy's figure is
+ * what renders until the answer arrives (and if the fetch fails), so the
+ * static page and the hydrated page show the same numbers. */
+export function AllowanceCell({ label, tier, fallback }: { label: string; tier: string; fallback: string }) {
+  const rows = usePayPlanRows();
+  if (!rows || rows.length === 0) return <>{fallback}</>;
+  if (label === "Full AI checks a month") {
+    const match = rows.find((row) => row.tier === tier && row.billing_period === "month");
+    if (match) return <>{match.allowance}</>;
+  }
+  if (label === "Checks without signing in") {
+    const match = rows.find((row) => row.tier === "anonymous");
+    if (match) return <>{match.allowance} a day</>;
+  }
+  return <>{fallback}</>;
+}
+
 /** true = the backend says the plan is ready; false = not ready (or unreachable); null = still asking. */
 export function usePayReady(): boolean | null {
   const [ready, setReady] = useState<boolean | null>(cached);

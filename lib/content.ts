@@ -60,7 +60,7 @@ export type PageSection = {
   anchors?: string[];
   title: string;
   body: string;
-  items?: { title: string; body: string; badge?: string; featured?: boolean; price?: string; pricePer?: string; priceStrike?: string; priceNote?: string; priceTerms?: string; cta?: { label: string; href?: string; soon?: boolean; product?: string } }[];
+  items?: { title: string; body: string; anchors?: string[]; badge?: string; featured?: boolean; price?: string; pricePer?: string; priceStrike?: string; priceNote?: string; priceTerms?: string; cta?: { label: string; href?: string; soon?: boolean; product?: string } }[];
   image?: PageImage;
   video?: PageVideo;
   table?: PageTable;

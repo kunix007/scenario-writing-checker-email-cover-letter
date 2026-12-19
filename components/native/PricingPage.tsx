@@ -6,7 +6,7 @@ import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
 import { ConversionProof } from "@/components/site/ConversionProof";
 import { InlineText } from "@/components/site/InlineText";
 import { uiStringsFor } from "@/lib/ui-strings";
-import { PlanCheckoutCta } from "@/components/native/PayGate";
+import { PlanCheckoutCta, AllowanceCell } from "@/components/native/PayGate";
 import { RestorePurchase } from "@/components/native/RestorePurchase";
 import type { PageContent, PageSection, SiteConfig } from "@/lib/content";
 
@@ -96,8 +96,12 @@ export function PricingPage({ content, config, path }: { content: PageContent; c
                     {(compare.table.rows ?? []).map((row, i) => (
                       <tr key={row.recordKey ?? i}>
                         <th scope="row">{row.cells[0]}</th>
-                        <td>{row.cells[1]}</td>
-                        <td>{PRO_FACTS[row.cells[0]] ?? "Same as Free"}</td>
+                        <td>
+                          <AllowanceCell label={row.cells[0]} tier="free" fallback={row.cells[1]} />
+                        </td>
+                        <td>
+                          <AllowanceCell label={row.cells[0]} tier="pro" fallback={PRO_FACTS[row.cells[0]] ?? "Same as Free"} />
+                        </td>
                       </tr>
                     ))}
                   </tbody>

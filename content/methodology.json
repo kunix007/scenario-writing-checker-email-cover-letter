@@ -2,7 +2,7 @@
   "title": "How the Cover Letter Checker Scores — Methodology",
   "description": "See how the cover letter checker scores your letter or job application email: what it reads, the scoring dimensions, and how to act on the feedback.",
   "h1": "How the Cover Letter Checker Scores Your Letter or Email",
-  "heroText": "Every check reads two things — your draft and the job posting it targets — and scores your letter out of 100 on five dimensions, with itemized feedback quoting your own text. This page explains what the checker looks at, how the score is built, and where your judgment still matters.",
+  "heroText": "Every check reads two things — your draft and the job posting it targets — and scores your letter out of 100 on five dimensions, with itemized feedback quoting your own text. This page explains how the cover letter checker scores a draft: what it reads, how the score is built, and where your judgment still matters.",
   "ctas": [
     {
       "label": "Check my letter",
@@ -14,7 +14,7 @@
     {
       "id": "what-it-reads",
       "title": "What the checker reads before scoring",
-      "body": "A score only means something if it measures fit for one application, not writing in the abstract. So each check takes two inputs: your draft — a cover letter or a job application email — and the job description you're about to send it to. With the posting in hand, the checker can judge relevance against the actual requirements, keyword match against the actual wording, and length against what that kind of role expects. Check the same letter against two different postings and you'll get two different scores; that's the point."
+      "body": "A score only means something if it measures fit for one application, not writing in the abstract. So each check takes two inputs: your draft — a cover letter or a job application email — and the job description you're about to send it to. With the posting in hand, the checker can judge relevance against the actual requirements, keyword match against the actual wording, and length against what that kind of role expects. That two-input rule is the foundation of how the cover letter checker scores: without the posting, there is no target to measure relevance or keyword match against. Check the same letter against two different postings and you'll get two different scores; that's the point."
     },
     {
       "id": "scoring-dimensions",
@@ -100,7 +100,7 @@
     {
       "id": "acting-on-feedback",
       "title": "How to act on the feedback",
-      "body": "The feedback list is ordered so the highest-impact issues sit at the top — the ones most likely to cost you the interview. Fix those first and ignore cosmetic points until they're done; rewriting one weak opening paragraph usually moves the score more than five word swaps.\n\nTo see the method applied, our [cover letter examples](/cover-letter-examples/) mark the exact sentences that lose points in five real letters. Then run the check again on the revised draft against the same posting and compare the two scores, so you're editing against evidence rather than memory.\n\nThat check–revise–re-check loop is the whole method: most letters stop improving once every top issue has been addressed once."
+      "body": "The feedback list is ordered so the highest-impact issues sit at the top — the ones most likely to cost you the interview. Fix those first and ignore cosmetic points until they're done; rewriting one weak opening paragraph usually moves the score more than five word swaps. This ordering is the practical half of how the cover letter checker scores: a wide gap on one dimension is worth more than small slips on several.\n\nTo see the method applied, our [cover letter examples](/cover-letter-examples/) mark the exact sentences that lose points in five real letters. Then run the check again on the revised draft against the same posting and compare the two scores, so you're editing against evidence rather than memory.\n\nThat check–revise–re-check loop is the whole method: most letters stop improving once every top issue has been addressed once."
     },
     {
       "id": "other-checkers",
