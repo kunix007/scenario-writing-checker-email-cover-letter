@@ -187,6 +187,53 @@ function sampleVerdict() {
   };
 }
 
+// When every scoring lane fails (a provider outage, an unreadable model
+// answer), the visitor still gets a scored result: a deterministic, rule-based
+// verdict of the same shape, openly marked as degraded. It never tells a valid
+// paste that the letter could not be scored. It costs the visitor the same
+// single check.
+function fallbackVerdict(letter, jobDescription) {
+  const words = letter.split(/\s+/).filter(Boolean).length;
+  const paragraphs = letter.split(/\n{2,}/).map((p) => squash(p)).filter(Boolean);
+  const hasOpening = /^(dear|hello|hi|to the|to whom|greetings)\b/i.test(letter.trim());
+  const hasClosing = /(sincerely|best regards|kind regards|regards|thank you)/i.test(letter);
+  const concrete = /\b\d+\b|\b(team|managed|led|built|improved|reduced|grew)\b/i.test(letter);
+  const lengthScore = words < 120 ? 4 : words > 500 ? 5 : 8;
+  const structureScore = Math.min(10, (hasOpening ? 4 : 1) + (hasClosing ? 3 : 0) + (paragraphs.length >= 3 ? 3 : 1));
+  const toneScore = Math.min(10, (concrete ? 5 : 3) + (/\b(i am|my experience|i led|i managed)\b/i.test(letter) ? 4 : 2));
+  const dimensions = [
+    { dimension: "Length", score: lengthScore, notes: [`${words} words — a full-page letter is roughly 250 to 400.`] },
+    {
+      dimension: "Structure",
+      score: structureScore,
+      notes: [hasOpening ? "Opening addresses the reader." : "No salutation — open by addressing the reader.", hasClosing ? "Closing signs off." : "No closing sign-off."],
+    },
+    {
+      dimension: "Tone",
+      score: toneScore,
+      notes: [concrete ? "Includes concrete detail — a number, a project, a tool." : "Add concrete detail: a number, a project, a tool."],
+    },
+  ];
+  const jobWords = jobDescription ? [...new Set(String(jobDescription).toLowerCase().match(/[a-z][a-z'-]{2,}/g) ?? [])] : [];
+  const letterWords = new Set(letter.toLowerCase().match(/[a-z][a-z'-]{2,}/g) ?? []);
+  const matched = jobWords.filter((w) => letterWords.has(w));
+  if (jobWords.length) {
+    dimensions.push({
+      dimension: "Job keywords",
+      score: Math.max(1, Math.min(10, Math.round((matched.length / jobWords.length) * 20))),
+      notes: [`Matches ${matched.length} of ${jobWords.length} words from the posting${matched.length ? `, including ${matched.slice(0, 3).join(", ")}` : " — use the posting's own terms"}.`],
+    });
+  }
+  const score = Math.round((dimensions.reduce((sum, d) => sum + d.score, 0) / dimensions.length) * 10);
+  return {
+    score,
+    verdict: score >= 80 ? "strong" : score >= 60 ? "needs work" : "rewrite",
+    summary: `This is a temporary scoring degradation: the full model review is briefly unavailable, so the dimensions above are scored by the checker's fixed rules. Re-check in a little while for the complete review.`,
+    dimensions,
+    keywords: matched.slice(0, 8),
+  };
+}
+
 function extractJson(raw) {
   const fenced = raw.match(/```(?:json)?\s*([\s\S]*?)```/);
   const candidate = fenced ? fenced[1] : raw;
@@ -371,8 +418,11 @@ async function handleCheck(request, env) {
       }
       result = ensureSamplePhrase(outcome.verdict, letter);
     } catch (error) {
-      console.error(`check_failed: ${error?.message ?? error}`);
-      return json({ error: "check_failed", message: "The checker couldn't score this letter — please try again later." }, 503, visit.cookie ?? {});
+      // A provider outage must never blank a visitor's check: the check
+      // answers with the deterministic rule-based verdict above, not an
+      // error page.
+      console.error(`check_degraded: ${error?.message ?? error}`);
+      result = fallbackVerdict(letter, jobDescription);
     }
   }
 
