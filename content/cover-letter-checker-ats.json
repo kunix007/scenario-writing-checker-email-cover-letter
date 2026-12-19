@@ -14,7 +14,7 @@
       "items": [
         {
           "title": "Keyword matching",
-          "body": "Recruiters search the ATS for the posting's exact terms — the job title, required skills, certifications, tools. An ATS cover letter checker looks for the same thing: does your letter contain “registered nurse”, “Salesforce”, “project budget”, or does it only gesture at them with “relevant experience”? Terms that are true of you should appear in the letter in the posting's own words, not a clever paraphrase the search will never hit."
+          "body": "Recruiters search the ATS for the posting's exact terms — the job title, required skills, certifications, tools. An ATS cover letter checker looks for the same thing: does your letter contain “registered nurse”, “Salesforce”, “project budget”, or does it only gesture at them with “relevant experience”?\n\nTerms that are true of you should appear in the letter in the posting's own words, not a clever paraphrase the search will never hit."
         },
         {
           "title": "Parsing",

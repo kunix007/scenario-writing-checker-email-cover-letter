@@ -6,6 +6,7 @@
 import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
 import { CheckTool } from "./CheckTool";
 import { InlineText } from "@/components/site/InlineText";
+import { BodyText } from "@/components/site/BodyText";
 import { uiStringsFor } from "@/lib/ui-strings";
 import type { PageContent, PageSection, SiteConfig } from "@/lib/content";
 
@@ -23,7 +24,7 @@ export function AtsCheckerPage({ content, config }: { content: PageContent; conf
             {section.items.map((item) => (
               <div key={item.title ?? item.body} className="card ss-card">
                 {item.title ? <h3>{item.title}</h3> : null}
-                {item.body ? <p><InlineText text={item.body} /></p> : null}
+                {item.body ? <BodyText text={item.body} /> : null}
               </div>
             ))}
           </div>
