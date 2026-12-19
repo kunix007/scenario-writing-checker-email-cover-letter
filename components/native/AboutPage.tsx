@@ -42,11 +42,23 @@ function Findings({ body }: { body: string }) {
   const lines = body.split("\n").filter((line) => line.trim().length > 0);
   return (
     <ul className="about-findings">
-      {lines.map((line) => (
-        <li key={line.slice(0, 24)}>
-          <InlineText text={line} />
-        </li>
-      ))}
+      {lines.map((line) => {
+        // Each finding is "Label — explanation": set the label in bold so the
+        // list scans as label + evidence pairs.
+        const cut = line.indexOf(" — ");
+        return (
+          <li key={line.slice(0, 24)}>
+            {cut > 0 ? (
+              <>
+                <strong>{line.slice(0, cut)}</strong>
+                <InlineText text={line.slice(cut)} />
+              </>
+            ) : (
+              <InlineText text={line} />
+            )}
+          </li>
+        );
+      })}
     </ul>
   );
 }

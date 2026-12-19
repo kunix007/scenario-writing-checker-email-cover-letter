@@ -517,7 +517,10 @@
 .price-line { display: flex; align-items: baseline; gap: 10px; margin: 0; flex-wrap: wrap; }
 .price-cta-soon {
   display: inline-block;
-  padding: 10px 18px;
+  /* Compact block padding: the paragraph holding it (p.price-manage, line-height
+     1.6) keeps its line pitch within the 2.2 reading limit even before sign-in
+     readiness resolves. */
+  padding: 6px 16px;
   border-radius: var(--radius-control);
   background: var(--surface-alt);
   color: var(--text-muted);
