@@ -2,7 +2,7 @@
   "title": "How the Cover Letter Checker Scores — Methodology",
   "description": "See how the cover letter checker scores your letter or job application email: what it reads, the scoring dimensions, and how to act on the feedback.",
   "h1": "How the Cover Letter Checker Scores Your Letter or Email",
-  "heroText": "Every check reads two things — your draft and the job posting it targets — and scores your letter out of 100 on five dimensions, with itemized feedback quoting your own text. This page explains how the cover letter checker scores a draft: what it reads, how the score is built, and where your judgment still matters.",
+  "heroText": "Every check reads two things — your draft and the job posting it targets — and scores your letter out of 100 on five dimensions, with itemized feedback quoting your own text. This page explains how a draft is scored: what it reads, how the score is built, and where your judgment still matters.",
   "ctas": [
     {
       "label": "Check my letter",
@@ -100,7 +100,7 @@
     {
       "id": "acting-on-feedback",
       "title": "How to act on the feedback",
-      "body": "The feedback list is ordered so the highest-impact issues sit at the top — the ones most likely to cost you the interview. Fix those first and ignore cosmetic points until they're done; rewriting one weak opening paragraph usually moves the score more than five word swaps. This ordering is the practical half of how the cover letter checker scores: a wide gap on one dimension is worth more than small slips on several.\n\nTo see the method applied, our [cover letter examples](/cover-letter-examples/) mark the exact sentences that lose points in five real letters. Then run the check again on the revised draft against the same posting and compare the two scores, so you're editing against evidence rather than memory.\n\nThat check–revise–re-check loop is the whole method: most letters stop improving once every top issue has been addressed once."
+      "body": "The feedback list is ordered so the highest-impact issues sit at the top — the ones most likely to cost you the interview. Fix those first and ignore cosmetic points until they're done; rewriting one weak opening paragraph usually moves the score more than five word swaps. This ordering is the practical half of the scoring method: a wide gap on one dimension is worth more than small slips on several.\n\nTo see the method applied, our [cover letter examples](/cover-letter-examples/) mark the exact sentences that lose points in five real letters. Then run the check again on the revised draft against the same posting and compare the two scores, so you're editing against evidence rather than memory.\n\nThat check–revise–re-check loop is the whole method: most letters stop improving once every top issue has been addressed once."
     },
     {
       "id": "other-checkers",
