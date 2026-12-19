@@ -57,7 +57,7 @@ Priya Nair`,
 
 Your posting for a Junior Content Marketer asks for someone who can write to a brief, on a schedule, in a brand's voice. That is what my final year at Kelburn gave me practice in — and what the student paper gave me deadlines for.
 
-Three pieces of evidence, in the order of your requirements list. As culture editor of the Kelburn student paper, I planned, wrote and edited two 800-word features a fortnight for a full academic year. A group project for my digital marketing paper — where our campaign concept for a local bakery lifted its Instagram following 40% in six weeks — is the "run a small campaign end to end" your posting describes. And my internship at Hatch Agency had me drafting client social copy against a style guide, which is the brand-voice requirement.
+As culture editor of the Kelburn student paper, I planned, wrote and edited two 800-word features a fortnight for a full academic year. A group project for my digital marketing paper — where our campaign concept for a local bakery lifted its Instagram following 40% in six weeks — is the "run a small campaign end to end" your posting describes. And my internship at Hatch Agency had me drafting client social copy against a style guide, which is the brand-voice requirement.
 
 I am applying to Ferndale specifically because your field-notes blog series is the kind of writing I want to do more of; two published clips are linked below my signature.
 

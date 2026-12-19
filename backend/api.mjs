@@ -593,17 +593,52 @@ async function handleLogout(request, env) {
 // ---- pay -----------------------------------------------------------------
 
 async function handlePayPlan(request, env) {
-  const me = await handleMe(request, env);
-  const meData = await me.json();
+  const user = await signedInUser(env, request);
+  const order = user ? await activeOrder(env, user) : null;
+  // /api/auth/me answers 401 signed out; the plan endpoint is public, so its
+  // signed-out shape is written here instead of reused from the 401.
+  const meData = user
+    ? await (await handleMe(request, env)).json()
+    : { signedIn: false, user: null, plan: "free", subscription: false };
   let plans = [];
   try {
     plans = (await env.DB.prepare(`SELECT tier, allowance, billing_period, price_cents FROM plans`).all()).results ?? [];
   } catch {
     plans = [];
   }
+  // The caller's own limits — the anonymous and free plans included — read
+  // from the same plans table, period keys and usage counts the checker
+  // enforces in /api/check, so pages never restate them from their own copy.
+  const allowance = await allowanceFor(env, user, order);
+  const scope = user ? "account" : "visitor";
+  const visit = user ? { scopeId: String(user.id), cookie: null } : await visitorScope(request);
+  let used = 0;
+  try {
+    const usedRow = await firstRow(
+      env,
+      `SELECT count FROM usage_counts WHERE scope = ? AND scope_id = ? AND period_key = ?`,
+      scope,
+      visit.scopeId,
+      allowance.periodKey,
+    );
+    used = usedRow?.count ?? 0;
+  } catch {
+    used = 0;
+  }
+  const limits = {
+    tier: allowance.tier,
+    allowance: allowance.allowance,
+    period: allowance.periodKey.length === 7 ? "month" : "day",
+    used,
+    remaining: Math.max(0, allowance.allowance - used),
+  };
   // Whether the paid plans are actually sellable: payment keys bound and the
   // plans seeded. The pages' purchase controls gate on this field.
-  return json({ ...meData, plans, sales_live: paymentConnected(env) && plans.length > 0 });
+  return json(
+    { ...meData, limits, plans, sales_live: paymentConnected(env) && plans.length > 0 },
+    200,
+    visit.cookie ?? {},
+  );
 }
 
 // ---- Waffo payments -------------------------------------------------------

@@ -2,7 +2,7 @@
   "title": "How to Write a Cover Letter: 7 Steps + Self-Check",
   "description": "A step-by-step guide to writing a cover letter that passes screening — then paste your draft into the free checker for sentence-by-sentence fixes.",
   "h1": "How to Write a Cover Letter, Step by Step",
-  "heroText": "A cover letter has one job: convince a hiring manager, in under a minute of reading, that you understood this posting and can back it up. This page walks you through writing one in seven steps — from salutation to closing — then gives you a way to check your finished draft sentence by sentence before you send it. Three ready-to-adapt templates sit halfway down the page, and each one loads straight into the free checker.",
+  "heroText": "A cover letter has one job: convince a hiring manager, in under a minute of reading, that you understood this posting and can back it up. This page walks you through writing one — from salutation to closing — then gives you a way to check your finished draft sentence by sentence before you send it. Three ready-to-adapt templates sit halfway down the page, and each one loads straight into the free checker.",
   "ctas": [
     {
       "label": "Check your letter free",
@@ -18,23 +18,28 @@
       "items": [
         {
           "title": "Step 1: Research the company, then pick the salutation",
+          "anchors": ["step-1"],
           "body": "Spend the first fifteen minutes on the company, not on the letter. Read the posting twice, then skim the company's site and its last few public announcements, and note one specific thing — a product launch, a funding round, a stated value — you can refer to later. Then decide who the letter addresses. A named reader (“Dear Ms. Okafor”) beats “Dear Hiring Manager”, which beats “To Whom It May Concern”, which should never appear. If the posting names nobody, check LinkedIn for the hiring manager or the team lead; if you still cannot find a name, “Dear Hiring Manager” is the honest fallback — far better than a guessed name that turns out to be wrong."
         },
         {
           "title": "Step 2: Write the two-line opening",
+          "anchors": ["step-2"],
           "body": "The first two lines decide whether the rest of the letter is read at all. Name the role in your first sentence and give one concrete reason you fit in the second — a result, a skill match, a shared context. Compare: “I am writing to express my interest in the Marketing Coordinator position” tells the reader nothing the subject line did not already say. “Your posting asks for a coordinator who has run paid campaigns on a $10k monthly budget — that was my job for the last two years” makes the reader keep going."
         },
         {
           "title": "Step 3: Map your proof to the posting's requirements",
+          "anchors": ["step-3"],
           "body": "Take the posting's requirement list and write one piece of evidence against each of the top three or four: a number, a project, a tool, a named responsibility. This mapping is the heart of the letter — it is what turns “I have strong communication skills” into “I wrote the weekly status report three directors read, and cut its length from four pages to one”. If you cannot find evidence for a requirement, do not claim it. Letters get read against resumes, and an unsupported claim is the fastest route to the reject pile."
         },
         {
           "title": "Step 4: Choose one story to tell briefly",
+          "anchors": ["step-4"],
           "body": "Numbers prove; a short story persuades. Pick the single experience that matches the posting's centre of gravity — the requirement listed first or repeated most — and give it three or four sentences: the situation, what you did, what changed. A recent graduate uses a course project or an internship; a career changer translates the old field's story into the new field's vocabulary; an experienced hire picks the result with the biggest number. One story told precisely beats four stories gestured at."
         },
         {
           "title": "Step 5: Close with a next step, then sign off properly",
-          "body": "The last paragraph has two jobs: refer back to the opening's specific reason, and ask. “I'd welcome a conversation about your Q3 rollout — I'm reachable on the number below” gives the reader a concrete, low-effort next step instead of leaving the move to them. Then sign off with “Sincerely” or “Best regards” over your name. If the letter travels as an email, the sign-off is the letter's last line; if it goes as a PDF attachment, add your phone number and email address under the name."
+          "anchors": ["step-5"],
+          "body": "The last paragraph has two jobs: refer back to the opening's specific reason, and ask. “The reporting pipeline your data team is hiring for is the project I would most like to walk your team through — fifteen minutes on the number below would do it” gives the reader a concrete, low-effort next step instead of leaving the move to them. Then sign off with “Sincerely” or “Best regards” over your name. If the letter travels as an email, the sign-off is the letter's last line; if it goes as a PDF attachment, add your phone number and email address under the name."
         },
         {
           "title": "Step 6: Cut it to one page",
@@ -48,16 +53,51 @@
     },
     {
       "id": "each-paragraph",
+      "anchors": ["structure"],
       "title": "What each paragraph is for",
       "body": "A cover letter is four blocks of argument in business-letter clothing. Each block has one job, and a reader's eye checks for each in order — which is why a letter missing a block reads as off even when every individual sentence in it is fine.",
       "table": {
-        "columns": ["Block", "Its one job", "What the reader checks"],
+        "columns": [
+          "Block",
+          "Its one job",
+          "What the reader checks"
+        ],
         "rows": [
-          { "cells": ["Salutation", "Name a human reader", "Is it addressed to someone specific, or at least to the hiring manager?"] },
-          { "cells": ["Opening (two lines)", "Earn the second paragraph", "Do the first two lines say anything the subject line did not?"] },
-          { "cells": ["Middle paragraph(s)", "Prove the fit, requirement by requirement", "Is there evidence — a number, a project, a tool — for each top requirement?"] },
-          { "cells": ["Closing", "Refer back and ask for the next step", "Is there an explicit ask, not just “thank you for your time”?"] },
-          { "cells": ["Sign-off", "End professionally, give contact details", "“Sincerely” or “Best regards”, your name, and one way to reach you."] }
+          {
+            "cells": [
+              "Salutation",
+              "Name a human reader",
+              "Is it addressed to someone specific, or at least to the hiring manager?"
+            ]
+          },
+          {
+            "cells": [
+              "Opening (two lines)",
+              "Earn the second paragraph",
+              "Do the first two lines say anything the subject line did not?"
+            ]
+          },
+          {
+            "cells": [
+              "Middle paragraph(s)",
+              "Prove the fit, requirement by requirement",
+              "Is there evidence — a number, a project, a tool — for each top requirement?"
+            ]
+          },
+          {
+            "cells": [
+              "Closing",
+              "Refer back and ask for the next step",
+              "Is there an explicit ask, not just “thank you for your time”?"
+            ]
+          },
+          {
+            "cells": [
+              "Sign-off",
+              "End professionally, give contact details",
+              "“Sincerely” or “Best regards”, your name, and one way to reach you."
+            ]
+          }
         ]
       },
       "items": [
@@ -101,7 +141,7 @@
     {
       "id": "templates",
       "title": "Three ready-to-adapt templates",
-      "body": "Each template below is a complete letter built on the seven steps — a named reader, a two-line opening, requirement-by-requirement proof, an explicit close. Pick the one closest to your situation, replace every invented name, company and number with your own, and keep the shape. The link under each letter opens the checker with that template already loaded: paste the job posting beside it, adapt it line by line, and re-check as you edit."
+      "body": "Each template below is a complete letter built the same way — a named reader, a two-line opening, proof drawn from the writer's own numbers and projects, an explicit close. Pick the one closest to your situation, replace every invented name, company and number with your own, and keep the shape. The link under each letter opens the checker with that template already loaded: paste the job posting beside it, adapt it line by line, and re-check as you edit."
     },
     {
       "id": "tailor",
@@ -135,14 +175,54 @@
       "title": "How long a cover letter should be (and what to cut)",
       "body": "The right length is 250 to 400 words: three to four paragraphs, one page, under a minute of reading. Shorter than 200 and the letter looks like it has nothing to say; longer than 500 and the reader starts to skim — and skimmed letters get dropped. Hiring managers consistently report giving a letter under a minute; the right length buys that minute, and the content spends it well. The budget below spreads 400 words across a letter's blocks, so you can see at a glance which paragraph is eating more than its share.",
       "table": {
-        "columns": ["Paragraph", "Words", "What it must do in that budget"],
+        "columns": [
+          "Paragraph",
+          "Words",
+          "What it must do in that budget"
+        ],
         "rows": [
-          { "cells": ["Salutation", "2–5", "A named reader (or “Dear Hiring Manager”) and nothing else"] },
-          { "cells": ["Opening (two lines)", "25–40", "The role and one specific reason you fit — no warm-up"] },
-          { "cells": ["Proof paragraph 1", "80–120", "Evidence for the posting's first-listed requirement, with a number"] },
-          { "cells": ["Proof paragraph 2", "80–120", "The second requirement, plus the one short story from step 4"] },
-          { "cells": ["Close + sign-off", "40–60", "A concrete next step, your contact details, one thank-you"] },
-          { "cells": ["Whole letter", "250–400", "One page; every line spends the reader's minute on fit"] }
+          {
+            "cells": [
+              "Salutation",
+              "2–5",
+              "A named reader (or “Dear Hiring Manager”) and nothing else"
+            ]
+          },
+          {
+            "cells": [
+              "Opening (two lines)",
+              "25–40",
+              "The role and one specific reason you fit — no warm-up"
+            ]
+          },
+          {
+            "cells": [
+              "Proof paragraph 1",
+              "80–120",
+              "Evidence for the posting's first-listed requirement, with a number"
+            ]
+          },
+          {
+            "cells": [
+              "Proof paragraph 2",
+              "80–120",
+              "The second requirement, plus the one short story from step 4"
+            ]
+          },
+          {
+            "cells": [
+              "Close + sign-off",
+              "40–60",
+              "A concrete next step, your contact details, one thank-you"
+            ]
+          },
+          {
+            "cells": [
+              "Whole letter",
+              "250–400",
+              "One page; every line spends the reader's minute on fit"
+            ]
+          }
         ]
       },
       "items": [
@@ -166,6 +246,7 @@
     },
     {
       "id": "run-the-check",
+      "anchors": ["self-check"],
       "title": "Run your draft through the checker",
       "body": "The draft is done when it survives the checker. Paste the letter into the [free checker](/#check), paste the job posting beside it, and press check. You get a score out of 100 across five dimensions — structure, evidence, tone, length and keyword match — plus line-by-line flags that quote the exact sentence losing points and say what would keep them.",
       "items": [

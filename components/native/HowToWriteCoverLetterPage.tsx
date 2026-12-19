@@ -55,6 +55,9 @@ function SectionItems({ section }: { section: PageSection }) {
     <div className="ss-cards">
       {items.map((item: SectionItem) => (
         <div key={item.title} className="ss-card">
+          {item.anchors?.map((anchor) => (
+            <span key={anchor} id={anchor} className="ss-anchor" aria-hidden="true" />
+          ))}
           <h3>{item.title}</h3>
           <BodyText text={item.body ?? ""} className="ss-card-body" />
         </div>
@@ -93,6 +96,9 @@ export function HowToWriteCoverLetterPage({ content, config }: { content: PageCo
         {sections.map((section) => (
           <section key={section.id} id={section.id} className="ss-section">
             <div className="ss-container">
+              {section.anchors?.map((anchor) => (
+                <span key={anchor} id={anchor} className="ss-anchor" aria-hidden="true" />
+              ))}
               {section.title ? <h2>{section.title}</h2> : null}
               {section.body ? <BodyText text={section.body} /> : null}
               {section.id === "templates" ? <TemplateCards /> : null}
