@@ -16,6 +16,7 @@ import MethodologyPage from "./MethodologyPage";
 import CoverLetterExamplesPage from "./CoverLetterExamplesPage";
 import HowToWriteCoverLetterPage from "./HowToWriteCoverLetterPage";
 import AtsCheckerPage from "./AtsCheckerPage";
+import CoverLetterVsJobMatchPage from "./CoverLetterVsJobMatchPage";
 
 // AUTO-COMPOSED by the per-route native authoring pass — entries are
 // merged per route from each accepted patch; hand edits are overwritten.
@@ -36,6 +37,7 @@ export const nativeRoutes: Record<string, ComponentType<NativeRouteProps>> = {
   "/cover-letter-examples/": CoverLetterExamplesPage,
   "/how-to-write-a-cover-letter/": HowToWriteCoverLetterPage,
   "/cover-letter-checker-ats/": AtsCheckerPage,
+  "/cover-letter-vs-job-description-match/": CoverLetterVsJobMatchPage,
   "/pricing/": PricingPage,
   "/privacy/": PrivacyPage,
   "/refunds/": RefundsPage,
