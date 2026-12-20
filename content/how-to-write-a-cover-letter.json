@@ -19,7 +19,7 @@
         {
           "title": "Step 1: Research the company, then pick the salutation",
           "anchors": ["step-1"],
-          "body": "Spend the first fifteen minutes on the company, not on the letter. Read the posting twice, then skim the company's site and its last few public announcements, and note one specific thing — a product launch, a funding round, a stated value — you can refer to later.\n\nThen decide who the letter addresses. A named reader (“Dear Ms. Okafor”) beats “Dear Hiring Manager”, which beats “To Whom It May Concern”, which should never appear.\n\nIf the posting names nobody, check LinkedIn for the hiring manager or the team lead; if you still cannot find a name, “Dear Hiring Manager” is the honest fallback — far better than a guessed name that turns out to be wrong."
+          "body": "Spend the first fifteen minutes on the company, not on the letter. Read the posting twice, then skim the company's site and its last few public announcements, and note one specific thing — a product launch, a funding round, a stated value — you can refer to later.\n\nThen decide on the cover letter salutation. A named reader (“Dear Ms. Okafor”) beats “Dear Hiring Manager”, which beats “To Whom It May Concern”, which should never appear.\n\nIf the posting names nobody, check LinkedIn for the hiring manager or the team lead; if you still cannot find a name, “Dear Hiring Manager” is the honest fallback — far better than a guessed name that turns out to be wrong."
         },
         {
           "title": "Step 2: Write the two-line opening",
@@ -107,7 +107,7 @@
         },
         {
           "title": "Where letters break",
-          "body": "The most common structural failure is a letter that is one long resume recap: no distinct opening, no distinct close. The checker scores structure as one of its five dimensions and quotes the line where your letter's shape breaks — [run your draft through it](/#check) to see which block is doing the least work."
+          "body": "The most common failure of cover letter structure is a letter that is one long resume recap: no distinct opening, no distinct close. The checker scores structure as one of its five dimensions and quotes the line where your letter's shape breaks — [run your draft through it](/#check) to see which block is doing the least work."
         }
       ]
     },
@@ -146,7 +146,7 @@
     {
       "id": "tailor",
       "title": "Tailor it to the job posting",
-      "body": "A tailored letter is not a rewritten letter — it is the same letter with three specific anchors swapped. Thirty minutes with the posting does what a week of polishing the prose cannot: it moves the letter from “a competent candidate” to “this posting's candidate”. When the anchors are swapped, [paste the tailored draft and the posting into the checker](/#check): its keyword match confirms the posting's top requirements now appear in your own sentences, and its line-by-line flags catch the paraphrases that drift back toward generic. If you want the tailoring itself broken down — the five things to mirror from the posting and the mismatches that give a letter away — [cover letter vs job description match](/cover-letter-vs-job-description-match/) walks the alignment step by step.",
+      "body": "A tailored cover letter is not a rewritten letter — it is the same letter with three specific anchors swapped. Thirty minutes with the posting does what a week of polishing the prose cannot: it moves the letter from “a competent candidate” to “this posting's candidate”. When the anchors are swapped, [paste the tailored draft and the posting into the checker](/#check): its keyword match confirms the posting's top requirements now appear in your own sentences, and its line-by-line flags catch the paraphrases that drift back toward generic. If you want the tailoring itself broken down — the five things to mirror from the posting and the mismatches that give a letter away — [cover letter vs job description match](/cover-letter-vs-job-description-match/) walks the alignment step by step.",
       "items": [
         {
           "title": "Tailoring takes ten minutes, not an evening",
@@ -173,7 +173,7 @@
     {
       "id": "length",
       "title": "How long a cover letter should be (and what to cut)",
-      "body": "The right length is 250 to 400 words: three to four paragraphs, one page, under a minute of reading. Shorter than 200 and the letter looks like it has nothing to say; longer than 500 and the reader starts to skim — and skimmed letters get dropped. Hiring managers consistently report giving a letter under a minute; the right length buys that minute, and the content spends it well. The budget below spreads 400 words across a letter's blocks, so you can see at a glance which paragraph is eating more than its share.",
+      "body": "The right cover letter length is 250 to 400 words: three to four paragraphs, one page, under a minute of reading. Shorter than 200 and the letter looks like it has nothing to say; longer than 500 and the reader starts to skim — and skimmed letters get dropped. Hiring managers consistently report giving a letter under a minute; the right length buys that minute, and the content spends it well. The budget below spreads 400 words across a letter's blocks, so you can see at a glance which paragraph is eating more than its share.",
       "table": {
         "columns": [
           "Paragraph",
