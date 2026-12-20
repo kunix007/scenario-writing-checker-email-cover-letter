@@ -250,6 +250,17 @@
       "navLabel": "ATS checker",
       "lastModified": "2026-12-12",
       "canonical": "/cover-letter-checker-ats/"
+    },
+    {
+      "path": "/cover-letter-vs-job-description-match/",
+      "contentKey": "cover-letter-vs-job-description-match",
+      "role": "guide",
+      "title": "Cover Letter vs Job Description Match: Align & Check Free",
+      "description": "Learn what recruiters and ATS compare, the five things to mirror from the posting, and check your cover letter's job-description match free before you send.",
+      "index": true,
+      "navLabel": "Letter vs Job Match",
+      "lastModified": "2026-12-20",
+      "canonical": "/cover-letter-vs-job-description-match/"
     }
   ],
   "nav": [
@@ -276,6 +287,10 @@
     {
       "label": "How to Write",
       "href": "/how-to-write-a-cover-letter/"
+    },
+    {
+      "label": "Letter vs Job Match",
+      "href": "/cover-letter-vs-job-description-match/"
     },
     {
       "label": "Pricing",

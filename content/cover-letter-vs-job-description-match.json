@@ -1,0 +1,90 @@
+{
+  "title": "Cover Letter vs Job Description Match: Align & Check Free",
+  "description": "Learn what recruiters and ATS compare, the five things to mirror from the posting, and check your cover letter's job-description match free before you send.",
+  "h1": "Cover Letter vs Job Description Match: How to Align Your Letter with the Posting",
+  "heroText": "Your letter is never read on its own — it's read against the posting. Here's what recruiters and screening software actually compare, how to mirror it in five moves, and a free way to check the match before you hit send.",
+  "ctas": [
+    {
+      "label": "Check your match free",
+      "href": "/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "what-match-means",
+      "title": "What a 'match' actually means",
+      "body": "When a recruiter opens your application, the posting sits in the other window, and the comparison is fast and literal: does this letter sound like an answer to this job? Automated screening does the same comparison first, just with less patience. That's why the checker scores a dedicated job-description match dimension — it reads your letter against the posting and asks whether the two are talking about the same job. In practice, that comparison comes down to five things: the words the posting uses for the title, the requirements it lists first, the tools it names, the seniority it implies, and the language the company uses to describe itself. A letter that covers all five reads as written for this job. A letter that covers none reads as written for any job — which, to the reader, means no job."
+    },
+    {
+      "id": "five-things-to-mirror",
+      "title": "The five things to mirror from the posting",
+      "body": "Mirroring doesn't mean copying the posting back at the reader. It means letting the posting's own vocabulary appear naturally in the lines where you prove you can do the work. Here's what each one looks like in a real sentence.",
+      "items": [
+        {
+          "title": "Title words",
+          "body": "Use the posting's exact title, not your own paraphrase of it. If the posting says \"Customer Success Manager,\" a line like \"As a customer success manager, I would own exactly the renewal-risk work your posting describes\" lands squarely; \"client happiness lead\" scores nothing, because no reader or screener connects it back."
+        },
+        {
+          "title": "Top requirements",
+          "body": "Postings put their most important requirements first — mirror the top few, each with proof, not just a claim. \"Your posting leads with three years of accounts payable experience; I've run AP end to end for four, including the month-end close\" answers the posting's first question in the reader's own order."
+        },
+        {
+          "title": "Tools",
+          "body": "Name the tools exactly as the posting names them. \"A CRM\" is vague where \"Salesforce\" is a match: \"I managed a 400-account pipeline in Salesforce and built the dashboard my team still uses.\" If you've used a close equivalent, say that explicitly rather than hoping the reader infers it."
+        },
+        {
+          "title": "Seniority signals",
+          "body": "If the posting's verbs are \"lead,\" \"own,\" \"mentor,\" your letter's verbs should be too — and backed by a line that shows scope. \"I mentored two junior analysts and owned the weekly forecast the leadership team acted on\" matches a senior posting; \"I helped with reporting\" matches a junior one, even if you're applying upward."
+        },
+        {
+          "title": "Company language",
+          "body": "Mirror how the company describes itself, not how you'd describe any employer. A posting that talks about \"fast-moving startup environment\" wants \"I've shipped payroll changes in a two-week sprint cycle, not a two-quarter one\" — while a posting that leads with \"enterprise clients\" wants the story about presenting to a Fortune 500 procurement team."
+        }
+      ]
+    },
+    {
+      "id": "posting-triage",
+      "title": "The 5-minute posting triage",
+      "body": "You don't need to mine the posting for every noun it contains. One careful read, with a pen, finds the terms worth mirroring. Give it five minutes: read the posting top to bottom once and mark four things as you go — the exact job title, the first two or three requirement bullets (posting order is importance order), every named tool or system, and the verbs and phrases the company reaches for more than once. Those marked phrases are your match list. This is matching, not keyword stuffing: you're deciding which handful of the posting's terms are load-bearing, so each one can appear in your letter where it does real work — inside a sentence that proves something — rather than scattered through it as decoration."
+    },
+    {
+      "id": "mismatches",
+      "title": "What a mismatch looks like",
+      "body": "Most mismatched letters fail in one of three ways. Each one is easy to fix once you can see it, so here's each as a before and after.",
+      "items": [
+        {
+          "title": "The generic letter",
+          "body": "Before: \"I am a hard-working professional excited about this opportunity.\" This sentence could open any letter to any posting, so it argues for none of them. After: \"Your posting asks for an operations coordinator who can own vendor scheduling — that's been my actual job for the last three years.\" The posting's phrase, plus proof, in one line."
+        },
+        {
+          "title": "The wrong emphasis",
+          "body": "Before: the posting's first requirement is cutting fulfillment costs, but the letter spends two paragraphs on creative campaign ideas. The reader checks their top requirement against your letter and finds nothing. After: \"Fulfillment costs fell 18% in my first year because I renegotiated our two largest carrier contracts\" — your best evidence, rearranged to answer the posting's first question."
+        },
+        {
+          "title": "The missing must-have terms",
+          "body": "Before: the posting lists \"HIPAA compliance\" as a hard requirement; the letter says only \"healthcare experience.\" To a screener, an unmentioned requirement is an unmet one. After: \"I processed patient records daily under HIPAA and led our team's annual compliance refresher.\" The term appears, and appears where it's earned."
+        }
+      ]
+    },
+    {
+      "id": "check-before-sending",
+      "title": "Check the match before you send",
+      "body": "Once your draft mirrors the posting, verify it the way the reader will. Paste your letter and the job description into the free checker on the homepage: it returns a keyword-match score showing which of the posting's terms your letter actually uses and which it's missing, alongside the rest of its feedback. Fix what's flagged — usually it's a paraphrase where the posting's term belongs, or a top requirement you answered without naming — then re-check and watch the score rise. That fix-and-recheck loop takes a few minutes per application, and it's the difference between assuming your letter matches and knowing it does. If the letter itself is still taking shape, [how to write a cover letter](/how-to-write-a-cover-letter/) walks each paragraph, and the [ATS checker guide](/cover-letter-checker-ats/) covers what screening filters look for first."
+    }
+  ],
+  "faq": [
+    {
+      "question": "How much overlap with the job description is enough?",
+      "answer": "There's no percentage to hit. The test is coverage, not volume: every must-have from your triage — title, top requirements, named tools — should appear at least once in a line that proves something. If a term shows up in every paragraph instead, you've crossed from matching into padding, and readers notice."
+    },
+    {
+      "question": "Does keyword stuffing hurt?",
+      "answer": "Yes. Screens and recruiters both discount — and sometimes penalize — letters that repeat posting terms without evidence attached, and the checker's tone dimension flags that pattern the same way. Each important term earns its place exactly once, inside a sentence where you demonstrate it. A second mention adds nothing; a fifth reads as a form letter pretending not to be one."
+    },
+    {
+      "question": "Does the same matching apply to the application email?",
+      "answer": "Yes — the email body is read against the posting exactly the way the letter is, so the same five mirroring moves and the same triage apply. The free checker on the homepage checks application emails as well as letters, so you can run the same keyword-match check before you send either."
+    }
+  ]
+}

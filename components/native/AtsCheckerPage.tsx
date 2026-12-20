@@ -86,6 +86,15 @@ export function AtsCheckerPage({ content, config }: { content: PageContent; conf
           </section>
         ) : null}
         {sections.filter((s: PageSection) => s.id === "switch").map(renderSection)}
+        <section id="related" className="ss-section">
+          <div className="ss-container">
+            <p className="ss-body">
+              Keywords pass the screener; the match keeps the reader. The{" "}
+              <a href="/cover-letter-vs-job-description-match/">guide to aligning your letter with the job description</a>{" "}
+              shows which of the posting's terms belong in your letter, and how to check the match before you send.
+            </p>
+          </div>
+        </section>
         <section className="ss-closing field-band">
           <div className="ss-container ss-closing-inner">
             <h2>{content.ctas?.[0]?.label ?? t.checkReady}</h2>
