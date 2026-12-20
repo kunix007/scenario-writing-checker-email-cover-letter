@@ -71,7 +71,25 @@
     {
       "id": "switch",
       "title": "Now run the check",
-      "body": "The tool above is the site's [free cover letter checker](/) with the checks that matter to a screening filter in front: the job ad's keywords, the salutation and closing, length, and the filler phrases filters and humans both discount. If you want to see how the score is built, the [scoring methodology](/methodology/) documents every dimension, and [how to write a cover letter](/how-to-write-a-cover-letter/) walks the whole letter step by step. The check above runs free with no sign-in, and [cover letter checker pricing](/pricing/) shows what the Free plan covers and what the Pro plan adds if you check letters each week. And if what needs tightening is the letter’s match with the posting itself, [cover letter vs job description match](/cover-letter-vs-job-description-match/) shows how to align the two before you send."
+      "body": "The tool above is the site's [free cover letter checker](/) with the checks that matter to a screening filter in front: the job ad's keywords, the salutation and closing, length, and the filler phrases filters and humans both discount. The check above runs free with no sign-in.",
+      "items": [
+        {
+          "title": "How the score is built",
+          "body": "The [scoring methodology](/methodology/) documents every dimension the checker scores."
+        },
+        {
+          "title": "Write the whole letter",
+          "body": "[How to write a cover letter](/how-to-write-a-cover-letter/) walks the whole letter step by step."
+        },
+        {
+          "title": "What the plans cover",
+          "body": "[Cover letter checker pricing](/pricing/) shows what the Free plan covers and what the Pro plan adds if you check letters each week."
+        },
+        {
+          "title": "Tighten the match, not the prose",
+          "body": "If what needs tightening is the letter’s match with the posting itself, [cover letter vs job description match](/cover-letter-vs-job-description-match/) shows how to align the two before you send."
+        }
+      ]
     }
   ],
   "faq": [
