@@ -606,38 +606,49 @@ async function handlePayPlan(request, env) {
   } catch {
     plans = [];
   }
-  // The caller's own limits — the anonymous and free plans included — read
-  // from the same plans table, period keys and usage counts the checker
-  // enforces in /api/check, so pages never restate them from their own copy.
-  const allowance = await allowanceFor(env, user, order);
-  const scope = user ? "account" : "visitor";
-  const visit = user ? { scopeId: String(user.id), cookie: null } : await visitorScope(request);
-  let used = 0;
-  try {
-    const usedRow = await firstRow(
-      env,
-      `SELECT count FROM usage_counts WHERE scope = ? AND scope_id = ? AND period_key = ?`,
-      scope,
-      visit.scopeId,
-      allowance.periodKey,
-    );
-    used = usedRow?.count ?? 0;
-  } catch {
-    used = 0;
+  // Limits are personal (per-visitor usage counts, the caller's own tier and
+  // grants), so they are only computed behind verification: a signed-in
+  // session. A visitor with no verified session — cookie-free or merely
+  // carrying an unverified swc_vid — gets the public anonymous tier and its
+  // public allowance only, with no identity minted (no Set-Cookie) and no
+  // private usage read. /api/check still enforces the real per-visitor quota.
+  let limits;
+  if (user) {
+    const allowance = await allowanceFor(env, user, order);
+    let used = 0;
+    try {
+      const usedRow = await firstRow(
+        env,
+        `SELECT count FROM usage_counts WHERE scope = 'account' AND scope_id = ? AND period_key = ?`,
+        String(user.id),
+        allowance.periodKey,
+      );
+      used = usedRow?.count ?? 0;
+    } catch {
+      used = 0;
+    }
+    limits = {
+      tier: allowance.tier,
+      allowance: allowance.allowance,
+      period: allowance.periodKey.length === 7 ? "month" : "day",
+      used,
+      remaining: Math.max(0, allowance.allowance - used),
+    };
+  } else {
+    const allowance = await allowanceFor(env, null, null);
+    limits = {
+      tier: allowance.tier,
+      allowance: allowance.allowance,
+      period: allowance.periodKey.length === 7 ? "month" : "day",
+      used: 0,
+      remaining: allowance.allowance,
+    };
   }
-  const limits = {
-    tier: allowance.tier,
-    allowance: allowance.allowance,
-    period: allowance.periodKey.length === 7 ? "month" : "day",
-    used,
-    remaining: Math.max(0, allowance.allowance - used),
-  };
   // Whether the paid plans are actually sellable: payment keys bound and the
   // plans seeded. The pages' purchase controls gate on this field.
   return json(
     { ...meData, limits, plans, sales_live: paymentConnected(env) && plans.length > 0 },
     200,
-    visit.cookie ?? {},
   );
 }
 
