@@ -261,6 +261,17 @@
       "navLabel": "Letter vs Job Match",
       "lastModified": "2026-12-20",
       "canonical": "/cover-letter-vs-job-description-match/"
+    },
+    {
+      "path": "/how-long-should-a-cover-letter-be/",
+      "contentKey": "how-long-should-a-cover-letter-be",
+      "role": "guide",
+      "title": "How Long Should a Cover Letter Be? Words & Pages",
+      "description": "A cover letter should be one page and roughly 250–400 words. See where that comes from, how to cut or add words, and check your draft's length score free.",
+      "index": true,
+      "navLabel": "Cover Letter Length",
+      "lastModified": "2026-12-22",
+      "canonical": "/how-long-should-a-cover-letter-be/"
     }
   ],
   "nav": [
@@ -287,6 +298,10 @@
     {
       "label": "How to Write",
       "href": "/how-to-write-a-cover-letter/"
+    },
+    {
+      "label": "Cover Letter Length",
+      "href": "/how-long-should-a-cover-letter-be/"
     },
     {
       "label": "Letter vs Job Match",
@@ -1267,6 +1282,10 @@
         {
           "label": "How to write a cover letter",
           "href": "/how-to-write-a-cover-letter/"
+        },
+        {
+          "label": "How long a cover letter should be",
+          "href": "/how-long-should-a-cover-letter-be/"
         },
         {
           "label": "Pricing",

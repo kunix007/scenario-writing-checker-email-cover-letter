@@ -112,6 +112,7 @@
 /* Several body paragraphs (BodyText): keep the same measure, space the paragraphs */
 .ss-body-multi p { margin-bottom: 16px; }
 .ss-body-multi p:last-child { margin-bottom: 0; }
+.ss-body ol { margin: 0; padding-left: 20px; display: grid; gap: 6px; }
 /* Hidden jump anchors (e.g. #report) at the top of their section; the sticky
    header never covers a target */
 .ss-anchor { display: block; height: 0; overflow: hidden; }
@@ -175,11 +176,11 @@
 .site-nav {
   display: flex;
   align-items: center;
-  gap: 4px;
+  gap: 2px;
   margin-left: auto;
 }
 .site-nav a {
-  padding: 10px 14px;
+  padding: 10px 8px;
   border-radius: 8px;
   text-decoration: none;
   color: var(--text-muted);
