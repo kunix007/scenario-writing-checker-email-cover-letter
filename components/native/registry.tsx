@@ -18,6 +18,7 @@ import HowToWriteCoverLetterPage from "./HowToWriteCoverLetterPage";
 import HowLongShouldCoverLetterBePage from "./HowLongShouldCoverLetterBePage";
 import AtsCheckerPage from "./AtsCheckerPage";
 import CoverLetterVsJobMatchPage from "./CoverLetterVsJobMatchPage";
+import CoverLetterTemplatesPage from "./CoverLetterTemplatesPage";
 
 // AUTO-COMPOSED by the per-route native authoring pass — entries are
 // merged per route from each accepted patch; hand edits are overwritten.
@@ -40,6 +41,7 @@ export const nativeRoutes: Record<string, ComponentType<NativeRouteProps>> = {
   "/how-long-should-a-cover-letter-be/": HowLongShouldCoverLetterBePage,
   "/cover-letter-checker-ats/": AtsCheckerPage,
   "/cover-letter-vs-job-description-match/": CoverLetterVsJobMatchPage,
+  "/cover-letter-templates/": CoverLetterTemplatesPage,
   "/pricing/": PricingPage,
   "/privacy/": PrivacyPage,
   "/refunds/": RefundsPage,

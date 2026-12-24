@@ -147,6 +147,24 @@
   text-underline-offset: 3px;
 }
 .template-cta a:hover { color: var(--accent-line); }
+/* The templates page's per-card copy control: a quiet outlined button that
+   sits beside the letter it copies (48px tall via .btn — a 44px+ target). */
+.copy-template-btn {
+  margin: 0 0 12px;
+  background: var(--surface);
+  border-color: var(--accent-line);
+  color: var(--accent-line);
+  font-size: 0.9rem;
+  padding: 0 18px;
+}
+.copy-template-btn:hover { background: var(--accent-soft); }
+/* The annotation under each template letter: smaller, set off by a hairline
+   so it never reads as part of the letter. */
+.template-note {
+  font-size: 0.9rem;
+  border-top: 1px solid var(--line);
+  padding-top: 12px;
+}
 
 /* ---------- Header ---------- */
 
