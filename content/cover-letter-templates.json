@@ -1,0 +1,58 @@
+{
+  "title": "Cover Letter Templates to Copy and Adapt (Annotated)",
+  "description": "Copyable cover letter templates for common situations, each annotated with what to keep and what to tailor, plus honest advice on when a template helps your ATS odds.",
+  "h1": "Cover Letter Templates You Can Copy and Adapt",
+  "heroText": "Four templates for the situations that stall most letters — no experience, career change, referral, follow-up. Each one is annotated inline: the parts that stay fixed, and the bracketed lines you must replace with the job posting's own words before sending.",
+  "ctas": [
+    {
+      "label": "Check your adapted letter",
+      "href": "/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "templates",
+      "title": "The templates, by situation",
+      "body": "Pick the situation you're in, copy the template, and adapt it in one pass. Every template marks two kinds of lines. The fixed parts — the salutation, the paragraph structure, the explicit ask, the sign-off — stay as they are; that's the structure the template is giving you. Every [bracketed placeholder] is a line you must replace with wording from the actual job posting and your own facts. A bracket left in, or filled with anything other than this posting's language, is the single fastest way to make a letter read as a form letter.",
+      "items": [
+        {
+          "title": "No experience yet",
+          "body": "Dear [contact name — \"Dear Hiring Manager\" if you can't find one],\n\nYour posting for [job title] asks for [a specific requirement, in the posting's own words]. I haven't held that title yet, but [your coursework, project, or volunteer role] asked for the same thing: [one concrete result or responsibility, one sentence].\n\n[Optional second proof — cut this paragraph if you don't have one.]\n\nI'd like to bring that to [company name]'s [team or function named in the posting]. Could we talk about the role? I'm reachable at [email] and [phone].\n\nSincerely,\n[Your name]\n\nKeep as written: the salutation format, the requirement-then-proof-then-ask structure, the closing question, the sign-off. Replace before sending: every bracket — above all the requirement line, which must come from this posting, and the proof, which must be something you actually did. Notice the template never apologizes for inexperience; it answers the posting's requirement directly with the closest thing you have."
+        },
+        {
+          "title": "Career change",
+          "body": "Dear [contact name],\n\nYour posting for [job title] calls for [the key requirement, in the posting's words]. I've spent [number] years in [your previous field], most recently [one achievement with a result]. The overlap is direct: [one sentence naming the skill or responsibility the two share, phrased the way the posting phrases it].\n\nWhat I'd add from [your previous field] is [one specific thing the posting suggests this role needs — a process, a client type, a tool].\n\nCould we talk about the role? I'm at [email] and [phone].\n\nSincerely,\n[Your name]\n\nKeep as written: the salutation, the overlap paragraph — old field to posting requirement in one bridge sentence — the explicit ask, the sign-off. Replace before sending: the requirement and the shared skill, both of which must echo the job description's own wording, and the achievement, which must be yours and must carry a result. The template makes you argue the overlap; don't soften it back into \"transferable skills\" filler."
+        },
+        {
+          "title": "Referral",
+          "body": "Dear [contact name],\n\n[Referrer's full name], who [their role — e.g. works on your data team], suggested I apply for [job title]. Having read the posting, I think they're right: it asks for [the key requirement, in the posting's words], and [one sentence of your most relevant proof, with a result].\n\nThat proof came from [where — a job, a project], and it maps to [a responsibility from the posting] as your description frames it.\n\nCould we talk? I'm at [email] and [phone].\n\nSincerely,\n[Your name]\n\nKeep as written: the salutation, the referral-first opening, the structure, the ask, the sign-off. Replace before sending: the referral, which must be real and named with the person's ok — an invented one backfires the moment anyone checks — plus the requirement and the proof, which still have to come from the posting and your record. The referral buys the read; the posting-matched proof earns the interview."
+        },
+        {
+          "title": "Follow-up after applying",
+          "body": "Subject: Following up on [job title] application\n\nDear [contact name],\n\nI applied for [job title] on [date] and wanted to follow up directly. Since applying, [one thing that strengthens your case — a result shipped, a project finished, a relevant conversation].\n\nThe posting's emphasis on [the key requirement] is what drew me to the role, and it's where [one line of proof] fits.\n\nIf anything else would be useful, I'm glad to send it. Either way, thank you for considering the application.\n\nSincerely,\n[Your name]\n\nKeep as written: the subject-line format, the since-applying paragraph, the no-pressure close, the sign-off. Replace before sending: the strengthening detail, which must have actually happened, and the requirement echo, which must come from the posting — not from \"this exciting opportunity\". Keep the whole thing to a few short sentences; a follow-up that runs longer than the original letter undoes itself."
+        }
+      ]
+    },
+    {
+      "id": "when-it-helps",
+      "title": "When a template helps, and when it hurts",
+      "body": "A template does exactly one thing well: it hands you structure. Where the salutation goes, what each paragraph must cover, how the ask is phrased, where the letter ends — so your effort goes to the part only you can write. That part is the posting-specific wording. Keyword match with a job description is earned by echoing the posting's own words for skills and responsibilities in your proof sentences, and no template can do that for you, because no template has read the posting. Copied boilerplate that ignores the job description reads generic to a human skimming a stack of letters, and it scores just as poorly with ATS screening for the same reason: nothing in it matches. So use the templates here the way they're built — keep the skeleton, and write every sentence that carries a requirement or a proof against the actual posting in front of you. A template that saves you from structuring but not from adapting is doing its whole job."
+    },
+    {
+      "id": "template-or-example",
+      "title": "A template is not an example",
+      "body": "These pages are fill-in structures for a situation: brackets you complete against a posting. A worked example is the opposite — a finished letter for a specific job, weak lines included, annotated line by line. If you'd rather start from a finished draft and edit it toward your own role, the annotated cover letter examples live at [/cover-letter-examples/](/cover-letter-examples/). If what you want is not a structure but the rules themselves — what each part of a letter must do and why — [/how-to-write-a-cover-letter/](/how-to-write-a-cover-letter/) walks through them. Templates, examples, and rules are three different tools; pick the one that matches where your draft actually is."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Do I need an account to run the check?",
+      "answer": "No. The check on the homepage runs without signing up. An account comes in when you want your past checks saved and a monthly allowance for full checks — useful across a job season, but not required to check one adapted letter."
+    },
+    {
+      "question": "Should the letter go in as an attachment or pasted into the email?",
+      "answer": "Follow whatever the posting says; if it says nothing, the usual form is a short email with the letter attached. The follow-up template above is the exception — it is sent as the email itself. If you're told to paste the letter into a form field, the same adapted text works as-is. The checker treats cover letters and job-search emails the same way, so you can check either before it goes out."
+    }
+  ]
+}

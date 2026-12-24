@@ -272,6 +272,17 @@
       "navLabel": "Cover Letter Length",
       "lastModified": "2026-12-22",
       "canonical": "/how-long-should-a-cover-letter-be/"
+    },
+    {
+      "path": "/cover-letter-templates/",
+      "contentKey": "cover-letter-templates",
+      "role": "directory",
+      "title": "Cover Letter Templates to Copy and Adapt (Annotated)",
+      "description": "Copyable cover letter templates for common situations, each annotated with what to keep and what to tailor, plus honest advice on when a template helps your ATS odds.",
+      "index": true,
+      "navLabel": "Templates",
+      "lastModified": "2026-12-24",
+      "canonical": "/cover-letter-templates/"
     }
   ],
   "nav": [
@@ -294,6 +305,10 @@
     {
       "label": "Examples",
       "href": "/cover-letter-examples/"
+    },
+    {
+      "label": "Templates",
+      "href": "/cover-letter-templates/"
     },
     {
       "label": "How to Write",
@@ -1278,6 +1293,10 @@
         {
           "label": "Cover letter examples",
           "href": "/cover-letter-examples/"
+        },
+        {
+          "label": "Cover letter templates",
+          "href": "/cover-letter-templates/"
         },
         {
           "label": "How to write a cover letter",
