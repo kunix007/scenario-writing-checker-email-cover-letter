@@ -3,8 +3,14 @@
 // owns <html>/<head>, but Next 16 hoists imported stylesheets into the
 // rendered head via React's stylesheet precedence, so the link lands beside
 // the site's recipe sheet.
+//
+// The design's faces (Literata headings, Hanken Grotesk body) load through
+// config.fontLinks — the Google Fonts stylesheets the plan's own config
+// declares, which PageRenderer renders into <head>. next/font is not used
+// here: its variable class has no element to sit on (the layout is a pure
+// passthrough), and hoisted preload links against PageRenderer's custom
+// document caused a hydration mismatch (React #418) in the production build.
 import "./globals.css";
-import AnalyticsTags from "@/components/site/AnalyticsTags";
 
 export const metadata = {
   title: "Shipsite Generated Site",
@@ -12,10 +18,9 @@ export const metadata = {
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
-  return (
-    <>
-      {children}
-      <AnalyticsTags />
-    </>
-  );
+  // PageRenderer (app/page.tsx) owns the document — it renders <html>/<head>
+  // itself. The layout is a pure passthrough: any element rendered here
+  // becomes a child of <html>, which is invalid HTML and a hydration
+  // mismatch (React #418) that blanks the page on load.
+  return <>{children}</>;
 }

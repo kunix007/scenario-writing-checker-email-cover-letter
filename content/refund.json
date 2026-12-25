@@ -1,31 +1,25 @@
 {
-  "title": "Refund Policy",
-  "description": "The site's refund and cancellation policy lives on the refunds page, with the request steps and the response time.",
-  "h1": "Refund policy",
-  "heroText": "The refund and cancellation policy is kept on one page so every promise has one home: cancellation terms, when a refund is due, and how to request one.",
-  "ctas": [
-    {
-      "label": "Read the refund policy",
-      "href": "/refunds/",
-      "primary": true
-    }
-  ],
+  "title": "Refund Policy — Scenario Writing Checker Email Cover Letter",
+  "description": "Refund Policy for Scenario Writing Checker Email Cover Letter: data practices, commitments, and how to reach the operator.",
+  "h1": "Refund Policy",
+  "heroText": "This page states the refund policy for Scenario Writing Checker Email Cover Letter. Practices change only after this page is updated.",
+  "ctas": [],
   "sections": [
     {
-      "id": "policy-home",
-      "title": "Where the policy lives",
-      "body": "The refunds page carries the full policy: what cancelling does to your allowance, the 14-day first-purchase refund, and how billing errors are handled. This short page exists so older links to /refund/ still land somewhere true."
+      "id": "refund",
+      "title": "Refund",
+      "body": "Payments are taken by a hosted payment provider; this site never sees or stores your card details. Prices and any tax that applies are shown at checkout. A subscription is billed in advance for the period you choose and renews until you cancel. You can cancel at any time from your account: no further charge is made, and what you paid for stays available until the end of the period already paid. Refunds: within 14 days of a charge, if you have not used the paid allowance that charge covers, ask through the site's contact options for a full refund. A period or allowance already used is not refunded, except where the law requires it. If a fault of ours keeps a paid feature from working, ask for a refund in proportion. Nothing here limits the rights you have under the consumer law of where you live."
     },
     {
-      "id": "quick-request",
-      "title": "Need money back now?",
-      "body": "Go straight to the request steps on the refunds page, or write through the contact form with the email you paid with and the charge date."
+      "id": "non-affiliation",
+      "title": "Non-Affiliation",
+      "body": "This site is an independent, unofficial reference and is not affiliated with, sponsored by, or endorsed by any product or trademark holder it describes. All trademarks belong to their respective owners."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
     "@type": "WebPage",
-    "name": "Refund policy",
-    "url": "https://letterfit.net/refund/"
+    "name": "Refund Policy",
+    "dateModified": "2026-12-25"
   }
 }

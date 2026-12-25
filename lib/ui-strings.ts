@@ -1,113 +1,159 @@
-// The words the site's own code writes, in every language the site serves.
-//
-// Page copy lives in content/*.json. Everything else a visitor reads comes
-// from here: a tool's labels, buttons, placeholders, progress and result
-// states, error messages and their fixes, aria-labels, the header's and the
-// footer's own words. A component never writes a sentence inline.
-//
-// How a page uses it: the page (a server component) knows its language
-// (the resolved locale's code, or siteConfig.language) and passes
-// `uiStringsFor(language)` to its "use client" tool as a prop; the tool
-// renders `t.someKey`. This module imports nothing, so a client component
-// that does import it ships only these strings, never lib/site-config.json.
-// A new language is then a data change: add its entry below and its pages
-// under /{code}/, and no component changes.
+export type UiStrings = Record<string, string>;
 
-/** Every string the site's code uses, in the primary language. */
-const primary = {
+const en = {
+  toolName: "Cover letter checker",
+  checkFree: "Check my letter",
+  recheck: "Check again",
+  checking: "Reading your letter…",
+  upload: "Choose a file",
+  orPaste: "Or paste your letter below",
+  orPasteBelow: "Paste the letter you plan to send.",
+  dropHint: "Plain text works best. Nothing is uploaded.",
+  draftPlaceholder: "Paste the letter or email you are about to send",
+  pasteLabel: "Your cover letter or application email",
+  jobPlaceholder: "Paste the job ad",
+  jobLabel: "The job description",
+  jobHint: "Paste the complete advertisement so keyword matching has the same evidence you have.",
+  draftRequired: "Paste your letter to check it",
+  jobRequired: "Add the job description to check this letter.",
+  bothRequired: "Add your letter and the job description to run the check.",
+  sample: "Load a real short-letter example",
+  sampleStrong: "Load the stronger revised example",
+  sampleNote: "Sample: a support specialist application and its target job. Loading it never runs the check for you.",
+  undoSample: "Undo sample",
+  clear: "Clear both fields",
+  clearConfirm: "Clear your letter and job description? You can undo this until you edit again.",
+  restored: "Your previous text is back in the fields.",
+  cleared: "Both fields are clear.",
+  editedAfterResult: "Your text changed. Check again to update this report.",
+  ready: "Ready to check. Both documents stay in this browser.",
+  emptyHint: "Paste both documents. Your words never leave this browser for the free check.",
+  progressTitle: "Reading the letter against the job",
+  progressHint: "Checking structure, evidence, language, keywords and length.",
+  resultError: "The check could not run. Your text is still here; fix the fields above and try again.",
+  errorRequired: "Both a letter and a target job description are required. No score was produced.",
+  yourScore: "Your score",
+  before: "before",
+  after: "after",
+  improved: "Score change",
+  sameScore: "No score change",
+  reportTitle: "The margin report",
+  reportIntro: "Five checks show what is working and what to revise before you send.",
+  markHeading: "Check",
+  scoreHeading: "Score",
+  keywordMatch: "Keyword match",
+  evidence: "Specific evidence",
+  structure: "Structure",
+  language: "Professional language",
+  length: "Length",
+  words: "words",
+  readTime: "Reading time",
+  sec: "sec",
+  chars: "characters",
+  matched: "Matched job terms",
+  missing: "Job terms still missing",
+  noKeywords: "No distinctive job terms were found. Check that the job description is complete.",
+  checksPass: "What already works",
+  checksFix: "Worth revising",
+  findingsTitle: "Marked lines in your letter",
+  noFixes: "No critical issues found in this check. Read the letter aloud for a final human review.",
+  noPasses: "Start with the marked lines, then check the revised letter again.",
+  scoreNote: "This is rule-based writing guidance, not an employer decision or an ATS guarantee.",
+  limit: "The free check runs on this device, free and without sign-up.",
+  limitTitle: "Your free check is complete",
+  limitBody: "The free report stays available. Paid rewriting is separate and never changes this score automatically.",
+  offerTitle: "Want help turning these notes into a revision?",
+  offerTerms: "Paid rewriting is optional. Your free report remains available without an account.",
+  offerWorkaround: "Or edit the marked lines yourself and run another free check.",
+  upgrade: "See rewriting options",
+  dismiss: "Not now",
+  checkingBackend: "Checking service availability…",
+  backendUnknown: "Rewriting availability has not been checked.",
+  backendOffline: "Paid rewriting is unavailable right now. Your free check still works.",
+  backendRewrite: "Paid rewriting service",
+  backendUnavailable: "Paid rewriting could not be reached. Your free result is safe to use.",
+  limitFree: "Free check",
+  limitPaid: "Paid rewriting",
+  limitUnlimited: "Free checks, no sign-up",
+  headerOpen: "Open navigation",
   headerMenu: "Menu",
-  headerClose: "Close menu",
-
-  toolLetterLabel: "Your cover letter or application email",
-  toolLetterPlaceholder: "Dear Hiring Manager, …",
-  toolJobLabel: "The job description you're applying to",
-  toolJobPlaceholder: "Paste the full job posting here…",
-  checkReady: "Check my cover letter",
-  checkNotReady: "Paste your cover letter to check it",
-  checkWorking: "Checking your letter…",
-  progressReading: "Reading your letter",
-  progressComparing: "Comparing it with the job description",
-  progressScoring: "Scoring each dimension",
-
-  errorEmptyLetter: "Paste your cover letter first — the checker needs the draft you want reviewed.",
-  errorEmptyJob: "Paste the job description — the checker needs it to match your letter.",
-  errorTooLong: "The letter and job description together are limited to {limit} characters. Trim them and check again.",
-  errorQuota: "You've used the free checks on this plan. The full AI check needs Pro.",
-  errorNotConnected: "The full AI check isn't connected yet — the site's scoring service is missing its API key. Please try again later.",
-  errorNetwork: "The check couldn't be completed just now. Try again in a moment.",
-
-  fullTitle: "Full check result",
-  scoreLabel: "Score",
-  summaryTitle: "In short",
-  dimensionHeader: "What the check looked at",
-  keywordsHeader: "Keywords from the posting",
-  beforeAfter: "Re-check: {before} → {after}, {delta}",
-  scoreBefore: "Before",
-  scoreAfter: "After",
-  exportReportLink: "Download this report as a text file",
-
-  limitTitle: "You've used your free full checks",
-  limitUnit: "full checks",
-  limitWorkaround: "Your free checks reset at the start of each month — Pro lifts the monthly limit.",
-  limitFreeLabel: "Free plan",
-  limitPaidLabel: "Pro",
-
-  offerResultTitle: "Want the full AI review on this letter?",
-  offerBulletFullReview: "Every check runs the full AI review against your target job",
-  offerBulletChecks: "120 full checks a month",
-  offerBulletRecheck: "Re-check the same letter and watch your score move",
-  trustLead: "Cancel anytime · ",
-  trustRefundLead: "refunds follow our ",
-  trustRefundPolicy: "refunds policy",
-
-  waitTitle: "The check takes a few seconds — Pro's full review is worth the short wait",
-  waitFreeLabel: "Free check",
-  waitPaidLabel: "Pro full review",
-
-  contactEmailLabel: "Your email, for the reply",
-  contactMessageLabel: "Your message",
-  contactSend: "Send message",
-  contactSending: "Sending…",
-  contactStored: "Thanks — your message was stored. We'll reply to {email}.",
-  contactError: "The message could not be stored just now. Please try again.",
-
-  footerTop: "Back to top",
-  footerAttribution: "Made with ShipSite.ai",
+  headerClose: "Close navigation",
   lastUpdated: "Last updated",
+  footerAttribution: "Independent writing tools for job seekers.",
+  footerTop: "Back to top",
+  statusChecking: "Checking…",
+  statusDone: "Report ready",
+  statusError: "Needs your attention",
+  severityCritical: "Revise",
+  severityWarn: "Improve",
+  severityPass: "Works",
+  inputWords: "Letter length",
+  jobWords: "Job length",
+  keywordEmpty: "No matched terms yet",
+  keywordAll: "All distinctive terms we detected are represented.",
+  resultRegion: "Cover letter check result",
+  sampleRegion: "Original sample input",
+  sampleOriginal: "Sample letter and job description",
+  sampleOutput: "Matching sample report",
+  download: "Copy report",
+  copied: "Report copied",
+  copyFailed: "Copy failed. Select the report text and copy it manually.",
+  downloadReport: "Download report (.txt)",
+  sampleLoaded: "Sample loaded. Edit it or run the check.",
+  sampleOrigin: "Sample draft and job description",
+  resultStale: "This report belongs to your previous text. Check again to update it.",
+  scoreOutOf: "out of 100",
+  offerRewriteFirst: "150 cloud rewrites a month",
+  offerRewriteSecond: "The free check stays free, on your device, no sign-up",
+  offerRewriteThird: "Your report and draft stay available here",
+  notNow: "Not now",
+  paidUnavailable: "Paid rewriting is not available right now. Your free check and download still work.",
+  billingLabel: "Billing period",
+  billingMonthly: "Monthly",
+  billingYearly: "Yearly",
+  priceIntro: "for your first month — new customers only",
+  priceThen: "then {price}/mo",
+  priceBilledYearly: "billed {price} yearly",
+  priceSave: "save {percent}",
+  renewsMonthly: "renews monthly, cancel anytime",
+  renewsThen: "Renews at {price}/mo. Cancel anytime.",
+  badgeIntro: "$4 first month",
+  manageNote: "Paid plans are managed from your account after purchase; the refunds page has the cancellation and refund terms.",
+  tableChecked: "Checked {date}",
+  ctaGetPlan: "Get {plan}",
+  rewriteTitle: "Rewrite the marked lines with AI",
+  rewriteIntro:
+    "One pass rewrites the lines the report marked. You accept each line yourself — nothing in your letter changes until you do.",
+  rewriteButton: "Rewrite {count} marked lines",
+  rewriteButtonBare: "Rewrite marked lines",
+  rewriteWorking: "Rewriting your lines…",
+  rewriteCancel: "Cancel rewrite",
+  rewriteCancelled: "Rewrite cancelled. Your rewrite count updates from your account.",
+  rewriteNone: "No specific lines were marked for rewriting — edit from the report above, then check again.",
+  rewriteUpgrade: "Line rewrites are part of the paid plans. Get Rewrite below — $4 for your first month.",
+  rewriteDisconnected:
+    "Cloud rewriting isn't connected on this site yet. Nothing was counted — the report above still works, and you can edit the marked lines yourself.",
+  rewriteFailed: "The rewrite didn't come back. Your letter and report are untouched — try again in a moment.",
+  rewriteBefore: "Your line",
+  rewriteAfter: "Rewritten",
+  acceptLine: "Accept",
+  keepLine: "Keep mine",
+  acceptAll: "Accept and re-check",
+  discardAll: "Discard rewrites",
+  rewritesReady: "{count} rewritten lines are back. Accept what you like, then re-check to see your score move.",
+  rewriteRowAccepted: "Applied to your letter. Re-check to update the score.",
+  rewriteRowKept: "Kept your line.",
+  rewriteReset: "{used} of {limit} rewrites used this month — they reset on {reset}.",
+  limitPlanLabel: "Your plan",
+  limitProLabel: "Pro",
+} as const;
 
-  proComingSoon: "Pro sign-up opens soon — purchases aren't live on the site yet.",
-  ctaComingSoon: "Pro opens soon",
-  priceCompareHeading: "Free and Pro, side by side",
-} satisfies Record<string, string>;
+export type UiStringKey = keyof typeof en;
 
-export type UiStringKey = keyof typeof primary;
-export type UiStrings = Record<UiStringKey, string>;
-
-/** Each secondary language, keyed by its locale code ("es", "pt"). Written
- * for that market, not translated word for word: its examples, units and
- * genres are the ones its visitors know. A key left out shows the primary
- * text, which QA reports on that locale's pages. */
-const translations: Record<string, Partial<UiStrings>> = {
-};
-
-/** The strings of one language, the primary text filling any key it lacks. */
-export function uiStringsFor(language: string): UiStrings {
-  const code = (language || "").trim().toLowerCase();
-  const own = translations[code] ?? translations[code.split("-")[0]] ?? {};
-  return { ...primary, ...own } as UiStrings;
-}
-
-/** Fill "{name}" slots: formatMessage(t.toolErrorTooLarge, { limit: "50 MB" }). */
 export function formatMessage(template: string, values: Record<string, string | number>): string {
-  return template.replace(/\{(\w+)\}/g, (slot, name: string) => (name in values ? String(values[name]) : slot));
+  return template.replace(/\{(\w+)\}/g, (match, key: string) => key in values ? String(values[key]) : match);
 }
 
-/** A number as this language writes it (1,234.5 or 1.234,5). */
-export function formatNumber(value: number, language: string, options?: Intl.NumberFormatOptions): string {
-  return new Intl.NumberFormat(language || "en", options).format(value);
-}
-
-/** A price in its own currency, as this language writes it (R$ 29,90, 9,99 €). */
-export function formatPrice(amount: number, currency: string, language: string): string {
-  return new Intl.NumberFormat(language || "en", { style: "currency", currency }).format(amount);
+export function uiStringsFor(_language?: string): UiStrings {
+  return { ...en };
 }

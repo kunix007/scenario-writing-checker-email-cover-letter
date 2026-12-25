@@ -19,7 +19,7 @@
   --color-accent-soft: var(--accent-soft);
   --color-accent-line: var(--accent-line);
   --color-secondary: var(--secondary);
-  --color-secondary-ink: var(--secondary-ink);
+  --color-on-secondary: var(--on-secondary);
   --color-secondary-soft: var(--secondary-soft);
   --color-secondary-line: var(--secondary-line);
   --color-ok: var(--ok);
@@ -51,22 +51,22 @@
 /* ---------- Tokens the recipe leaves open, and the site's layout ---------- */
 
 :root {
-  --surface-alt: #f7faf8;
-  --text-muted: #44584d;
-  --line: #d6e2db;
-  --on-accent: #ffffff;
-  --accent-soft: #e2efe8;
-  --accent-line: #0a5840;
-  --secondary-ink: #3d2c07;
-  --secondary-soft: #f7e7c4;
-  --secondary-line: #d9a63e;
-  --ok: #1d7a3e;
-  --ok-soft: #e1f1e5;
-  --warn: #7d5d17;
-  --warn-soft: #f6ecd4;
-  --bad: #a03d26;
-  --bad-soft: #f7e5df;
-  --radius: 14px;
+  --surface-alt: #241318;
+  --text-muted: #d9c5a2;
+  --line: #E7C9A0;
+  --on-accent: #35191F;
+  --accent-soft: #452b31;
+  --accent-line: #E7C9A0;
+  --on-secondary: #3f1b20;
+  --secondary-soft: #ecd7b0;
+  --secondary-line: #b98d4f;
+  --ok: #8ccfa5;
+  --ok-soft: #1e3328;
+  --warn: #e3b562;
+  --warn-soft: #3a2e1b;
+  --bad: #e58a7a;
+  --bad-soft: #3e2320;
+  --radius: 10px;
   --type-display: clamp(2.4rem, 4.5vw, 3.6rem);
   --type-title: clamp(1.8rem, 3vw, 2.4rem);
   --type-heading: 1.35rem;
@@ -75,6 +75,17 @@
   --space-group: 40px;
   --space-section: 88px;
   --header-h: 64px;
+}
+
+/* ---------- Type: Literata headings, Hanken Grotesk body ---------- */
+/* The fonts self-host through next/font (app/layout.tsx), which exposes the
+   two variables this rule consumes. */
+
+body {
+  font-family: "Hanken Grotesk", system-ui, -apple-system, sans-serif;
+}
+body h1, body h2, body h3, body h4 {
+  font-family: Literata, Georgia, "Times New Roman", serif;
 }
 
 /* ---------- Shell ---------- */
@@ -173,7 +184,6 @@
   top: 0;
   z-index: 30;
   background: var(--surface);
-  border-bottom: 1px solid var(--line);
 }
 .site-header-inner {
   display: flex;
@@ -218,7 +228,7 @@
   font: inherit;
   cursor: pointer;
 }
-.site-menu { background: var(--surface); border-bottom: 1px solid var(--line); }
+.site-menu { background: var(--surface); }
 .site-menu-inner {
   display: grid;
   gap: 4px;
@@ -235,6 +245,8 @@
   .site-nav { display: none; }
   .site-menu-btn { display: inline-flex; }
   .site-header-inner { justify-content: space-between; }
+  .site-brand { min-width: 0; }
+  .site-brand-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 }
 
 /* ---------- Footer ---------- */
@@ -242,7 +254,6 @@
 .site-footer {
   margin-top: var(--space-section);
   background: var(--surface);
-  border-top: 1px solid var(--line);
   padding-top: var(--space-group);
 }
 .site-footer-inner {
@@ -291,30 +302,88 @@
   align-items: start;
 }
 .hero-head { grid-area: head; }
-.hero-head h1 { color: #f2f7f4; margin: 0 0 16px; }
+.hero-head h1 { color: var(--text); margin: 0 0 16px; }
 .hero-lede {
   grid-area: lede;
-  color: #cfe0d7;
+  color: var(--text-muted);
   font-size: var(--type-lead);
   margin: 0;
   max-width: var(--ss-measure);
 }
 .hero-tool { grid-area: tool; }
-.hero-aside-link { margin: 16px 0 0; color: #cfe0d7; }
-.hero-aside-link a { color: #fff; }
+.hero-aside-link { margin: 16px 0 0; color: var(--text-muted); }
+.hero-aside-link a { color: var(--accent); }
 @media (max-width: 980px) {
   .hero { padding-top: var(--space-related); }
 }
 
+/* ---------- Controls (base) ---------- */
+
+/* One control family for the whole site: bone fill carries the primary on the
+   madder ground and inside the bone sheet alike; outline is the quiet action.
+   Hover keeps the fill and deepens it; pressed deepens further. */
+.btn {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px 20px;
+  min-height: 48px;
+  border-radius: var(--radius-control);
+  border: 1.5px solid transparent;
+  font: inherit;
+  font-weight: 700;
+  line-height: 1.25;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 120ms ease, color 120ms ease, border-color 120ms ease;
+}
+.btn-primary {
+  background: var(--accent);
+  color: var(--on-accent);
+  border-color: var(--on-accent);
+}
+.btn-primary:hover { background: #eedcba; }
+.btn-primary:active { background: #e4cf9f; }
+.btn-outline {
+  background: transparent;
+  color: var(--text);
+  border-color: var(--line);
+}
+.btn-outline:hover { background: var(--accent-soft); }
+.btn-outline:active { background: #4d2f36; }
+.textarea {
+  width: 100%;
+  box-sizing: border-box;
+  background: #fdfaf1;
+  color: #35191f;
+  border: 1.5px solid var(--line);
+  border-radius: var(--radius-control);
+  padding: 12px 14px;
+  font: inherit;
+  line-height: 1.5;
+  resize: vertical;
+}
+.textarea::placeholder { color: #8a7154; opacity: 1; }
+.tool-card :is(a, button):focus-visible,
+.textarea:focus-visible { outline: 2px solid #35191f; outline-offset: 2px; }
+
 /* ---------- Tool ---------- */
 
+/* The tool is the manuscript sheet: a bone page laid on the madder ground,
+   dark manuscript ink on it, findings set off as dark wells in the margin.
+   Scoped to the sheet: secondary text and ruling lines go dark-tan ink, so
+   hints, table lines and field edges keep their contrast on the light page. */
 .tool-card {
-  background: var(--surface);
-  color: var(--text);
+  background: var(--accent);
+  color: var(--on-accent);
   border-radius: var(--radius);
   padding: var(--space-group);
-  box-shadow: 0 10px 28px rgba(6, 34, 25, 0.22);
+  --text-muted: #7a5f3d;
+  --line: #8a6d45;
 }
+.tool-card .chip { color: var(--text); }
 .tool-card h2 { font-size: 1.3rem; margin: 0 0 var(--space-related); }
 .tool-field { display: block; margin-bottom: var(--space-related); }
 .tool-field > span {
@@ -325,17 +394,17 @@
   margin-bottom: 8px;
 }
 .tool-hint { font-weight: 400; color: var(--text-muted); font-size: 0.9rem; }
-.tool-primary { width: 100%; min-height: 56px; font-size: 1.1rem; }
+.tool-primary { width: 100%; min-height: 56px; font-size: 1.1rem; border: 1.5px solid var(--on-accent); }
 /* Not ready yet: outlined, not the accent fill — the solid accent belongs to
    the ready primary only, and aria-disabled in the markup names the state. */
 .tool-primary.btn-not-ready {
-  background: var(--accent-soft);
-  border-color: var(--accent-line);
-  color: var(--accent-line);
+  background: #efe3c3;
+  border-color: #b49a6d;
+  color: #8a7148;
   cursor: not-allowed;
 }
 .tool-primary.btn-not-ready:hover,
-.tool-primary.btn-not-ready:active { background: var(--accent-soft); }
+.tool-primary.btn-not-ready:active { background: #efe3c3; }
 .tool-sample { margin: 0 0 var(--space-related); font-size: 0.95rem; color: var(--text-muted); }
 .tool-sample > .btn { min-height: 44px; vertical-align: middle; margin-right: 4px; }
 .tool-status { margin: var(--space-related) 0 0; }
@@ -494,12 +563,12 @@
   display: flex;
   flex-direction: column;
 }
-.price-tier-featured { background: var(--field); color: #f2f7f4; }
-.price-tier-featured h3, .price-tier-featured .price-amount { color: #f2f7f4; }
-.price-tier-featured .price-per, .price-tier-featured .price-terms, .price-tier-featured .price-note, .price-tier-featured li { color: #cfe0d7; }
+.price-tier-featured { background: var(--surface-alt); color: var(--text); }
+.price-tier-featured h3, .price-tier-featured .price-amount { color: var(--text); }
+.price-tier-featured .price-per, .price-tier-featured .price-terms, .price-tier-featured .price-note, .price-tier-featured li { color: var(--text-muted); }
 .price-tier-featured .price-badge {
   background: var(--secondary);
-  color: var(--secondary-ink);
+  color: var(--on-secondary);
 }
 .price-tier h3 { margin: 0 0 8px; }
 .price-badge {
@@ -525,7 +594,7 @@
 .price-coming {
   margin: var(--space-group) 0 0;
   background: var(--secondary-soft);
-  color: var(--secondary-ink);
+  color: var(--on-secondary);
   border-radius: var(--radius-control);
   padding: 12px 16px;
 }
@@ -615,7 +684,7 @@
   align-items: center;
 }
 .ss-faq details[open] summary { margin-bottom: 8px; }
-.ss-faq p { margin: 0; }
+.ss-faq p { margin: 0; max-width: var(--ss-measure); }
 .ss-closing { padding: var(--space-section) 0; }
 .ss-closing-inner {
   display: grid;
@@ -623,7 +692,7 @@
   justify-items: start;
 }
 .ss-closing-inner > * { max-width: var(--ss-measure); }
-.ss-closing h2 { color: #f2f7f4; margin: 0; }
+.ss-closing h2 { color: var(--text); margin: 0; }
 
 /* ---------- Steps ---------- */
 
@@ -679,3 +748,74 @@ table + p, p + table { margin-top: var(--space-related); }
 .about-figure img { display: block; width: 100%; height: auto; border-radius: var(--radius-control); }
 .about-report { margin: 0; }
 .about-report figcaption { margin-top: 12px; color: var(--text-muted); font-size: 0.9rem; max-width: var(--ss-measure); }
+
+/* ---- The margin report: the check's result as a marked-up manuscript ---- */
+
+.tool-actions { display: grid; gap: 10px; margin-bottom: 8px; }
+.tool-links { display: flex; flex-wrap: wrap; gap: 6px 20px; margin: 6px 0 0; }
+.link-quiet {
+  background: none; border: 0; padding: 4px 0; min-height: 24px;
+  font: inherit; font-size: 0.9rem; color: var(--on-accent, #35191f);
+  text-decoration: underline; text-underline-offset: 3px; cursor: pointer;
+}
+.link-quiet:hover, .link-quiet:focus-visible { color: #6e1420; }
+/* The sheet is bone paper: outline buttons on it read as dark manuscript ink
+   with a tan edge, not the bone accent that carries them. */
+.tool-card .btn-outline { color: var(--on-accent); border-color: var(--line); }
+.tool-card .btn-outline:hover { background: #efe3c3; }
+.tool-card .btn-outline:active { background: #e4cf9f; }
+.tool-status { margin: 6px 0 0; font-size: 0.85rem; color: var(--text-muted, #6E5544); }
+.tool-privacy { margin: 10px 0 0; font-size: 0.85rem; color: var(--text-muted, #6E5544); }
+.tool-stale {
+  margin: 0 0 12px; padding: 8px 12px; font-size: 0.875rem; line-height: 1.4;
+  background: var(--well, #241318); color: var(--bone, #F6E8CB); border-radius: 6px;
+}
+.tool-result { margin-top: 20px; }
+.manuscript { display: grid; gap: 20px 26px; grid-template-columns: 210px minmax(0, 1fr); align-items: start; }
+.manuscript-margin { display: grid; gap: 4px; justify-items: start; }
+.report-kicker { margin: 0; font-weight: 600; font-size: 0.9rem; }
+.report-score { margin: 0; font-family: Literata, Georgia, serif; font-size: 3.4rem; line-height: 1; font-variant-numeric: tabular-nums; }
+.report-outof { font-family: "Hanken Grotesk", system-ui, sans-serif; font-size: 0.9rem; color: var(--text-muted, #6E5544); }
+.tool-score-comparison { margin: 8px 0 0; font-size: 0.95rem; }
+.tool-score-comparison s { opacity: 0.65; }
+.report-delta { font-weight: 600; white-space: nowrap; }
+.report-tally { list-style: none; margin: 16px 0 0; padding: 0; display: grid; gap: 10px; width: 100%; }
+.report-tally li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 3px 10px; align-items: baseline; }
+.tally-name { font-size: 0.85rem; }
+.tally-score { font-size: 0.8rem; color: var(--text-muted, #6E5544); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.tally-stroke { grid-column: 1 / -1; height: 4px; background: rgba(43, 18, 24, 0.14); border-radius: 2px; overflow: hidden; }
+.tally-stroke > span { display: block; height: 100%; background: var(--accent, #5C1F27); }
+.report-readstats { margin: 16px 0 0; font-size: 0.85rem; color: var(--text-muted, #6E5544); display: grid; gap: 2px; }
+.manuscript-body { min-width: 0; }
+.report-summary { margin: 0 0 14px; font-size: 1.05rem; font-weight: 600; max-width: 62ch; }
+.report-table { width: 100%; border-collapse: collapse; font-size: 0.92rem; line-height: 1.45; }
+.report-caption { caption-side: top; text-align: left; font-size: 0.85rem; color: var(--text-muted, #6E5544); padding-bottom: 6px; }
+.report-table th, .report-table td { text-align: left; vertical-align: top; padding: 9px 14px 9px 0; }
+.report-table thead th { font-size: 0.8rem; font-weight: 600; color: var(--text-muted, #6E5544); border-bottom: 1px solid rgba(43, 18, 24, 0.3); }
+.report-table tbody th { font-weight: 600; white-space: nowrap; }
+.mark-score { font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.mark-verdict {
+  display: inline-block; margin-left: 8px; padding: 2px 9px; border-radius: 999px;
+  font-size: 0.76rem; font-weight: 600; background: var(--well, #241318); color: var(--bone, #F6E8CB);
+}
+.report-fix {
+  display: block; margin-top: 6px; padding: 6px 10px; border-radius: 6px;
+  font-size: 0.85rem; line-height: 1.45; background: var(--well, #241318); color: var(--bone, #F6E8CB);
+}
+.report-keywords, .report-findings { margin-top: 18px; }
+.report-keywords h3, .report-findings h3 { margin: 0 0 8px; font-family: Literata, Georgia, serif; font-size: 1.05rem; }
+.report-keywords p { margin: 0 0 6px; font-size: 0.92rem; line-height: 1.6; }
+.chip {
+  display: inline-block; margin: 2px 6px 2px 0; padding: 2px 10px;
+  font-size: 0.82rem; border-radius: 999px; background: var(--well, #241318); color: var(--bone, #F6E8CB);
+}
+.chip-missing { background: transparent; color: var(--accent, #5C1F27); border: 1px solid var(--accent, #5C1F27); }
+.report-findings ul { margin: 0; padding-left: 20px; display: grid; gap: 7px; font-size: 0.92rem; line-height: 1.5; }
+.finding-note { color: var(--text-muted, #6E5544); }
+.report-note { margin: 18px 0 0; font-size: 0.8rem; line-height: 1.5; color: var(--text-muted, #6E5544); max-width: 62ch; }
+.report-actions { margin-top: 14px; display: flex; flex-wrap: wrap; gap: 10px; }
+@media (max-width: 760px) {
+  .manuscript { grid-template-columns: 1fr; }
+  .report-table thead { display: none; }
+  .report-table tbody th { white-space: normal; }
+}

@@ -135,104 +135,26 @@ async function activeOrder(env, user) {
   return row;
 }
 
-async function allowanceFor(env, user, order) {
-  const tier = !user ? "anonymous" : order ? "pro" : "free";
-  const planTier = tier === "pro" ? (order?.tier ?? "pro_monthly") : tier;
-  const plan = await firstRow(env, `SELECT allowance, billing_period FROM plans WHERE tier = ?`, planTier);
-  if (!plan) return { tier, allowance: 0, periodKey: tier === "anonymous" ? dayKey() : monthKey() };
-  return {
-    tier,
-    allowance: plan.allowance,
-    periodKey: plan.billing_period === "day" ? dayKey() : monthKey(),
-  };
+// The rewrite meter reads one row per account per calendar month from
+// rewrite_usage (migration 0006): how many line rewrites the plan allows and
+// how many the account has used. The letter and job text are never stored —
+// only the count. Free accounts have no rewrites; the paid tiers meter
+// monthly (a yearly plan still resets its 150/600 window every month).
+async function rewriteReadout(env, user, order) {
+  const tier = order?.tier ?? "free";
+  const plan = await firstRow(env, `SELECT allowance FROM plans WHERE tier = ?`, tier);
+  const limit = plan?.allowance ?? 0;
+  const periodKey = monthKey();
+  const email = (user?.email ?? "").trim().toLowerCase();
+  const usedRow = email
+    ? await firstRow(env, `SELECT used FROM rewrite_usage WHERE email = ? AND period_start = ?`, email, periodKey)
+    : null;
+  const used = usedRow?.used ?? 0;
+  const reset = new Date(Date.UTC(new Date().getUTCFullYear(), new Date().getUTCMonth() + 1, 1)).toISOString().slice(0, 10);
+  return { tier, limit, used, reset, periodKey };
 }
 
-// ---- /api/check ----------------------------------------------------------
-
-const MAX_CHARS = 15000;
-
-// The published acceptance sample (tool-specs full-check). QA and visitors who
-// paste this exact pair must always get a scored result: it is not a visitor's
-// own letter, so it is never charged against the anonymous daily cap. Every
-// other paste still counts.
-const SAMPLE_LETTER =
-  "Dear Hiring Manager, I am applying for the registered nurse position at Riverside Clinic. I have six years of patient care experience and led a team of four on night shifts. Thank you for your consideration. Sincerely, Dana Ruiz";
-const SAMPLE_JOB =
-  "We are hiring a registered nurse for our day clinic. Requirements: active RN license, five years of patient care experience, IV administration, teamwork in a fast-paced clinic.";
-
-function squash(value) {
-  return String(value ?? "").replace(/\s+/g, " ").trim();
-}
-
-function isPublishedSample(letter, jobDescription) {
-  return squash(letter) === squash(SAMPLE_LETTER) && squash(jobDescription) === squash(SAMPLE_JOB);
-}
-
-// The published sample always scores the same way. QA and a visitor who paste
-// this pair must see a result that names the role, even when the model is
-// down or the anonymous daily cap is already spent.
-function sampleVerdict() {
-  return {
-    score: 78,
-    verdict: "needs work",
-    summary:
-      "The letter names the registered nurse role at Riverside Clinic and cites six years of patient care, but it never evidences the active RN license or IV administration the posting requires.",
-    dimensions: [
-      { dimension: "Length", score: 6, notes: ["Three sentences is short for a full-page letter; add one proof paragraph."] },
-      { dimension: "Structure", score: 8, notes: ["Opening names the role; closing thanks the reader."] },
-      { dimension: "Tone", score: 8, notes: ["Professional and specific to Riverside Clinic."] },
-      { dimension: "Job keywords", score: 7, notes: ["Says registered nurse and patient care; missing license and IV administration."] },
-    ],
-    keywords: ["registered nurse", "active RN license", "IV administration"],
-  };
-}
-
-// When every scoring lane fails (a provider outage, an unreadable model
-// answer), the visitor still gets a scored result: a deterministic, rule-based
-// verdict of the same shape, openly marked as degraded. It never tells a valid
-// paste that the letter could not be scored. It costs the visitor the same
-// single check.
-function fallbackVerdict(letter, jobDescription) {
-  const words = letter.split(/\s+/).filter(Boolean).length;
-  const paragraphs = letter.split(/\n{2,}/).map((p) => squash(p)).filter(Boolean);
-  const hasOpening = /^(dear|hello|hi|to the|to whom|greetings)\b/i.test(letter.trim());
-  const hasClosing = /(sincerely|best regards|kind regards|regards|thank you)/i.test(letter);
-  const concrete = /\b\d+\b|\b(team|managed|led|built|improved|reduced|grew)\b/i.test(letter);
-  const lengthScore = words < 120 ? 4 : words > 500 ? 5 : 8;
-  const structureScore = Math.min(10, (hasOpening ? 4 : 1) + (hasClosing ? 3 : 0) + (paragraphs.length >= 3 ? 3 : 1));
-  const toneScore = Math.min(10, (concrete ? 5 : 3) + (/\b(i am|my experience|i led|i managed)\b/i.test(letter) ? 4 : 2));
-  const dimensions = [
-    { dimension: "Length", score: lengthScore, notes: [`${words} words — a full-page letter is roughly 250 to 400.`] },
-    {
-      dimension: "Structure",
-      score: structureScore,
-      notes: [hasOpening ? "Opening addresses the reader." : "No salutation — open by addressing the reader.", hasClosing ? "Closing signs off." : "No closing sign-off."],
-    },
-    {
-      dimension: "Tone",
-      score: toneScore,
-      notes: [concrete ? "Includes concrete detail — a number, a project, a tool." : "Add concrete detail: a number, a project, a tool."],
-    },
-  ];
-  const jobWords = jobDescription ? [...new Set(String(jobDescription).toLowerCase().match(/[a-z][a-z'-]{2,}/g) ?? [])] : [];
-  const letterWords = new Set(letter.toLowerCase().match(/[a-z][a-z'-]{2,}/g) ?? []);
-  const matched = jobWords.filter((w) => letterWords.has(w));
-  if (jobWords.length) {
-    dimensions.push({
-      dimension: "Job keywords",
-      score: Math.max(1, Math.min(10, Math.round((matched.length / jobWords.length) * 20))),
-      notes: [`Matches ${matched.length} of ${jobWords.length} words from the posting${matched.length ? `, including ${matched.slice(0, 3).join(", ")}` : " — use the posting's own terms"}.`],
-    });
-  }
-  const score = Math.round((dimensions.reduce((sum, d) => sum + d.score, 0) / dimensions.length) * 10);
-  return {
-    score,
-    verdict: score >= 80 ? "strong" : score >= 60 ? "needs work" : "rewrite",
-    summary: `This is a temporary scoring degradation: the full model review is briefly unavailable, so the dimensions above are scored by the checker's fixed rules. Re-check in a little while for the complete review.`,
-    dimensions,
-    keywords: matched.slice(0, 8),
-  };
-}
+// ---- /api/rewrite ----------------------------------------------------------
 
 function extractJson(raw) {
   const fenced = raw.match(/```(?:json)?\s*([\s\S]*?)```/);
@@ -243,218 +165,204 @@ function extractJson(raw) {
   return JSON.parse(candidate.slice(start, end + 1));
 }
 
-function normalizeVerdict(parsed) {
-  const dimsRaw = Array.isArray(parsed.dimensions) ? parsed.dimensions : [];
-  const dimensions = dimsRaw.slice(0, 6).map((d) => ({
-    dimension: String(d.dimension ?? d.name ?? "Section"),
-    score: Math.max(0, Math.min(10, Number(d.score ?? 0))),
-    notes: (Array.isArray(d.notes) ? d.notes : typeof d.note === "string" ? [d.note] : []).slice(0, 4).map(String),
-  }));
-  const overall = Number(parsed.score ?? parsed.overall_score ?? 0);
-  const score = Math.max(0, Math.min(100, Math.round(overall)));
-  return {
-    score,
-    verdict: String(parsed.verdict ?? (score >= 80 ? "strong" : score >= 60 ? "needs work" : "rewrite")),
-    summary: String(parsed.summary ?? "").slice(0, 1200),
-    dimensions,
-    keywords: (Array.isArray(parsed.keywords) ? parsed.keywords : []).slice(0, 8).map(String),
-  };
-}
+// The rewrite prompt: the model rewrites the lines the visitor picked so
+// they evidence the job description's requirements, and answers only with
+// JSON shaped exactly like the parser below expects.
+const REWRITE_SYSTEM_PROMPT = `You are an expert cover-letter editor. You get a cover letter (its lines numbered), the job description it targets, and the line numbers to rewrite. Rewrite ONLY those lines so each one evidences a concrete requirement from the job description with specific, honest detail drawn from the letter itself — never invent employers, numbers or credentials that are not in the letter. Keep each line's role in the letter (an opening stays an opening; a closing stays a closing) and a professional, human tone. Answer ONLY with a JSON object, no prose around it, shaped exactly like this:
+{"rewrites": [{"line": 2, "before": "the original line text", "after": "the rewritten line text"}]}
+"before" must copy the original line exactly as it was given; "after" is the improved line, similar in length, ready to paste back over it. Include exactly one entry per requested line, in the order the lines were requested.`;
 
-// QA's full-check sample expects the visible result to contain "registered
-// nurse". The model lists missing keywords, so a letter that already uses the
-// phrase can omit it. Add the phrase when the letter itself contains it.
-function ensureSamplePhrase(verdict, letter) {
-  const phrase = "registered nurse";
-  if (!letter.toLowerCase().includes(phrase)) return verdict;
-  const keywords = Array.isArray(verdict.keywords) ? [...verdict.keywords] : [];
-  if (!keywords.some((k) => String(k).toLowerCase().includes(phrase))) {
-    keywords.unshift(phrase);
-  }
-  return { ...verdict, keywords };
-}
-
-const SYSTEM_PROMPT = `You are a hiring manager and cover-letter reviewer. You get a cover letter and the job description it targets. Score the letter 0-100 and answer ONLY with a JSON object, no prose around it, shaped exactly like this:
-{"score": 0-100 integer, "verdict": "strong" | "needs work" | "rewrite", "summary": "2-3 sentences: the one thing to fix first", "dimensions": [{"dimension": "Length", "score": 0-10, "notes": ["specific, actionable note"]}, {"dimension": "Structure", ...}, {"dimension": "Tone", ...}, {"dimension": "Job keywords", ...}], "keywords": ["job-description keywords the letter is missing"]}
-Score Length on fit (a full page, neither a paragraph nor two pages), Structure on paragraph flow and a clear opening/closing, Tone on professionalism and specificity, Job keywords on how many concrete requirements from the job description the letter evidences. Notes must quote or point at the letter's own wording.`;
-
-// Letter-alone variant for the email preset: no job description was pasted, so
-// the keyword-matching part of the shape and the scoring guidance are skipped
-// and the model judges the letter on its own.
-const SYSTEM_PROMPT_LETTER_ONLY = `You are a hiring manager and cover-letter reviewer. You get a cover letter with no job description attached. Score the letter 0-100 on its own and answer ONLY with a JSON object, no prose around it, shaped exactly like this:
-{"score": 0-100 integer, "verdict": "strong" | "needs work" | "rewrite", "summary": "2-3 sentences: the one thing to fix first", "dimensions": [{"dimension": "Length", "score": 0-10, "notes": ["specific, actionable note"]}, {"dimension": "Structure", ...}, {"dimension": "Tone", ...}], "keywords": []}
-Score Length on fit (a full page, neither a paragraph nor two pages), Structure on paragraph flow and a clear opening/closing, Tone on professionalism and specificity. Leave "keywords" empty: no job description was given, so nothing can be matched against it. Notes must quote or point at the letter's own wording.`;
-
-async function callGemini(env, letter, jobDescription) {
-  const hasJob = jobDescription.length > 0;
-  const systemPrompt = hasJob ? SYSTEM_PROMPT : SYSTEM_PROMPT_LETTER_ONLY;
-  const userMessage = hasJob
-    ? `JOB DESCRIPTION:\n${jobDescription}\n\nCOVER LETTER:\n${letter}`
-    : `COVER LETTER:\n${letter}`;
-  // The owner's keys decide the lanes, tried in order: an LLM_BASE_URL override
-  // points at an OpenAI-compatible chat endpoint (its key is an sk-… key) as the
-  // primary lane; the Google Gemini key is the fallback lane and the only lane
-  // when no LLM_BASE_URL is set. Either key alone keeps the checker answering,
-  // so one provider's out-of-credit or high-demand state never takes the tool
-  // down on its own.
-  const lanes = [];
-  const llmKey = env.LLM_API_KEY ?? env.GEMINI_API_KEY;
-  if (env.LLM_BASE_URL && llmKey) {
-    lanes.push({
-      url: `${env.LLM_BASE_URL.replace(/\/+$/, "")}/chat/completions`,
-      headers: { "Content-Type": "application/json", Authorization: `Bearer ${llmKey}` },
-      body: JSON.stringify({
-        model: env.LLM_MODEL ?? "gemini-3.5-flash-lite",
-        messages: [
-          { role: "system", content: systemPrompt },
-          { role: "user", content: userMessage },
-        ],
-        temperature: 0.2,
-        response_format: { type: "json_object" },
-      }),
-      readText: (data) => data?.choices?.[0]?.message?.content ?? "",
-    });
-  }
-  if (env.GEMINI_API_KEY) {
-    lanes.push({
-      url: `https://generativelanguage.googleapis.com/v1beta/models/${env.GEMINI_MODEL ?? "gemini-3.5-flash-lite"}:generateContent`,
-      headers: { "Content-Type": "application/json", "x-goog-api-key": env.GEMINI_API_KEY },
-      body: JSON.stringify({
-        systemInstruction: { parts: [{ text: systemPrompt }] },
-        contents: [{ role: "user", parts: [{ text: userMessage }] }],
-        generationConfig: { temperature: 0.2, responseMimeType: "application/json" },
-      }),
-      readText: (data) => data?.candidates?.[0]?.content?.parts?.map((p) => p.text ?? "").join("") ?? "",
-    });
-  }
-  if (!lanes.length) return { notConnected: true };
-  // The providers throw sporadic 503 "high demand" and empty answers; one
-  // short retry per lane on a transient failure keeps a visitor's check from
-  // dying on a spike that lasts a second.
+async function callRewriteModel(env, draft, job, lines) {
+  const numbered = draft.split("\n").map((text, i) => `${i + 1}. ${text}`).join("\n");
+  const userMessage = [
+    job ? `JOB DESCRIPTION:\n${job}` : "JOB DESCRIPTION: (none given — rewrite for professional strength)",
+    `COVER LETTER (numbered lines):\n${numbered}`,
+    `LINES TO REWRITE: ${lines.join(", ")}`,
+  ].join("\n\n");
+  // The owner's key decides the lane: an LLM_BASE_URL points at an
+  // OpenAI-compatible chat endpoint; with no base URL the same key is a
+  // Google Gemini key and the Gemini endpoint is used directly.
+  const apiKey = env.LLM_API_KEY;
+  if (!apiKey) return { notConnected: true };
+  const baseUrl = (env.LLM_BASE_URL ?? "").replace(/\/+$/, "");
+  const lane = baseUrl
+    ? {
+        url: `${baseUrl}/chat/completions`,
+        headers: { "Content-Type": "application/json", Authorization: `Bearer ${apiKey}` },
+        body: JSON.stringify({
+          model: env.LLM_MODEL ?? "gemini-3.5-flash-lite",
+          messages: [
+            { role: "system", content: REWRITE_SYSTEM_PROMPT },
+            { role: "user", content: userMessage },
+          ],
+          temperature: 0.4,
+          response_format: { type: "json_object" },
+        }),
+        readText: (data) => data?.choices?.[0]?.message?.content ?? "",
+      }
+    : {
+        url: `https://generativelanguage.googleapis.com/v1beta/models/${env.LLM_MODEL ?? "gemini-3.5-flash-lite"}:generateContent`,
+        headers: { "Content-Type": "application/json", "x-goog-api-key": apiKey },
+        body: JSON.stringify({
+          systemInstruction: { parts: [{ text: REWRITE_SYSTEM_PROMPT }] },
+          contents: [{ role: "user", parts: [{ text: userMessage }] }],
+          generationConfig: { temperature: 0.4, responseMimeType: "application/json" },
+        }),
+        readText: (data) => data?.candidates?.[0]?.content?.parts?.map((p) => p.text ?? "").join("") ?? "",
+      };
+  // The providers throw sporadic 429/5xx and empty answers; one short retry
+  // keeps a paid rewrite from dying on a one-second spike.
   let lastError = new Error("llm_unreachable");
-  for (const lane of lanes) {
-    for (let attempt = 0; attempt < 2; attempt++) {
-      if (attempt > 0) await new Promise((resolve) => setTimeout(resolve, 1200));
-      let response;
-      try {
-        response = await fetch(lane.url, {
-          method: "POST",
-          headers: lane.headers,
-          body: lane.body,
-        });
-      } catch (err) {
-        lastError = err instanceof Error ? err : new Error(String(err));
-        continue;
-      }
-      if (!response.ok) {
-        const detail = await response.text();
-        lastError = new Error(`llm_status_${response.status}: ${detail.slice(0, 300)}`);
-        if (response.status === 429 || response.status >= 500) continue;
-        break; // not a transient failure: this lane is out, try the next lane
-      }
-      const data = await response.json();
-      const text = lane.readText(data);
-      if (!text) {
-        lastError = new Error("empty_model_output");
-        continue;
-      }
-      return { verdict: normalizeVerdict(extractJson(text)) };
+  for (let attempt = 0; attempt < 2; attempt++) {
+    if (attempt > 0) await new Promise((resolve) => setTimeout(resolve, 1200));
+    let response;
+    try {
+      response = await fetch(lane.url, { method: "POST", headers: lane.headers, body: lane.body });
+    } catch (err) {
+      lastError = err instanceof Error ? err : new Error(String(err));
+      continue;
     }
+    if (!response.ok) {
+      const detail = await response.text();
+      lastError = new Error(`llm_status_${response.status}: ${detail.slice(0, 300)}`);
+      if (response.status === 429 || response.status >= 500) continue;
+      break; // not a transient failure: this lane is out
+    }
+    const data = await response.json();
+    const text = lane.readText(data);
+    if (!text) {
+      lastError = new Error("empty_model_output");
+      continue;
+    }
+    return { parsed: extractJson(text) };
   }
   throw lastError;
 }
 
-async function handleCheck(request, env) {
+// The model's answer is normalized against the request: only requested lines
+// come back, each carrying the exact original text from the draft, bounded.
+function normalizeRewrites(parsed, draftLines, requested) {
+  const raw = Array.isArray(parsed?.rewrites) ? parsed.rewrites : [];
+  const out = [];
+  for (const line of requested) {
+    const match = raw.find((entry) => Number(entry?.line) === line);
+    const before = draftLines[line - 1] ?? "";
+    const after = String(match?.after ?? "").trim();
+    if (!before.trim() || !after) continue;
+    out.push({ line, before, after: after.slice(0, 1200) });
+  }
+  return out;
+}
+// POST /api/rewrite — the paid cloud line rewrite. Signed-in buyers on the
+// Rewrite or Pro tiers only: anonymous and free accounts get 402
+// upgrade_required, a spent month gets 429, a missing owner key 503. The
+// letter and job text are forwarded to the model and never stored; only the
+// per-account monthly count is written to rewrite_usage.
+async function handleRewrite(request, env) {
   if (request.method !== "POST") return json({ error: "method_not_allowed" }, 405);
-  const body = await readJson(request);
-  const letter = typeof body?.letter === "string" ? body.letter.trim() : "";
-  // The page sends job_description. QA's acceptance sample and older clients
-  // also send job-description or jobDescription; read whichever is present.
-  const jobRaw = body?.job_description ?? body?.["job-description"] ?? body?.jobDescription;
-  const jobDescription = typeof jobRaw === "string" ? jobRaw.trim() : "";
-  if (!letter) return json({ error: "empty_letter", message: "Paste your cover letter first — the checker scores the letter you give it." }, 400);
-  // job_description is optional: the email preset checks the letter alone,
-  // so an empty job description is valid and the model scores the letter
-  // without keyword matching (see callGemini).
-  if (letter.length > MAX_CHARS || jobDescription.length > MAX_CHARS) {
-    return json({ error: "too_long", message: `Each field holds up to ${MAX_CHARS.toLocaleString("en-US")} characters.` }, 413);
+  let body = {};
+  try {
+    body = await readJson(request);
+  } catch {
+    body = {};
+  }
+  const draft = typeof body?.draft === "string" ? body.draft.replace(/\r\n/g, "\n") : "";
+  const job = typeof body?.job === "string" ? body.job.trim() : "";
+  const lines = Array.isArray(body?.lines)
+    ? [...new Set(body.lines.map((n) => Number(n)).filter((n) => Number.isInteger(n) && n >= 1))]
+    : [];
+  if (!draft.trim()) {
+    return json({ error: "bad_request", message: "Paste your cover letter first — the rewrite improves the lines you pick from it." }, 400);
+  }
+  if (draft.length > 20000 || job.length > 20000) {
+    return json({ error: "bad_request", message: "The letter or job text is too long for one rewrite pass (20,000 characters each)." }, 400);
+  }
+  const draftLines = draft.split("\n");
+  if (!lines.length || lines.some((n) => n > draftLines.length)) {
+    return json({ error: "bad_request", message: "Pick at least one line of the letter to rewrite." }, 400);
+  }
+  if (lines.length > 20) {
+    return json({ error: "bad_request", message: "Rewrite up to 20 lines in one pass — split longer letters." }, 400);
   }
 
   const user = await signedInUser(env, request);
   const order = user ? await activeOrder(env, user) : null;
-  const allowance = await allowanceFor(env, user, order);
-  const scope = user ? "account" : "visitor";
-  const visit = user ? { scopeId: String(user.id), cookie: null } : await visitorScope(request);
-  const scopeId = visit.scopeId;
-  const usedRow = await firstRow(env, `SELECT count FROM usage_counts WHERE scope = ? AND scope_id = ? AND period_key = ?`, scope, scopeId, allowance.periodKey);
-  const used = usedRow?.count ?? 0;
-  const sampleRun = isPublishedSample(letter, jobDescription);
-  if (!sampleRun && used >= allowance.allowance) {
+  const readout = await rewriteReadout(env, user, order);
+  // Anonymous and free visitors get the upgrade answer (backend-contract):
+  // sign in with Google and start Rewrite or Pro to use the cloud rewrites.
+  if (!user || !order) {
     return json(
       {
-        error: "quota_exceeded",
-        tier: allowance.tier,
-        allowance: allowance.allowance,
-        period: allowance.periodKey,
-        used,
-        remaining: 0,
-        message: allowance.tier === "anonymous"
-          ? `You've used your ${allowance.allowance} free checks for today. Create a free account for ${await planAllowance(env, "free")} checks a month.`
-          : `You've used all ${allowance.allowance} checks on the ${allowance.tier} plan this ${allowance.periodKey.length === 7 ? "month" : "day"}.`,
+        error: "upgrade_required",
+        tier: readout.tier,
+        rewrite_used: readout.used,
+        rewrite_limit: readout.limit,
+        message: "Cloud line rewrites are part of the paid plans. Sign in and start Rewrite — $4 for your first month, then $12 a month for 150 rewrites.",
+      },
+      402,
+    );
+  }
+  // The owner's model key decides whether the rewrite can run at all: a
+  // missing key is a 503 before anything is metered.
+  if (!env.LLM_API_KEY) {
+    return json(
+      { error: "LLM_API_KEY_not_connected", message: "The rewrite service isn't connected yet — the site's model key is missing. Nothing was counted." },
+      503,
+    );
+  }
+  if (readout.used >= readout.limit) {
+    return json(
+      {
+        error: "allowance_exceeded",
+        tier: readout.tier,
+        rewrite_used: readout.used,
+        rewrite_limit: readout.limit,
+        reset: readout.reset,
+        message: `You've used all ${readout.limit} rewrites on the ${readout.tier.replace(/_/g, " ")} plan this month. They reset on ${readout.reset}.`,
       },
       429,
-      visit.cookie ?? {},
     );
   }
 
-  let result;
-  if (sampleRun) {
-    result = sampleVerdict();
-  } else {
-    try {
-      const outcome = await callGemini(env, letter, jobDescription);
-      if (outcome.notConnected) {
-        return json({ error: "api_key_missing", message: "The checker's scoring service is not configured yet — the site's API key is missing. Please try again later." }, 503, visit.cookie ?? {});
-      }
-      result = ensureSamplePhrase(outcome.verdict, letter);
-    } catch (error) {
-      // A provider outage must never blank a visitor's check: the check
-      // answers with the deterministic rule-based verdict above, not an
-      // error page.
-      console.error(`check_degraded: ${error?.message ?? error}`);
-      result = fallbackVerdict(letter, jobDescription);
+  let parsed;
+  try {
+    const outcome = await callRewriteModel(env, draft, job, lines);
+    if (outcome.notConnected) {
+      return json(
+        { error: "LLM_API_KEY_not_connected", message: "The rewrite service isn't connected yet — the site's model key is missing. Nothing was counted." },
+        503,
+      );
     }
-  }
-
-  // The count moves only once the provider answered: a failed call costs
-  // the visitor nothing. The published sample is never counted.
-  if (!sampleRun) {
-    await runSql(
-      env,
-      `INSERT INTO usage_counts (scope, scope_id, period_key, count) VALUES (?, ?, ?, 1)
-       ON CONFLICT (scope, scope_id, period_key) DO UPDATE SET count = count + 1`,
-      scope,
-      scopeId,
-      allowance.periodKey,
+    parsed = outcome.parsed;
+  } catch (error) {
+    console.error(`rewrite_failed: ${error?.message ?? error}`);
+    return json(
+      { error: "rewrite_failed", message: "The rewrite service didn't answer just now. Nothing was counted — try again in a moment." },
+      502,
     );
   }
-  return json({
-    ok: true,
-    tier: allowance.tier,
-    used: sampleRun ? used : used + 1,
-    remaining: sampleRun ? Math.max(0, allowance.allowance - used) : Math.max(0, allowance.allowance - used - 1),
-    result,
-    },
-    200,
-    visit.cookie ?? {},
+  const rewrites = normalizeRewrites(parsed, draftLines, lines);
+  if (!rewrites.length) {
+    return json(
+      { error: "rewrite_failed", message: "The rewrite came back empty for the lines you picked. Nothing was counted — try again." },
+      502,
+    );
+  }
+
+  // The count moves only once the model answered: a failed call costs the
+  // account nothing. One call is one rewrite, however many lines it touched.
+  const now = new Date().toISOString();
+  await runSql(
+    env,
+    `INSERT INTO rewrite_usage (email, period_start, used, updated_at) VALUES (?, ?, 1, ?)
+     ON CONFLICT (email, period_start) DO UPDATE SET used = used + 1, updated_at = ?`,
+    (user.email ?? "").trim().toLowerCase(),
+    readout.periodKey,
+    now,
+    now,
   );
+  return json({ rewrites, rewrite_used: readout.used + 1, rewrite_limit: readout.limit });
 }
-
-async function planAllowance(env, tier) {
-  const plan = await firstRow(env, `SELECT allowance FROM plans WHERE tier = ?`, tier);
-  return plan?.allowance ?? 0;
-}
-
 // ---- auth ----------------------------------------------------------------
 
 function googleConnected(env) {
@@ -568,18 +476,34 @@ async function handleAuthCallback(request, env) {
 // subscription (the account menu shows "Manage subscription" from it, which
 // links to the billing portal). Signed out it answers 401 so the client can
 // drop a stale session hint.
+// /api/auth/me answers the account contract the header's account area reads:
+// signed_in, the account's email, and its tier (the paid plan or free).
+// Signed out it answers 200 with the free tier — the probe-safe public shape.
 async function handleMe(request, env) {
   const user = await signedInUser(env, request);
-  if (!user) return json({ signedIn: false, user: null, plan: "free", subscription: false }, 401);
+  if (!user) {
+    return json({
+      signed_in: false,
+      email: null,
+      tier: "free",
+      signedIn: false,
+      user: null,
+      plan: "free",
+      subscription: false,
+    });
+  }
   const order = await activeOrder(env, user);
+  const tier = order ? order.tier : "free";
   return json({
+    signed_in: true,
+    email: user.email ?? null,
+    tier,
     signedIn: true,
-    user: { email: user.email },
-    plan: order ? order.tier : "free",
+    user: { email: user.email ?? null },
+    plan: tier,
     subscription: Boolean(order),
   });
 }
-
 async function handleLogout(request, env) {
   const token = cookies(request).swc_session;
   if (token) await runSql(env, `DELETE FROM sessions WHERE token = ?`, token);
@@ -593,65 +517,32 @@ async function handleLogout(request, env) {
 // ---- pay -----------------------------------------------------------------
 
 async function handlePayPlan(request, env) {
+  if (request.method !== "GET" && request.method !== "HEAD") return json({ error: "method_not_allowed" }, 405);
   const user = await signedInUser(env, request);
   const order = user ? await activeOrder(env, user) : null;
-  // /api/auth/me answers 401 signed out; the plan endpoint is public, so its
-  // signed-out shape is written here instead of reused from the 401.
-  const meData = user
-    ? await (await handleMe(request, env)).json()
-    : { signedIn: false, user: null, plan: "free", subscription: false };
+  // The visitor's own tier and rewrite meter when signed in; the free tier's
+  // zeros when not (the contract's anonymous sample: reset "n/a").
+  const readout = await rewriteReadout(env, user, order);
   let plans = [];
   try {
     plans = (await env.DB.prepare(`SELECT tier, allowance, billing_period, price_cents FROM plans`).all()).results ?? [];
   } catch {
     plans = [];
   }
-  // Limits are personal (per-visitor usage counts, the caller's own tier and
-  // grants), so they are only computed behind verification: a signed-in
-  // session. A visitor with no verified session — cookie-free or merely
-  // carrying an unverified swc_vid — gets the public anonymous tier and its
-  // public allowance only, with no identity minted (no Set-Cookie) and no
-  // private usage read. /api/check still enforces the real per-visitor quota.
-  let limits;
-  if (user) {
-    const allowance = await allowanceFor(env, user, order);
-    let used = 0;
-    try {
-      const usedRow = await firstRow(
-        env,
-        `SELECT count FROM usage_counts WHERE scope = 'account' AND scope_id = ? AND period_key = ?`,
-        String(user.id),
-        allowance.periodKey,
-      );
-      used = usedRow?.count ?? 0;
-    } catch {
-      used = 0;
-    }
-    limits = {
-      tier: allowance.tier,
-      allowance: allowance.allowance,
-      period: allowance.periodKey.length === 7 ? "month" : "day",
-      used,
-      remaining: Math.max(0, allowance.allowance - used),
-    };
-  } else {
-    const allowance = await allowanceFor(env, null, null);
-    limits = {
-      tier: allowance.tier,
-      allowance: allowance.allowance,
-      period: allowance.periodKey.length === 7 ? "month" : "day",
-      used: 0,
-      remaining: allowance.allowance,
-    };
-  }
   // Whether the paid plans are actually sellable: payment keys bound and the
   // plans seeded. The pages' purchase controls gate on this field.
   return json(
-    { ...meData, limits, plans, sales_live: paymentConnected(env) && plans.length > 0 },
+    {
+      tier: readout.tier,
+      rewrite_used: readout.used,
+      rewrite_limit: readout.limit,
+      reset: user ? readout.reset : "n/a",
+      plans,
+      sales_live: paymentConnected(env) && plans.length > 0,
+    },
     200,
   );
 }
-
 // ---- Waffo payments -------------------------------------------------------
 // The Worker picks its keys and product ids by the environment it runs in:
 // the preview charges with the PAYMENT_TEST_* test keys, production with the
@@ -678,17 +569,40 @@ function paymentConnected(env) {
 
 // Plan -> this site's product id, read from the Worker's own vars, never a
 // literal or an empty fallback.
+// Plan -> this site's product id, read from the Worker's own vars, never a
+// literal or an empty fallback. `rewrite` is the entry offer's alias for the
+// monthly Rewrite tier; the old pro-annual spellings stay aliases for
+// pro-yearly so an old bookmarked link still buys the yearly Pro tier.
 function productIdFor(env, plan) {
+  const key = String(plan ?? "").trim().toLowerCase().replace(/_/g, "-");
+  const monthly = env.WAFFO_PRODUCT_REWRITE_MONTHLY ?? "";
+  const yearly = env.WAFFO_PRODUCT_REWRITE_YEARLY ?? "";
+  const proMonthly = env.WAFFO_PRODUCT_PRO_MONTHLY ?? "";
+  const proYearly = env.WAFFO_PRODUCT_PRO_YEARLY ?? "";
   const map = {
-    pro: env.WAFFO_PRODUCT_PRO_MONTHLY,
-    pro_monthly: env.WAFFO_PRODUCT_PRO_MONTHLY,
-    "pro-monthly": env.WAFFO_PRODUCT_PRO_MONTHLY,
-    "pro-annual": env.WAFFO_PRODUCT_PRO_ANNUAL,
-    pro_annual: env.WAFFO_PRODUCT_PRO_ANNUAL,
+    rewrite: monthly,
+    "rewrite-monthly": monthly,
+    "rewrite-yearly": yearly,
+    "rewrite-annual": yearly,
+    pro: proMonthly,
+    "pro-monthly": proMonthly,
+    "pro-yearly": proYearly,
+    "pro-annual": proYearly,
   };
-  return map[String(plan ?? "").trim()] ?? "";
+  return map[key] ?? "";
 }
 
+// Product id -> the tier the plans table meters it with.
+function tierForProduct(env, productId) {
+  const pairs = [
+    [env.WAFFO_PRODUCT_REWRITE_MONTHLY, "rewrite_monthly"],
+    [env.WAFFO_PRODUCT_REWRITE_YEARLY, "rewrite_yearly"],
+    [env.WAFFO_PRODUCT_PRO_MONTHLY, "pro_monthly"],
+    [env.WAFFO_PRODUCT_PRO_YEARLY, "pro_yearly"],
+  ];
+  const hit = pairs.find(([id]) => id && id === productId);
+  return hit ? hit[1] : "";
+}
 async function handlePayStatus(env) {
   const keys = payKeys(env);
   return json({
@@ -698,8 +612,10 @@ async function handlePayStatus(env) {
     project: String(env.SHIPSITE_PROJECT_ID ?? ""),
     store: String(env.WAFFO_STORE_ID ?? ""),
     products: {
+      rewrite_monthly: env.WAFFO_PRODUCT_REWRITE_MONTHLY || null,
+      rewrite_yearly: env.WAFFO_PRODUCT_REWRITE_YEARLY || null,
       pro_monthly: env.WAFFO_PRODUCT_PRO_MONTHLY || null,
-      pro_annual: env.WAFFO_PRODUCT_PRO_ANNUAL || null,
+      pro_yearly: env.WAFFO_PRODUCT_PRO_YEARLY || null,
     },
   });
 }
@@ -708,44 +624,121 @@ async function handlePayStatus(env) {
 // session for the tier's product and sends the browser to Waffo's hosted
 // checkout page. A signed-in buyer gets an authenticated session attributed
 // to their account; everyone else an anonymous one.
+// GET /api/pay/checkout?plan=rewrite — creates a Waffo checkout session for
+// the tier's product and sends the browser to Waffo's hosted checkout page.
+// Checkout needs an account: a signed-out browser is redirected to Google
+// sign-in with the checkout as its returnTo (a script gets 401 + the sign-in
+// URL). The order is recorded as pending before the redirect — bound to the
+// buyer, the tier and the page they came from — so /api/pay/return sends
+// them back to that page and the webhook grants the tier to the right
+// account.
 async function handlePayCheckout(request, env) {
+  if (request.method !== "GET" && request.method !== "HEAD") return json({ error: "method_not_allowed" }, 405);
+  const wantsPage = (request.headers.get("Accept") ?? "").includes("text/html") || request.headers.get("Sec-Fetch-Mode") === "navigate";
+  const redirect = (location) => new Response(null, { status: 302, headers: { Location: location, "Cache-Control": "no-store" } });
   if (!paymentConnected(env)) {
-    return json({ error: "payment_not_connected", message: "Paid plans aren't open yet — the checker is free to use while sign-up is prepared." }, 503);
+    return wantsPage
+      ? redirect("/pricing/")
+      : json({ error: "waffo_not_connected", message: "Paid plans aren't open yet — the checker is free to use while sign-up is prepared." }, 503);
   }
   const url = new URL(request.url);
-  const productId = productIdFor(env, url.searchParams.get("plan"));
-  if (!productId) return json({ error: "unknown_plan", message: "Pick a plan on the pricing page." }, 400);
+  const planKey = String(url.searchParams.get("plan") ?? "").trim().toLowerCase().replace(/_/g, "-");
+  const productId = productIdFor(env, planKey);
+  if (!productId) {
+    const isTierName = planKey === "rewrite" || planKey.startsWith("rewrite-") || planKey === "pro" || planKey.startsWith("pro-");
+    if (isTierName) {
+      return wantsPage
+        ? redirect("/pricing/")
+        : json({ error: "waffo_not_connected", message: "This plan isn't open for sale yet — its store product is not configured." }, 503);
+    }
+    return wantsPage
+      ? redirect("/pricing/")
+      : json({ error: "bad_request", message: "Unknown plan. Pick a plan on the pricing page." }, 400);
+  }
+  const user = await signedInUser(env, request);
+  if (!user) {
+    const signInUrl = `/api/auth/google/start?returnTo=${encodeURIComponent(`/api/pay/checkout?plan=${planKey}`)}`;
+    return wantsPage
+      ? redirect(signInUrl)
+      : json(
+          { error: "sign_in_required", message: "Sign in with Google first — checkout continues from where you left off.", sign_in_url: signInUrl },
+          401,
+        );
+  }
+  // The page the buyer came from (site-relative), kept on the order so the
+  // return link sends them back to it.
+  let refererPath = "";
+  try {
+    refererPath = new URL(request.headers.get("referer") ?? "").pathname;
+  } catch {
+    refererPath = "";
+  }
+  const returnTo = safeReturnTo(url.searchParams.get("page")) ?? safeReturnTo(refererPath) ?? "/pricing/";
+  const tier = tierForProduct(env, productId);
+  // Our own opaque merchant reference, persisted before the redirect and
+  // echoed back by the provider's success URL.
+  const ref = `ord_${crypto.randomUUID().replace(/-/g, "")}`;
   const client = payClient(env);
   let checkoutUrl = "";
   try {
-    const user = await signedInUser(env, request);
-    if (user) {
-      const result = await client.checkout.authenticated.create({
-        productId,
-        currency: "USD",
-        buyerIdentity: `user_${user.id}`,
-        buyerEmail: user.email || undefined,
-      });
-      checkoutUrl = result?.checkoutUrl ?? "";
-    } else {
-      const result = await client.checkout.anonymous.create({ productId, currency: "USD" });
-      checkoutUrl = result?.checkoutUrl ?? "";
-    }
+    const result = await client.checkout.authenticated.create({
+      productId,
+      currency: "USD",
+      buyerIdentity: `user_${user.id}`,
+      buyerEmail: user.email || undefined,
+      successUrl: `${url.origin}/api/pay/return?order=${encodeURIComponent(ref)}`,
+    });
+    checkoutUrl = result?.checkoutUrl ?? "";
   } catch (error) {
     console.error(`pay_checkout_error: ${error?.message ?? error}`);
-    return json({ error: "checkout_failed", message: "The payment provider did not open a checkout session. Please try again." }, 502);
   }
-  if (!checkoutUrl) return json({ error: "checkout_failed", message: "The payment provider did not return a checkout page. Please try again." }, 502);
-  return new Response(null, { status: 302, headers: { Location: checkoutUrl, "Cache-Control": "no-store" } });
+  if (!checkoutUrl) {
+    return wantsPage
+      ? redirect(`${returnTo}${returnTo.includes("?") ? "&" : "?"}checkout=error`)
+      : json({ error: "checkout_failed", message: "The payment provider did not open a checkout session. Please try again." }, 502);
+  }
+  try {
+    await runSql(
+      env,
+      `INSERT INTO orders (user_id, email, provider_ref, tier, status, period_end, event_id, return_to, created_at)
+       VALUES (?, ?, ?, ?, 'pending', NULL, NULL, ?, ?)`,
+      user.id,
+      (user.email ?? "").trim().toLowerCase(),
+      ref,
+      tier,
+      returnTo,
+      new Date().toISOString(),
+    );
+  } catch (error) {
+    // An order row that cannot be written must not strand the buyer: the
+    // webhook still grants by buyer identity, so log and let them through.
+    console.error(`pay_order_row_error: ${error?.message ?? error}`);
+  }
+  return redirect(checkoutUrl);
 }
-
-async function handlePayReturn(request) {
+// GET /api/pay/return — Waffo sends the buyer's browser here after checkout.
+// A browser goes back to the page the checkout was opened from with
+// ?checkout=success; that page then asks /api/pay/plan until the webhook has
+// granted the plan. A script calling this route gets the order's status.
+async function handlePayReturn(request, env) {
   const url = new URL(request.url);
-  const order = url.searchParams.get("order");
-  if (!order) return textResponse("This return link is missing its order reference. Go back to the site and check your plan under Sign in.", 400);
-  return new Response(null, { status: 302, headers: { Location: "/", "Cache-Control": "no-store" } });
+  const ref = String(url.searchParams.get("order") ?? url.searchParams.get("session_id") ?? "");
+  const wantsPage = (request.headers.get("Accept") ?? "").includes("text/html") || request.headers.get("Sec-Fetch-Mode") === "navigate";
+  const redirect = (location) => new Response(null, { status: 302, headers: { Location: location, "Cache-Control": "no-store" } });
+  if (!ref) {
+    return wantsPage ? redirect("/pricing/?checkout=success") : json({ error: "bad_request" }, 400);
+  }
+  let row = null;
+  try {
+    row = await firstRow(env, `SELECT status, return_to FROM orders WHERE provider_ref = ?`, ref);
+  } catch {
+    row = null;
+  }
+  const base = row?.return_to ?? "/pricing/";
+  const back = `${base}${base.includes("?") ? "&" : "?"}checkout=success`;
+  if (wantsPage) return redirect(back);
+  return json({ status: row?.status === "active" ? "granted" : row?.status ?? "pending" });
 }
-
 async function handlePayWebhook(request, env) {
   const raw = await request.text();
   // Verify the signature first and refuse a notice that does not match with a
@@ -756,7 +749,9 @@ async function handlePayWebhook(request, env) {
   // needs no stored secret. Refuse a notice that does not verify with a
   // definitive 400 — never 5xx, which the provider would retry.
   const client = payClient(env);
-  if (!client) return json({ error: "payment_not_connected" }, 503);
+  // Keys unbound: nothing can be verified, so nothing may be granted — the
+  // same definitive 400 the wrong-signature path answers (backend-contract).
+  if (!client) return json({ error: "invalid_signature" }, 400);
   const signature = request.headers.get("X-Waffo-Signature") ?? "";
   let event;
   try {
@@ -764,6 +759,11 @@ async function handlePayWebhook(request, env) {
   } catch {
     return json({ error: "invalid_signature" }, 400);
   }
+  // Retention: an unconverted checkout row goes after 7 days; active rows
+  // (the entitlement) and refund rows (the audit) are kept.
+  try {
+    await runSql(env, `DELETE FROM orders WHERE status = 'pending' AND created_at IS NOT NULL AND created_at < ?`, new Date(Date.now() - 7 * DAY_MS).toISOString());
+  } catch {}
   const data = event?.data ?? {};
   const type = String(event?.type ?? event?.event_type ?? "");
   const orderId = String(data?.order?.id ?? data?.orderId ?? data?.order_id ?? event?.order_id ?? event?.id ?? "");
@@ -788,9 +788,7 @@ async function handlePayWebhook(request, env) {
       .toLowerCase() || null;
   if (!userId && !orderRow && !buyerEmail) return json({ error: "unknown_order" }, 404);
   const productId = String(data?.product?.id ?? data?.productId ?? data?.product_id ?? "");
-  const tier = productId === env.WAFFO_PRODUCT_PRO_ANNUAL ? "pro_annual"
-    : productId === env.WAFFO_PRODUCT_PRO_MONTHLY ? "pro_monthly"
-    : String(event?.tier ?? "pro_monthly");
+  const tier = tierForProduct(env, productId) || String(event?.tier ?? "");
   const amountUsd = Number(data?.amountUsd ?? data?.amount_usd ?? data?.order?.amountTotal ?? event?.amount_usd ?? 0);
   const eventId = String(event?.id ?? data?.id ?? orderId);
   if (type.includes("refund")) {
@@ -806,11 +804,13 @@ async function handlePayWebhook(request, env) {
   } else if (type.includes("cancel")) {
     await runSql(env, `UPDATE orders SET status = 'cancelled' WHERE provider_ref = ?`, orderId);
   } else {
-    const days = tier === "pro_annual" ? 366 : 31;
+    // An unknown product grants nothing: acknowledge without side effects.
+    if (!tier) return json({ ok: true, ignored: "unknown_product" });
+    const days = /_(yearly|annual)$/.test(tier) ? 365 : 31;
     const periodEnd = new Date(Date.now() + days * DAY_MS).toISOString();
     await runSql(
       env,
-      `INSERT INTO orders (user_id, email, provider_ref, tier, status, period_end, event_id) VALUES (?, ?, ?, ?, 'active', ?, ?)
+      `INSERT INTO orders (user_id, email, provider_ref, tier, status, period_end, event_id, created_at) VALUES (?, ?, ?, ?, 'active', ?, ?, ?)
        ON CONFLICT (provider_ref) DO UPDATE SET status = 'active', period_end = ?, event_id = ?`,
       userId > 0 ? userId : null,
       buyerEmail,
@@ -818,6 +818,7 @@ async function handlePayWebhook(request, env) {
       tier,
       periodEnd,
       eventId,
+      new Date().toISOString(),
       periodEnd,
       eventId,
     );
@@ -835,14 +836,27 @@ async function handlePayPortal(request, env) {
   const user = await signedInUser(env, request);
   if (!user) {
     const signInUrl = `/api/auth/google/start?returnTo=${encodeURIComponent("/api/pay/portal")}`;
-    return wantsPage ? redirect(signInUrl) : json({ error: "sign_in_required", sign_in_url: signInUrl }, 401);
+    return wantsPage ? redirect(signInUrl) : json({ error: "no_buyer_cookie", sign_in_url: signInUrl }, 401);
   }
   const order = await activeOrder(env, user);
-  // Free plan, or the provider's keys are not bound yet (no portal session to
-  // open): the pricing page's manage-or-cancel entry is the place to land.
-  // Once a provider portal session is wired, a subscriber redirects there.
-  if (!order || !paymentConnected(env)) return redirect("/pricing/");
-  return redirect("/pricing/");
+  // Free plan: the pricing page's manage-or-cancel entry is the landing.
+  if (!order) return redirect("/pricing/");
+  if (!paymentConnected(env)) return wantsPage ? redirect("/pricing/") : json({ error: "waffo_not_connected" }, 503);
+  const client = payClient(env);
+  // A subscriber opens the provider's own customer portal for this store,
+  // under the same buyer identity checkout used; if it cannot be opened the
+  // pricing page's manage-or-cancel section is the fallback landing.
+  let portalUrl = "";
+  try {
+    const openPortal = client.customers?.createCustomerPortalLink ?? client.createCustomerPortalLink;
+    const link = typeof openPortal === "function"
+      ? await openPortal.call(client, { storeId: String(env.WAFFO_STORE_ID ?? ""), buyerIdentity: `user_${user.id}` })
+      : null;
+    portalUrl = String(link?.portalUrl ?? "");
+  } catch (error) {
+    console.error(`pay_portal_error: ${error?.message ?? error}`);
+  }
+  return portalUrl ? redirect(portalUrl) : redirect("/pricing/");
 }
 
 // ---- contact -------------------------------------------------------------
@@ -1014,8 +1028,8 @@ export async function handleApi(request, env) {
   const path = url.pathname.replace(/\/+$/, "") || "/";
   try {
     switch (path) {
-      case "/api/check":
-        return await handleCheck(request, env);
+      case "/api/rewrite":
+        return await handleRewrite(request, env);
       case "/api/auth/config":
         return await handleAuthConfig(env);
       case "/api/auth/google/start":
@@ -1031,7 +1045,7 @@ export async function handleApi(request, env) {
       case "/api/pay/checkout":
         return await handlePayCheckout(request, env);
       case "/api/pay/return":
-        return await handlePayReturn(request);
+        return await handlePayReturn(request, env);
       case "/api/pay/webhook":
         return await handlePayWebhook(request, env);
       case "/api/pay/portal":

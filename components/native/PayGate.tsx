@@ -109,7 +109,17 @@ export function usePayReady(): boolean | null {
  * reports the plan ready; while it does not, the same control stays in the
  * tree (disabled, still carrying data-shipsite-checkout) beside a plain
  * coming-soon note. A non-checkout CTA (the free plan's own link) is not gated. */
-export function PlanCheckoutCta({ cta, note }: { cta: PlanCta; note: string }) {
+export function PlanCheckoutCta({
+  cta,
+  note,
+  moment,
+  offer,
+}: {
+  cta: PlanCta;
+  note: string;
+  moment?: string;
+  offer?: string;
+}) {
   const ready = usePayReady();
   const toCheckout = /^\/api\/pay\/checkout(?:[/?#]|$)/.test(cta.href ?? "");
   const gated = toCheckout && ready !== true;
@@ -125,6 +135,9 @@ export function PlanCheckoutCta({ cta, note }: { cta: PlanCta; note: string }) {
             aria-disabled="true"
             data-shipsite-checkout
             data-product={product}
+            data-shipsite-cta
+            data-shipsite-moment={moment ?? "page"}
+            data-shipsite-offer={offer}
           >
             {cta.label}
           </button>
@@ -136,6 +149,9 @@ export function PlanCheckoutCta({ cta, note }: { cta: PlanCta; note: string }) {
           href={cta.href}
           data-shipsite-checkout
           data-product={product}
+          data-shipsite-cta
+          data-shipsite-moment={moment ?? "page"}
+          data-shipsite-offer={offer}
         >
           {cta.label}
         </a>

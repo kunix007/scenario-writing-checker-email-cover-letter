@@ -1,31 +1,25 @@
 {
-  "title": "Cookie Policy",
-  "description": "What this site stores in your browser: essential cookies only, no advertising cookies, and how to clear or block them.",
-  "h1": "Cookie policy",
-  "heroText": "This site keeps browser storage to what the site needs to work. No advertising or cross-site tracking cookies are set, and the free checker sends nothing anywhere.",
-  "ctas": [
-    {
-      "label": "Read the privacy policy",
-      "href": "/privacy/",
-      "primary": true
-    }
-  ],
+  "title": "Cookie Policy — Scenario Writing Checker Email Cover Letter",
+  "description": "Cookie Policy for Scenario Writing Checker Email Cover Letter: data practices, commitments, and how to reach the operator.",
+  "h1": "Cookie Policy",
+  "heroText": "This page states the cookie policy for Scenario Writing Checker Email Cover Letter. Practices change only after this page is updated.",
+  "ctas": [],
   "sections": [
     {
-      "id": "what-is-stored",
-      "title": "What is stored",
-      "body": "Essential browser storage only: a session record that keeps you signed in if you buy a plan, and a record of your plan choice at checkout. Nothing is stored for advertising, and no third-party ad networks run here. Free scoring runs entirely in your browser, so it sets no storage at all."
+      "id": "cookies",
+      "title": "Cookies",
+      "body": "This site uses no non-essential cookies, so no consent banner is required. If analytics or advertising cookies are ever introduced, this policy will be updated first and consent collected as described. To learn which pages help visitors, the live site counts page views and clicks in aggregate. These counts use no cookies, no visitor or session identifier and no storage on your device; individual counts are not linked to each other or to you, and browsers that send Do Not Track or Global Privacy Control are not counted."
     },
     {
-      "id": "controlling-cookies",
-      "title": "Clearing and blocking",
-      "body": "Your browser's settings control storage: clearing site data signs you out and forgets your plan choice, and blocking storage does not stop the free checker from working. Questions about stored data go through the contact form; deletion requests are honoured the same way."
+      "id": "non-affiliation",
+      "title": "Non-Affiliation",
+      "body": "This site is an independent, unofficial reference and is not affiliated with, sponsored by, or endorsed by any product or trademark holder it describes. All trademarks belong to their respective owners."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
     "@type": "WebPage",
-    "name": "Cookie policy",
-    "url": "https://letterfit.net/cookies/"
+    "name": "Cookie Policy",
+    "dateModified": "2026-12-25"
   }
 }

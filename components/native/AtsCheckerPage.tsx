@@ -51,6 +51,7 @@ export function AtsCheckerPage({ content, config }: { content: PageContent; conf
       <a className="skip-link" href="#main">Skip to main content</a>
       <SiteHeader config={config} currentPath="/cover-letter-checker-ats/" />
       <main id="main">
+        <article>
         <section className="hero field-band">
           <div className="ss-container hero-inner">
             <div className="hero-head">
@@ -101,6 +102,7 @@ export function AtsCheckerPage({ content, config }: { content: PageContent; conf
             <a className="btn btn-primary" href="#check">{content.ctas?.[0]?.label ?? t.checkReady}</a>
           </div>
         </section>
+        </article>
       </main>
       <SiteFooter config={config} />
     </>

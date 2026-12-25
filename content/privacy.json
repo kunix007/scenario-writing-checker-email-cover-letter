@@ -19,6 +19,11 @@
       "id": "your-choices",
       "title": "Your choices and contact",
       "body": "There are no accounts required to use the free check. To ask what was stored from a paid rewrite or to have it deleted, write through the form on the contact page with the date you used it. Changes to this policy are posted on this page."
+    },
+    {
+      "id": "your-files",
+      "title": "Your Files",
+      "body": "This tool works on the text you paste, not on uploaded files, so nothing of yours is kept in cloud storage. The free check runs entirely in your browser: your letter and the job description never leave your device. Only the line you choose to have rewritten on a paid plan reaches this site's server, as described above, and it is not shared with anyone else. The site records only anonymous counts about each job (such as how long the letter was and whether it succeeded), never the text itself."
     }
   ],
   "schema": {

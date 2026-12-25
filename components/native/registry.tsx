@@ -5,20 +5,22 @@ import type { Route, SiteConfig } from "../../lib/site-config";
 import type { PageContent } from "../../lib/content";
 
 import HomePage from "./HomePage";
+import AboutPage from "./AboutPage";
 import ContactPage from "./ContactPage";
+import CookiesPage from "./CookiesPage";
+import AtsCheckerPage from "./AtsCheckerPage";
+import CoverLetterExamplesPage from "./CoverLetterExamplesPage";
+import CoverLetterTemplatesPage from "./CoverLetterTemplatesPage";
+import CoverLetterVsJobMatchPage from "./CoverLetterVsJobMatchPage";
+import EmailCheckerPage from "./EmailCheckerPage";
+import HowLongShouldCoverLetterBePage from "./HowLongShouldCoverLetterBePage";
+import HowToWriteCoverLetterPage from "./HowToWriteCoverLetterPage";
+import MethodologyPage from "./MethodologyPage";
 import PricingPage from "./PricingPage";
 import PrivacyPage from "./PrivacyPage";
+import RefundPage from "./RefundPage";
 import RefundsPage from "./RefundsPage";
 import TermsPage from "./TermsPage";
-import AboutPage from "./AboutPage";
-import EmailCheckerPage from "./EmailCheckerPage";
-import MethodologyPage from "./MethodologyPage";
-import CoverLetterExamplesPage from "./CoverLetterExamplesPage";
-import HowToWriteCoverLetterPage from "./HowToWriteCoverLetterPage";
-import HowLongShouldCoverLetterBePage from "./HowLongShouldCoverLetterBePage";
-import AtsCheckerPage from "./AtsCheckerPage";
-import CoverLetterVsJobMatchPage from "./CoverLetterVsJobMatchPage";
-import CoverLetterTemplatesPage from "./CoverLetterTemplatesPage";
 
 // AUTO-COMPOSED by the per-route native authoring pass — entries are
 // merged per route from each accepted patch; hand edits are overwritten.
@@ -34,16 +36,18 @@ export const nativeRoutes: Record<string, ComponentType<NativeRouteProps>> = {
   "/": HomePage,
   "/about/": AboutPage,
   "/contact/": ContactPage,
-  "/email-checker/": EmailCheckerPage,
-  "/methodology/": MethodologyPage,
-  "/cover-letter-examples/": CoverLetterExamplesPage,
-  "/how-to-write-a-cover-letter/": HowToWriteCoverLetterPage,
-  "/how-long-should-a-cover-letter-be/": HowLongShouldCoverLetterBePage,
+  "/cookies/": CookiesPage,
   "/cover-letter-checker-ats/": AtsCheckerPage,
-  "/cover-letter-vs-job-description-match/": CoverLetterVsJobMatchPage,
+  "/cover-letter-examples/": CoverLetterExamplesPage,
   "/cover-letter-templates/": CoverLetterTemplatesPage,
+  "/cover-letter-vs-job-description-match/": CoverLetterVsJobMatchPage,
+  "/email-checker/": EmailCheckerPage,
+  "/how-long-should-a-cover-letter-be/": HowLongShouldCoverLetterBePage,
+  "/how-to-write-a-cover-letter/": HowToWriteCoverLetterPage,
+  "/methodology/": MethodologyPage,
   "/pricing/": PricingPage,
   "/privacy/": PrivacyPage,
+  "/refund/": RefundPage,
   "/refunds/": RefundsPage,
   "/terms/": TermsPage,
 };
