@@ -1,85 +1,24 @@
 {
   "title": "Privacy Policy",
-  "description": "What Scenario Writing Checker Email Cover Letter collects: your pasted draft, the job description, your sign-in email and a payment reference — and how each is handled.",
+  "description": "What the free check keeps on your device, what a paid rewrite sends to the server, and how to ask for deletion.",
   "h1": "Privacy Policy",
-  "heroText": "",
-  "ctas": [
-    {
-      "label": "Refunds",
-      "href": "/refunds/",
-      "primary": false
-    }
-  ],
+  "heroText": "The short version: the free check runs on your own device and your text is never uploaded. Only a line you choose to have rewritten on a paid plan is sent to this site's server.",
+  "ctas": [],
   "sections": [
     {
-      "id": "data",
-      "title": "What we collect and why",
-      "body": "Four kinds of data touch this site. Each has one purpose and one retention rule.",
-      "items": [
-        {
-          "title": "Your draft and the job description",
-          "body": "Sent to an AI provider for analysis only, and not stored after the check: the server keeps no copy and drafts are excluded from logs. They are never used to train AI models."
-        },
-        {
-          "title": "Your sign-in email",
-          "body": "Used for sign-in, free allowance accounting and account recovery. Kept until you delete your account; deletion removes it."
-        },
-        {
-          "title": "Payment reference",
-          "body": "Our payment provider returns an order reference for billing and reconciliation. Card numbers never touch this site. We keep the reference as long as bookkeeping and tax rules require."
-        },
-        {
-          "title": "Usage counts",
-          "body": "Cookieless, aggregate page and interaction counts with no device identifiers. This is not personal information and no profile is built from it."
-        }
-      ]
+      "id": "free-check",
+      "title": "The free check",
+      "body": "Scoring, the itemized findings and the before-and-after comparison are computed in your browser. Your letter, the job description and the results stay on your device; nothing about them is transmitted to us or to anyone else."
     },
     {
-      "id": "cookies",
-      "title": "Cookies",
-      "body": "Only strictly necessary session cookies are used when you sign in. There are no advertising or third-party analytics cookies. If that ever changes, a cookie policy and consent banner ship first."
+      "id": "paid-rewrites",
+      "title": "Paid rewrites and payments",
+      "body": "When you send a line for a paid rewrite, that line and its surrounding context are sent to this site's server, processed by a stronger cloud model, and returned to you. Payment is handled by Stripe; this site does not receive or store your card details."
     },
     {
-      "id": "rights",
-      "title": "Your rights, including California",
-      "body": "California residents have the right to know, delete, correct, and opt out of the sale or sharing of personal information. We do not sell or share personal information. To use any of these rights, write through the [contact form](/contact/). Third-party processors are the AI provider that analyzes drafts and the payment provider that handles subscriptions.",
-      "table": {
-        "columns": [
-          "Your right",
-          "How to use it"
-        ],
-        "rows": [
-          {
-            "cells": [
-              "Know",
-              "Write through the contact form"
-            ]
-          },
-          {
-            "cells": [
-              "Delete",
-              "Write through the contact form"
-            ]
-          },
-          {
-            "cells": [
-              "Correct",
-              "Write through the contact form"
-            ]
-          },
-          {
-            "cells": [
-              "Opt out of sale or sharing",
-              "Write through the contact form"
-            ]
-          }
-        ]
-      }
-    },
-    {
-      "id": "your-files",
-      "title": "Your Files",
-      "body": "Files processed in the cloud are used for that job only and deleted as soon as it finishes. Processing that runs on your device uploads no file. The site records only an anonymous summary of each job (such as its length, format and whether it succeeded), never a file's content or name."
+      "id": "your-choices",
+      "title": "Your choices and contact",
+      "body": "There are no accounts required to use the free check. To ask what was stored from a paid rewrite or to have it deleted, write through the form on the contact page with the date you used it. Changes to this policy are posted on this page."
     }
   ],
   "schema": {
@@ -89,6 +28,7 @@
     "publisher": {
       "@type": "Organization",
       "name": "Scenario Writing Checker Email Cover Letter"
-    }
+    },
+    "url": "https://letterfit.net/privacy/"
   }
 }

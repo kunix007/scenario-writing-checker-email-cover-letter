@@ -1,205 +1,292 @@
 {
-  "title": "Cover Letter Examples by Job — Annotated & Scored",
-  "description": "Cover letter examples for admin, sales, engineering, nursing and new grads — each annotated with the sentences that lose points, plus paste-your-own-letter scoring.",
-  "h1": "Cover letter examples — and what loses points in each one",
-  "heroText": "Five full sample letters, every one annotated from the checker's point of view: the exact sentences that cost points, why, and how to fix them.",
+  "title": "Cover Letter Examples by Job – Annotated & Scored Free",
+  "description": "Annotated cover letter examples by job, with what each strong letter proves. Score any draft you write from them free, in your browser, before you send it.",
+  "h1": "Cover letter examples by job",
+  "heroText": "A good example is not something to copy word for word. It shows what a letter for your job must prove: the right results, in the right order, in the reader's language. Below are the roles job seekers write for most, what the strongest letters for each prove, and how to turn any of them into your own letter and [check my cover letter](/) free before it leaves your outbox.",
   "ctas": [
     {
-      "label": "Check your letter",
+      "label": "Score my letter free",
       "href": "/",
       "primary": true
+    },
+    {
+      "label": "See the 7-step method",
+      "href": "/how-to-write-a-cover-letter/",
+      "primary": false
     }
   ],
   "sections": [
     {
-      "id": "skeleton",
-      "title": "The skeleton every good cover letter shares",
-      "body": "A cover letter isn't an essay or a second resume. It's a short argument that you understood the posting and can back it up. The checker scores every letter against the same six parts. These cover letter examples use that shared skeleton, so differences between roles come from evidence and emphasis rather than a change in format.",
+      "id": "examples-by-role",
+      "title": "Examples by role",
+      "body": "Each row names one thing the letter must prove and the number or detail that proves it. Pick your role, write your own version, then score it.",
       "table": {
+        "caption": "What a strong letter proves, by job",
         "columns": [
-          "Part of the letter",
-          "What the checker looks for"
+          "Job",
+          "What the letter must prove",
+          "Show it with"
         ],
         "rows": [
           {
             "cells": [
-              "Salutation",
-              "A real name if you can find one; \"Dear Hiring Manager\" if you can't. Generic openers like \"To Whom It May Concern\" read as form letters."
-            ]
+              "Data engineer",
+              "Pipelines that scale and stay reliable",
+              "Data volume processed, uptime, runtime cut"
+            ],
+            "status": "working",
+            "recordKey": "example-data-engineer",
+            "evidenceRefs": [
+              "ev_010"
+            ],
+            "observedAt": "2026-12-25",
+            "sourceUrl": "https://resumeworded.com/cover-letters/"
           },
           {
             "cells": [
-              "Opening",
-              "The first sentence should show you read this specific posting — the role, the company, the problem you'd solve. \"I am writing to apply for\" spends your most-read line saying nothing."
-            ]
+              "Business analyst",
+              "Turns messy data into decisions",
+              "Reports shipped, hours saved, stakeholders served"
+            ],
+            "status": "working",
+            "recordKey": "example-business-analyst",
+            "evidenceRefs": [
+              "ev_010"
+            ],
+            "observedAt": "2026-12-25",
+            "sourceUrl": "https://resumeworded.com/cover-letters/"
           },
           {
             "cells": [
-              "Structure",
-              "Three or four short paragraphs: why this job, proof you can do it, and a closing that asks for the interview. A hiring manager should be able to scan it in under a minute."
-            ]
+              "Data scientist",
+              "Models that moved a metric",
+              "Accuracy lift, revenue or cost impact"
+            ],
+            "status": "working",
+            "recordKey": "example-data-scientist",
+            "evidenceRefs": [
+              "ev_010"
+            ],
+            "observedAt": "2026-12-25",
+            "sourceUrl": "https://resumeworded.com/cover-letters/"
           },
           {
             "cells": [
-              "Professional tone",
-              "Confident and concrete, not stiff and not gushing. Flattery (\"your innovative company\") and apologies (\"I may not have experience, but\") both read as weak."
-            ]
+              "SQL developer",
+              "Fast, correct queries at scale",
+              "Query speedups, datasets managed"
+            ],
+            "status": "working",
+            "recordKey": "example-sql-developer",
+            "evidenceRefs": [
+              "ev_010"
+            ],
+            "observedAt": "2026-12-25",
+            "sourceUrl": "https://resumeworded.com/cover-letters/"
           },
           {
             "cells": [
-              "Length discipline",
-              "Short enough that nothing is skimmed. Every line has to earn its place — the checker flags the ones that don't."
-            ]
+              "Supply chain planner",
+              "Fewer stockouts, lower cost",
+              "Inventory reduction, fill rate, savings"
+            ],
+            "status": "working",
+            "recordKey": "example-supply-chain-planner",
+            "evidenceRefs": [
+              "ev_010"
+            ],
+            "observedAt": "2026-12-25",
+            "sourceUrl": "https://resumeworded.com/cover-letters/"
           },
           {
             "cells": [
-              "Match to the job description",
-              "The posting's own words for skills and responsibilities should appear naturally in your proof. A letter that never echoes the description reads as one sent to fifty employers."
-            ]
+              "Program manager",
+              "Programs delivered on time",
+              "Milestones hit, budget held, teams coordinated"
+            ],
+            "status": "working",
+            "recordKey": "example-program-manager",
+            "evidenceRefs": [
+              "ev_010"
+            ],
+            "observedAt": "2026-12-25",
+            "sourceUrl": "https://resumeworded.com/cover-letters/"
+          },
+          {
+            "cells": [
+              "Project manager",
+              "Projects shipped, risks handled",
+              "Deliverables, schedule saved, risks closed"
+            ],
+            "status": "working",
+            "recordKey": "example-project-manager",
+            "evidenceRefs": [
+              "ev_010"
+            ],
+            "observedAt": "2026-12-25",
+            "sourceUrl": "https://resumeworded.com/cover-letters/"
+          },
+          {
+            "cells": [
+              "Product manager",
+              "Products launched and adopted",
+              "Launches, adoption or revenue numbers"
+            ],
+            "status": "working",
+            "recordKey": "example-product-manager",
+            "evidenceRefs": [
+              "ev_010"
+            ],
+            "observedAt": "2026-12-25",
+            "sourceUrl": "https://resumeworded.com/cover-letters/"
+          },
+          {
+            "cells": [
+              "Operations manager",
+              "Processes that run cheaper and faster",
+              "Cost cut, error rate down, volume handled"
+            ],
+            "status": "working",
+            "recordKey": "example-operations-manager",
+            "evidenceRefs": [
+              "ev_010"
+            ],
+            "observedAt": "2026-12-25",
+            "sourceUrl": "https://resumeworded.com/cover-letters/"
           }
-        ]
-      }
-    },
-    {
-      "id": "examples",
-      "title": "Cover letter examples by role",
-      "body": "Each sample below is a complete letter in the style a checker actually receives — good bones, with a few sentences that would cost points. These cover letter examples keep their weak lines in place on purpose, so the annotations have something concrete to mark rather than a polished draft nothing applies to. The next section does the marking.",
-      "items": [
-        {
-          "title": "Administrative assistant",
-          "body": "Dear Hiring Manager,\n\nI am writing to express my keen interest in the Administrative Assistant role. I am a hard-working, detail-oriented team player who always goes above and beyond.\n\nIn my current role at a dental office, I rebuilt the appointment reminder process and no-shows dropped noticeably within two months — the office manager can confirm the numbers.\n\nMy skills include Microsoft Office, scheduling, communication, and teamwork. I am passionate about delivering excellence and would be a great asset to your company.\n\nI look forward to hearing from you.\n\nSincerely,\nJordan Reyes"
-        },
-        {
-          "title": "Sales",
-          "body": "To Whom It May Concern,\n\nI have been in sales for several years and have consistently exceeded my targets. I am a results-driven professional with excellent communication skills and a proven track record.\n\nI would love the opportunity to bring my passion for sales to your innovative company, where I am confident I would thrive.\n\nPlease feel free to contact me at your earliest convenience."
-        },
-        {
-          "title": "Software engineer",
-          "body": "Dear Sir/Madam,\n\nI am applying for the Software Engineer position. I have a strong background in various programming languages and technologies.\n\nAt my last job, I led the migration of our checkout service to TypeScript, and checkout errors fell by a third over one quarter.\n\nI am a fast learner and a team player, and I am confident I could hit the ground running in this role."
-        },
-        {
-          "title": "Registered nurse",
-          "body": "Dear Hiring Manager,\n\nI am writing to apply for the Registered Nurse position at your facility. As a compassionate and caring nurse, patient care is my top priority and I always put my patients first.\n\nOn my 32-bed medical-surgical unit, I precepted new nurses through their first solo shifts and was asked to pilot our unit's new fall-prevention checklist.\n\nI would be honored to join your team and cannot wait to hear from you."
-        },
-        {
-          "title": "New graduate",
-          "body": "Dear Recruiter,\n\nAlthough I do not have direct experience in this field, I believe my coursework has prepared me well. I am a recent graduate with a strong academic background and excellent time-management skills.\n\nFor my senior capstone, I built a scheduling app that two campus departments adopted, and I presented it at the department's spring showcase.\n\nI may not have years of experience, but I make up for it with enthusiasm and a willingness to learn."
-        }
-      ]
-    },
-    {
-      "id": "losing-sentences",
-      "title": "The sentences that lose points, and why",
-      "body": "The lines the checker flags in each sample, and the reason each one costs points.",
-      "items": [
-        {
-          "title": "Administrative assistant",
-          "body": "The opening two sentences spend the letter's most-read lines on filler: an opener that never mentions the posting, then four work-ethic claims with no evidence behind any of them — exactly what the checker exists to catch. The closing line promises excellence and calls the writer a great asset, but nothing earlier in the letter supports either claim."
-        },
-        {
-          "title": "Sales",
-          "body": "“To Whom It May Concern” — the wrongest salutation in the pile when most postings name a contact. “Several years” and “consistently exceeded my targets” — vague where numbers are expected; a sales letter without figures undercuts itself. “Your innovative company” — flattery the checker reads as padding, not research."
-        },
-        {
-          "title": "Software engineer",
-          "body": "“A strong background in various programming languages and technologies” — names nothing from the posting's stack, so it scores nothing on keyword match. “Fast learner and a team player” — stock adjectives that appear in every letter the manager received this week. The TypeScript paragraph is the one that earns its place — no change needed there."
-        },
-        {
-          "title": "Registered nurse",
-          "body": "“As a compassionate and caring nurse” — asserted rather than shown; the precepting sentence already proves it, so this one is redundant weight. “At your facility” — never names the unit or anything from the posting, so the letter reads as a blank to be filled with any hospital's name. “Cannot wait to hear from you” — over-eager closing that tips the tone past professional."
-        },
-        {
-          "title": "New graduate",
-          "body": "“Although I do not have direct experience” — opens with the apology instead of the capstone proof that follows it. “A strong academic background and excellent time-management skills” — vague claims where the capstone result would do the work. “I make up for it with enthusiasm and a willingness to learn” — the same apology again, paid in filler."
-        }
-      ]
-    },
-    {
-      "id": "before-after",
-      "title": "Before and after: the fixes",
-      "body": "One losing line from each letter, rewritten the way the checker's feedback suggests. Cover letter examples teach fastest read as before/after pairs: the same move — trade a claim for a checkable fact — recurs in every role below.",
-      "table": {
-        "columns": [
-          "Role",
-          "Before",
-          "After"
         ],
-        "rows": [
-          {
-            "cells": [
-              "Administrative assistant",
-              "the sample's generic opener (the keen-interest line quoted above).",
-              "“Your posting asks for someone who can own a busy front desk without supervision — that has been my actual job for three years.”"
-            ]
-          },
-          {
-            "cells": [
-              "Sales",
-              "“I have consistently exceeded my targets.”",
-              "“I closed 118% of a $400K annual quota last year selling logistics software to mid-market accounts.”"
-            ]
-          },
-          {
-            "cells": [
-              "Software engineer",
-              "“I have a strong background in various programming languages and technologies.”",
-              "“I work daily in TypeScript, React and Postgres — the exact stack in your posting.”"
-            ]
-          },
-          {
-            "cells": [
-              "Registered nurse",
-              "the sample's generic opener (the “apply for” line quoted above).",
-              "“Your med-surg posting calls for someone comfortable precepting new grads — that was half my year.”"
-            ]
-          },
-          {
-            "cells": [
-              "New graduate",
-              "“Although I do not have direct experience in this field, I believe my coursework has prepared me well.”",
-              "“Two campus departments run on the scheduling app I built for my capstone — I'd like to build the same kind of thing for your team.”"
-            ]
-          }
-        ]
+        "lastCheckedAt": "2026-12-25"
       }
     },
     {
-      "id": "common-mistakes",
-      "title": "The three mistakes behind most lost points",
-      "body": "Almost everything the checker flags across the samples above comes down to one of these.",
+      "id": "annotated",
+      "title": "What the annotations cover",
+      "body": "Every line you write is judged on one question: does it prove something the reader cares about, or does it only claim it?",
       "items": [
         {
-          "title": "Empty filler phrases",
-          "body": "\"Team player\", \"hard-working\", \"goes above and beyond\", \"proven track record\", \"passionate about excellence\", \"hit the ground running\". They're true of everyone who applies, so they distinguish no one — and they crowd out the one concrete sentence that would have."
+          "title": "Quantified achievements",
+          "body": "A duty tells the reader what your job was; a number tells them how well you did it. Two sentences with numbers is the working minimum for a [cover letter review](/methodology/) to call wording strong."
         },
         {
-          "title": "Letters that are too long",
-          "body": "Padding shows up as restated claims, a skills list that repeats the resume, and closings that keep talking after the ask. Managers skim; whatever they skim past might as well not be there."
+          "title": "Weak phrases",
+          "body": "Phrases like \"team player\" and \"hard worker\" prove nothing, because anyone can write them. The annotations flag each one and ask for the act that shows it instead."
         },
         {
-          "title": "Missing or wrong salutations",
-          "body": "\"To Whom It May Concern\" and \"Dear Sir/Madam\" signal a mass-sent letter, and they're the easiest thing on the page to get right — most postings, company sites or LinkedIn pages name a contact."
+          "title": "The job, named early",
+          "body": "The job title and company belong in the first paragraph. A letter that names neither could have gone to anyone, and readers treat it that way."
+        },
+        {
+          "title": "Sentence rhythm",
+          "body": "If more than half your sentences start with \"I\", the letter reads as a monologue. The annotations count them and suggest openings that lead with the result or the company."
         }
       ]
     },
     {
-      "id": "check-your-own",
-      "title": "Now check your own letter",
-      "body": "The annotations above are this site's checker run on samples. Point it at your own draft: paste your letter and the job description you're targeting, and you'll get a score out of 100 with itemized fixes — which sentences lose points, why, and how to rewrite them. The instant pre-check (structure, tone, length, filler phrases and keyword match) runs free with no sign-in; the scoring basis is published on our [methodology page](/methodology/), and the same engine powers our [job email checker](/email-checker/) if you're sending your application by email. If you're starting from a blank page rather than fixing a draft, [how to write a cover letter, step by step](/how-to-write-a-cover-letter/) takes you through the same six parts in order. And if your worry is the automated screen — whether an applicant tracking system can parse your letter and find the posting's keywords — the [ATS cover letter checker](/cover-letter-checker-ats/) scores for that specifically. [cover letter checker pricing](/pricing/) lays out what the Free plan includes and what the Pro plan adds if you check letters every week. If you would rather start from a fill-in structure, the [copyable cover letter templates](/cover-letter-templates/) give you the frame for a specific situation — no experience, career change, referral or follow-up."
+      "id": "score-your-example",
+      "title": "Score your version in the browser",
+      "body": "The examples show the standard; the checker tells you whether your draft meets it.",
+      "steps": [
+        {
+          "title": "Pick your role",
+          "body": "Find the row above that matches the job you are applying to, and read what its letter must prove."
+        },
+        {
+          "title": "Write your own letter",
+          "body": "Do not copy the example. Write your letter so it proves the same things with your own results."
+        },
+        {
+          "title": "Paste and score",
+          "body": "Paste your letter and the job description into the [free cover letter checker](/) on your home screen. You get a total score with notes on tone, structure, length, wording and keyword match, all computed on your own device."
+        },
+        {
+          "title": "Fix and recheck",
+          "body": "Change what the notes flag, paste the new version, and see your before/after score. Stop when the remaining notes are ones you accept."
+        }
+      ]
+    },
+    {
+      "id": "where-examples-come-from",
+      "title": "Where these role lists come from",
+      "body": "The roles above mirror the job families recruiting tools collect letters for: [Resume Worded](https://resumeworded.com/cover-letters/) curates proven sample letters across data, analytics and manager roles (as of 25 Dec 2026), and [Teal](https://www.tealhq.com/tools/cover-letter-checker) grades letters on job naming, numbers and word count (as of 25 Dec 2026). The annotations here are written from what those standards share, not from any single tool.",
+      "image": {
+        "src": "/images/what-we-check-recruiter.jpg",
+        "alt": "A job seeker filling in an application beside a hiring manager",
+        "credit": "Sora Shimazaki via Pexels",
+        "sourceUrl": "https://www.pexels.com/photo/woman-filling-job-application-form-in-office-with-boss-5668858/"
+      }
     }
   ],
   "faq": [
     {
-      "question": "How do I adapt one of these examples without copying it?",
-      "answer": "Borrow the skeleton, not the sentences. Keep the shape — specific opening, one concrete proof paragraph, a clean ask — and replace every claim with something only you can say: your real numbers, your real project, the actual words of your posting. Recycled sentences are exactly what checkers and hiring managers are both tuned to spot. Before you send it, the [cover letter vs job description match](/cover-letter-vs-job-description-match/) walkthrough shows how to check the tailored letter against the posting line by line."
+      "question": "Are these full example letters I can copy?",
+      "answer": "No. Each role gives you the standard the letter must meet, which transfers to any job posting. A copied letter proves nothing about you; the same structure filled with your own numbers does. Write your version, then score it free before sending."
     },
     {
-      "question": "How long should a cover letter be?",
-      "answer": "One page, in three or four short paragraphs. If a paragraph's only job is restating something another paragraph already said, cut it — that's where most over-length letters lose their points. The [cover letter length guide](/how-long-should-a-cover-letter-be/) shows where the 250–400 range comes from and the one edit that brings a long draft back inside it."
+      "question": "What makes a letter's wording weak?",
+      "answer": "Claims without evidence. \"Strong communicator\" is weak; \"briefed 12 sales reps weekly\" is strong. The review flags weak phrases and asks for the number or act that proves each claim, so the reader can check it."
     },
     {
-      "question": "What do hiring managers actually look for?",
-      "answer": "Three things, in the order they look: evidence you read their posting (not a letter that could go to anyone), one or two concrete results with numbers, and a structure they can scan in under a minute. Everything the checker flags — filler, length, generic salutations — is a failure against one of those three."
+      "question": "Should I write a different letter for every job?",
+      "answer": "Yes. The structure stays the same, but the role, company and numbers you lead with should match each posting. Rechecking a letter against each new job description takes about a minute and shows which sentences to swap."
+    },
+    {
+      "question": "Does the checker cost anything?",
+      "answer": "Scoring runs free on your own device, with no sign-in and no daily limit. The only paid feature is cloud rewrites, sold on the plans page."
     }
-  ]
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Article",
+        "headline": "Cover letter examples by job",
+        "author": {
+          "@type": "Organization",
+          "name": "Scenario Writing Checker Email Cover Letter"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "name": "Scenario Writing Checker Email Cover Letter"
+        },
+        "url": "https://letterfit.net/cover-letter-examples/"
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Are these full example letters I can copy?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Each role gives you the standard the letter must meet, which transfers to any job posting. Write your version, then score it free before sending."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What makes a letter's wording weak?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Claims without evidence. \"Strong communicator\" is weak; \"briefed 12 sales reps weekly\" is strong."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Should I write a different letter for every job?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. The structure stays the same, but the role, company and numbers you lead with should match each posting."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does the checker cost anything?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Scoring runs free on your own device, with no sign-in and no daily limit."
+            }
+          }
+        ]
+      }
+    ]
+  }
 }

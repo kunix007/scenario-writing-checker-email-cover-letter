@@ -1,166 +1,150 @@
 {
   "title": "Pricing – Cover Letter Checker Plans",
-  "description": "Start free, upgrade when you're applying in earnest. Free: 60 AI checks a month. Pro: 120 checks, $1.95 first month, then $9/mo. Cancel anytime.",
-  "h1": "Cover letter checker pricing",
-  "heroText": "",
+  "description": "Free scoring on your device, paid cloud rewrites from $4 for your first month. See what each plan costs and what it unlocks before you buy.",
+  "h1": "Pricing for the cover letter checker",
+  "heroText": "These plans are for job seekers who send applications often and want more than the free score: a rewrite of the weak lines. The free check stays free on your own device, with no sign-up.",
   "ctas": [
     {
-      "label": "Start free",
+      "label": "Score a letter free",
       "href": "/",
-      "primary": false
+      "primary": true
     }
   ],
   "sections": [
     {
       "id": "plans",
-      "title": "One checker, three plans",
-      "body": "Every check works the same way: paste your letter and the job description, get a score out of 100 with itemized feedback. Free covers a full application cycle; Pro is for people sending many applications a week. Paid plans are cancel anytime: your plan runs to the end of the period you paid for and then stops, and a charge made in error or one you didn't authorize is refunded — the details are on our [refunds & cancellation](/refunds/) page.",
+      "title": "Plans",
+      "body": "Pick by how many rewrites you need a month. Every paid plan includes everything in the free check.",
       "items": [
         {
-          "title": "Free",
-          "badge": "No card, no trial",
-          "price": "$0",
-          "pricePer": "free forever",
-          "body": "The full checker, free: instant pre-check on every run (structure, tone, length, filler phrases and keyword match against the job description), plus up to 60 full AI checks a month once you're signed in — nothing to cancel.",
-          "cta": { "label": "Start free", "href": "/" }
+          "title": "Free — $0",
+          "body": "The full check on your device: a total score with itemized feedback on tone, structure, length, wording and keyword match against your pasted job description. No sign-up, no daily count. No cloud rewrites."
         },
         {
-          "title": "Pro",
-          "badge": "New-customer intro",
-          "price": "$1.95",
-          "priceStrike": "$9",
-          "pricePer": "first month, then $9/mo billed monthly",
-          "body": "For heavy senders: 120 full AI checks a month instead of 60, each one comparing your letter with the job description it targets. Everything in Free is included.",
-          "priceTerms": "The intro month is for new customers, once.",
-          "cta": { "label": "Get Pro — $1.95 first month, then $9/month", "href": "/api/pay/checkout?plan=pro", "product": "pro" }
+          "title": "Rewrite — $4 for your first month, then $12/mo",
+          "body": "New customers pay $4 for the first month instead of $12/mo. 150 cloud rewrites a month: send a weak line to a stronger cloud model and get it back rewritten. Renews at $12/mo."
         },
         {
-          "title": "Pro annual",
-          "badge": "Best value",
-          "featured": true,
-          "price": "$7.50",
-          "pricePer": "/mo",
-          "priceNote": "save 17% — billed $90 yearly",
-          "body": "The same plan as monthly Pro at the year's rate: 120 full AI checks a month for a job search that will run longer than three months.",
-          "priceTerms": "Beside monthly Pro (its card above): twelve months on monthly billing total $108, so the yearly plan saves 17%. A first year on monthly costs $100.95 with the new-customer intro month applied; from the second year on, the yearly plan saves $18 a year.",
-          "cta": { "label": "Get Pro annual — $90 a year", "href": "/api/pay/checkout?plan=pro-annual", "product": "pro-annual" }
+          "title": "Rewrite yearly — $8/mo",
+          "body": "The same 150 cloud rewrites a month at $8/mo, save 33%. Billed $96 yearly. Cancels anytime, keeping the month you paid for."
+        },
+        {
+          "title": "Pro — $24/mo",
+          "body": "600 cloud rewrites a month for a heavy application season or a whole team of applicants. Renews monthly; cancel anytime."
+        },
+        {
+          "title": "Pro yearly — $20/mo",
+          "body": "The same 600 cloud rewrites a month at $20/mo, save 17%. Billed $240 yearly."
         }
       ]
     },
     {
       "id": "comparison",
       "title": "What separates the plans",
-      "body": "Everything else in Pro is in Free too; these rows are the differences.",
+      "body": "The free check is identical everywhere; only rewrites differ.",
       "table": {
-        "caption": "Free vs Pro",
+        "caption": "Plan differences",
         "columns": [
           "Free",
-          "Pro"
+          "Rewrite",
+          "Rewrite yearly",
+          "Pro",
+          "Pro yearly"
         ],
         "rows": [
           {
             "cells": [
-              "Checks without signing in",
-              "2 a day"
+              "Device score and itemized check",
+              "Yes",
+              "Yes",
+              "Yes",
+              "Yes"
             ],
             "status": "working",
-            "recordKey": "plan-anon",
-            "observedAt": "2026-12-05T17:30:43.863Z"
+            "recordKey": "plan-device-score",
+            "observedAt": "2026-12-25"
           },
           {
             "cells": [
-              "Full AI checks a month",
-              "60"
+              "Cloud rewrites per month",
+              "0",
+              "150",
+              "150",
+              "600"
             ],
             "status": "working",
-            "recordKey": "plan-quota",
-            "observedAt": "2026-12-05T17:30:43.863Z"
+            "recordKey": "plan-rewrites",
+            "observedAt": "2026-12-25"
           },
           {
             "cells": [
-              "Score movement on re-checks",
-              "Score and issue list"
+              "Effective monthly price",
+              "$0",
+              "$12/mo ($4 first month)",
+              "$8/mo",
+              "$24/mo"
             ],
             "status": "working",
-            "recordKey": "plan-recheck",
-            "observedAt": "2026-12-05T17:30:43.863Z"
-          },
-          {
-            "cells": [
-              "First month price",
-              "—"
-            ],
-            "status": "working",
-            "recordKey": "plan-intro",
-            "observedAt": "2026-12-05T17:30:43.863Z"
+            "recordKey": "plan-price",
+            "observedAt": "2026-12-25"
           },
           {
             "cells": [
               "Billing",
-              "Free"
+              "—",
+              "Monthly",
+              "$96 yearly",
+              "Monthly"
             ],
             "status": "working",
             "recordKey": "plan-billing",
-            "observedAt": "2026-12-05T17:30:43.863Z"
+            "observedAt": "2026-12-25"
           }
         ],
-        "lastCheckedAt": "2026-12-05T17:30:43.863Z"
+        "lastCheckedAt": "2026-12-25"
       }
     },
     {
-      "id": "guarantee",
-      "title": "If a check misleads you",
-      "body": "Tell us what the checker got wrong and we'll look at it — refunds follow our refunds policy.",
-      "items": []
+      "id": "faq",
+      "title": "Billing questions",
+      "body": "Answers to the questions buyers ask about renewals, allowances and refunds. The four below cover most of it; refund terms have their own page."
     }
   ],
   "faq": [
     {
-      "question": "Can I cancel Pro?",
-      "answer": "Yes, month to month. Use the [Manage or cancel your subscription](/api/pay/portal) link on this page — it opens your billing portal, where you cancel in a click. The plan runs to the end of the period you paid for and doesn't renew."
+      "question": "What happens when I cancel?",
+      "answer": "Cancel anytime from your account. You keep the rewrites and features until the end of the period you already paid for; nothing renews after that. Details are on the refunds and cancellation page."
     },
     {
-      "question": "What does the $1.95 first month renew at?",
-      "answer": "The regular monthly rate on [the Pro card above](#plans). The intro month is a one-time price for new customers only; from the second month your card is simply charged that regular monthly rate unless you switch to the yearly plan or cancel."
+      "question": "Do unused rewrites roll over?",
+      "answer": "Rewrites reset at the start of each billing cycle. A month with 150 rewrites gives you 150 for that month; unused ones do not carry into the next."
     },
     {
-      "question": "How do I ask for a refund?",
-      "answer": "Use the form on our contact page with the email you paid from. Our refunds page explains what qualifies; first-month buyers are covered like any other subscriber."
+      "question": "Is the first-month offer for everyone?",
+      "answer": "The $4 first month is for new customers only, on the monthly Rewrite plan. After that first month the plan renews at the regular monthly price."
     },
     {
-      "question": "What payment methods can I use?",
-      "answer": "Cards through our payment processor. Nothing is stored on our servers — the processor handles the card details, and your letters are never sent to it."
-    },
-    {
-      "question": "What do you do with my letter and payment details?",
-      "answer": "Your letter is checked and, in the free tier's cloud run, deleted when the job finishes. We never see your card details. The full policy is on our privacy page."
+      "question": "How do refunds work?",
+      "answer": "Refund terms, including when a refund applies and how to request one, are set out on the refunds and cancellation page. Cancelling stops the next charge immediately."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
     "@graph": [
       {
-        "@type": "Product",
-        "name": "Scenario Writing Checker Email Cover Letter — Pro",
-        "description": "120 full AI cover letter checks a month against your target job description, with before/after scoring on re-checks.",
-        "brand": {
-          "@type": "Brand",
-          "name": "Scenario Writing Checker Email Cover Letter"
-        },
-        "offers": [
+        "@type": "BreadcrumbList",
+        "itemListElement": [
           {
-            "@type": "Offer",
-            "name": "Pro",
-            "price": "9.00",
-            "priceCurrency": "USD",
-            "category": "subscription"
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home",
+            "item": "https://letterfit.net/"
           },
           {
-            "@type": "Offer",
-            "name": "Pro annual",
-            "price": "90.00",
-            "priceCurrency": "USD",
-            "category": "subscription"
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Pricing",
+            "item": "https://letterfit.net/pricing/"
           }
         ]
       },
@@ -169,18 +153,34 @@
         "mainEntity": [
           {
             "@type": "Question",
-            "name": "Can I cancel Pro?",
+            "name": "What happens when I cancel?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Yes, anytime. You keep your plan until the end of the period you paid for."
+              "text": "Cancel anytime from your account. You keep the rewrites and features until the end of the period you already paid for; nothing renews after that."
             }
           },
           {
             "@type": "Question",
-            "name": "What does the $1.95 first month renew at?",
+            "name": "Do unused rewrites roll over?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "The regular monthly Pro rate shown on the pricing cards. The intro price applies to a new customer's first month only."
+              "text": "Rewrites reset at the start of each billing cycle. Unused ones do not carry into the next."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is the first-month offer for everyone?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "The $4 first month is for new customers only, on the monthly Rewrite plan. After that first month the plan renews at the regular monthly price."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How do refunds work?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Refund terms are set out on the refunds and cancellation page. Cancelling stops the next charge immediately."
             }
           }
         ]

@@ -1,35 +1,65 @@
 {
-  "title": "Terms of Service",
-  "description": "The terms for using Scenario Writing Checker Email Cover Letter: acceptable use, what the check feedback is and is not, liability and account termination.",
+  "title": "Terms of Service – Cover Letter Checker",
+  "description": "The terms that govern your use of Scenario Writing Checker Email Cover Letter: the free checker, paid plans, your content and our limits.",
   "h1": "Terms of Service",
-  "heroText": "",
-  "ctas": [],
+  "heroText": "These terms govern your use of letterfit.net, the cover letter and email checking service run by Scenario Writing Checker Email Cover Letter. By using the site you accept them.",
+  "ctas": [
+    {
+      "label": "Read the refund policy",
+      "href": "/refunds/",
+      "primary": false
+    }
+  ],
   "sections": [
     {
-      "id": "use",
-      "title": "Using the service",
-      "body": "Check letters you wrote and job descriptions you're actually applying to. Don't submit content you have no right to use, don't try to exceed the plan limits or disrupt the service, and don't resell access. We may suspend accounts that do."
+      "id": "service",
+      "title": "What the service does",
+      "body": "The site offers a free writing checker and optional paid plans.",
+      "items": [
+        {
+          "title": "Free checking",
+          "body": "The scoring tool runs in your own browser on the text you paste. Scores and feedback are estimates to help you edit, not guarantees about hiring outcomes."
+        },
+        {
+          "title": "Paid plans",
+          "body": "Paid plans add cloud-based rewrites of your text, billed through Stripe and renewing each period until you cancel. Plan prices and allowances are listed on the pricing page."
+        },
+        {
+          "title": "No professional advice",
+          "body": "The service does not provide legal, career-coaching or recruitment services, and no result it returns is a promise of an interview or an offer."
+        }
+      ]
     },
     {
-      "id": "no-guarantee",
-      "title": "What the feedback is",
-      "body": "Check results are AI-generated writing assistance, measured against common recruiter expectations for tone, structure, length, wording and keyword match. They are not a guarantee of an interview, an ATS pass, a hiring decision or any job outcome, and they are not human expert review."
+      "id": "your-content",
+      "title": "Your content",
+      "body": "You keep all rights to the letters, emails and job descriptions you paste or rewrite. You grant us only the limited right to process that text to run the feature you asked for. Don't paste content you have no right to use, or anyone's personal data beyond what the checking task needs."
+    },
+    {
+      "id": "acceptable-use",
+      "title": "Acceptable use",
+      "body": "Don't use the service to spam employers, submit applications on others' behalf without consent, or attempt to overload, reverse-engineer or resell the site. We may suspend access for abuse."
     },
     {
       "id": "liability",
-      "title": "Liability and availability",
-      "body": "The service is provided as is. To the fullest extent the law allows, our total liability for any claim connected to the service is limited to the amount you paid us in the twelve months before the claim. Nothing here limits liability that cannot be limited by law."
+      "title": "Disclaimers and liability",
+      "body": "The service is provided as is. To the extent law allows, we are not liable for indirect or consequential loss, including missed job opportunities, from use of or reliance on the tool. Nothing here limits liability that cannot be limited by law."
     },
     {
-      "id": "termination",
-      "title": "Ending your account",
-      "body": "You can stop using the service and delete your account at any time. Paid subscriptions can be cancelled whenever you like from the billing portal — the \"Manage or cancel your subscription\" link on the [pricing page](/pricing/) — and a cancelled plan runs to the end of the period already paid for. We can suspend or terminate an account that breaks these terms. If a paid plan ends this way for a breach, see the [Refunds & Cancellation](/refunds/) conditions; data handling on termination is in the [Privacy Policy](/privacy/)."
+      "id": "changes",
+      "title": "Changes and governing terms",
+      "body": "We may update these terms as the service changes; the current version on this page applies to your use. Questions go through the contact page. Cancellation and refund terms are set out separately in the refund policy."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
     "@type": "Article",
     "headline": "Terms of Service",
+    "url": "https://letterfit.net/terms/",
+    "author": {
+      "@type": "Organization",
+      "name": "Scenario Writing Checker Email Cover Letter"
+    },
     "publisher": {
       "@type": "Organization",
       "name": "Scenario Writing Checker Email Cover Letter"

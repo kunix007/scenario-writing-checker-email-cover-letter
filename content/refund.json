@@ -1,0 +1,31 @@
+{
+  "title": "Refund Policy",
+  "description": "The site's refund and cancellation policy lives on the refunds page, with the request steps and the response time.",
+  "h1": "Refund policy",
+  "heroText": "The refund and cancellation policy is kept on one page so every promise has one home: cancellation terms, when a refund is due, and how to request one.",
+  "ctas": [
+    {
+      "label": "Read the refund policy",
+      "href": "/refunds/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "policy-home",
+      "title": "Where the policy lives",
+      "body": "The refunds page carries the full policy: what cancelling does to your allowance, the 14-day first-purchase refund, and how billing errors are handled. This short page exists so older links to /refund/ still land somewhere true."
+    },
+    {
+      "id": "quick-request",
+      "title": "Need money back now?",
+      "body": "Go straight to the request steps on the refunds page, or write through the contact form with the email you paid with and the charge date."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Refund policy",
+    "url": "https://letterfit.net/refund/"
+  }
+}

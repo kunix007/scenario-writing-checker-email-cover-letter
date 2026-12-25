@@ -1,38 +1,134 @@
 {
-  "title": "Cancel subscription refund — Refunds & Cancellation – Cover Letter",
-  "description": "Cancel Pro anytime and keep your plan until the end of the paid period. How the $1.95 first month is treated, and how to request a refund.",
-  "h1": "Refunds & Cancellation",
-  "heroText": "",
-  "ctas": [],
+  "title": "Refunds & Cancellation – Cover Letter Checker Plans",
+  "description": "How to cancel a plan, what happens to your allowance, and when a refund is due. Refund requests go through the contact form and are answered by the site owner.",
+  "h1": "Refunds and cancellation",
+  "heroText": "Plans renew monthly or yearly and can be cancelled at any time; cancelling keeps your allowance until the end of the period you paid for. This page states when money comes back and exactly how to ask.",
+  "ctas": [
+    {
+      "label": "See plan prices",
+      "href": "/pricing/",
+      "primary": true
+    },
+    {
+      "label": "Request a refund",
+      "href": "/contact/",
+      "primary": false
+    }
+  ],
   "sections": [
     {
       "id": "cancelling",
-      "title": "Cancelling your subscription",
-      "body": "Cancel anytime from your account settings. Your plan stays active until the end of the period you already paid for, then it simply ends — no further charge. The 120 monthly checks stay available until that date."
+      "title": "Cancelling a plan",
+      "body": "Cancel in your account settings, or ask through the contact form if you cannot sign in.",
+      "items": [
+        {
+          "title": "What cancelling does",
+          "body": "Your plan stops renewing at the end of the period you paid for. Until then your full allowance stays live: 150 cloud rewrites a month on Rewrite, 600 on Pro."
+        },
+        {
+          "title": "Yearly plans",
+          "body": "A yearly plan ($96 a year for Rewrite, $240 a year for Pro) stops at its renewal date. The months already paid are not refunded mid-cycle unless the refund rules below apply."
+        },
+        {
+          "title": "The intro price",
+          "body": "The \"$4 for your first month — new customers only\" offer applies to the first billing period only. Cancelling during it still keeps the paid month live."
+        }
+      ]
     },
     {
-      "id": "refunds",
-      "title": "When you get a refund",
-      "body": "If you were charged in error, or a charge you didn't authorize went through, you get your money back. A used subscription period is otherwise not refunded, because the checks are delivered as the month runs. If a refund is due, it goes back to the original payment method."
+      "id": "when-a-refund-is-due",
+      "title": "When a refund is due",
+      "body": "Two cases get money back without argument; anything else is judged by the owner.",
+      "items": [
+        {
+          "title": "First subscription, within 14 days",
+          "body": "If your first paid month or year did not do what the plans page says it does, write within 14 days of the charge and the full amount comes back."
+        },
+        {
+          "title": "A billing error",
+          "body": "A double charge, a charge after you cancelled, or a wrong amount is refunded in full, whenever it happened."
+        },
+        {
+          "title": "Other cases",
+          "body": "Late-cancelled renewals and partial periods are judged case by case. Say what happened and what would make it right; the owner answers every request."
+        }
+      ]
     },
     {
-      "id": "first-month",
-      "title": "The $1.95 first month",
-      "body": "The $1.95 first month is a new-customer price. It applies once, never again to the same customer, and it does not return after a cancellation — a re-subscription starts at the regular price. It renews at $9 a month unless you cancel before the first month ends."
+      "id": "how-to-request",
+      "title": "How to request a refund",
+      "body": "Refunds are handled by the site owner, not a ticket queue.",
+      "steps": [
+        {
+          "title": "Write through the form",
+          "body": "Use the message form on the contact page. Include the email you paid with and the date of the charge."
+        },
+        {
+          "title": "Say what went wrong",
+          "body": "One line is enough: what you expected the plan to do and what it did instead, or the billing error you saw."
+        },
+        {
+          "title": "Get the answer",
+          "body": "Refund requests are answered within three business days. Approved refunds return to the original payment method, typically within 5–10 business days."
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "question": "Can I get a refund after I used the rewrites?",
+      "answer": "First-purchase refunds within 14 days apply regardless of use — if the plan did not do what it says, the month is refunded. Later renewals are case by case: a real technical failure is refunded, \"I forgot to cancel\" on a used month usually is not."
     },
     {
-      "id": "how-to-ask",
-      "title": "How to ask for a refund",
-      "body": "Write through the [contact form](/contact/) with the email you signed in with and your order reference, and say what happened. Billing questions that aren't about refunds are answered on the [Pricing](/pricing/) page, and the legal conditions are in the [Terms of Service](/terms/). If your question is about how a check scored your draft instead, you can run it again free on the [job application email checker](/email-checker/) page — no account needed."
+      "question": "What happens to unused rewrites when I cancel?",
+      "answer": "They stay usable until the end of the period you paid for, then stop with the plan. They do not transfer to a later subscription and they are not paid out."
+    },
+    {
+      "question": "Do I lose the intro price if I come back?",
+      "answer": "Yes. \"$4 for your first month\" is for new customers only, so a returning account renews at the regular price."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@type": "Article",
-    "headline": "Refunds & Cancellation",
-    "publisher": {
-      "@type": "Organization",
-      "name": "Scenario Writing Checker Email Cover Letter"
-    }
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "name": "Refunds and cancellation",
+        "publisher": {
+          "@type": "Organization",
+          "name": "Scenario Writing Checker Email Cover Letter"
+        },
+        "url": "https://letterfit.net/refunds/"
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Can I get a refund after I used the rewrites?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "First-purchase refunds within 14 days apply regardless of use. Later renewals are case by case."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What happens to unused rewrites when I cancel?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "They stay usable until the end of the paid period, then stop with the plan."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Do I lose the intro price if I come back?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. The first-month price is for new customers only."
+            }
+          }
+        ]
+      }
+    ]
   }
 }

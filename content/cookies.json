@@ -1,0 +1,31 @@
+{
+  "title": "Cookie Policy",
+  "description": "What this site stores in your browser: essential cookies only, no advertising cookies, and how to clear or block them.",
+  "h1": "Cookie policy",
+  "heroText": "This site keeps browser storage to what the site needs to work. No advertising or cross-site tracking cookies are set, and the free checker sends nothing anywhere.",
+  "ctas": [
+    {
+      "label": "Read the privacy policy",
+      "href": "/privacy/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "what-is-stored",
+      "title": "What is stored",
+      "body": "Essential browser storage only: a session record that keeps you signed in if you buy a plan, and a record of your plan choice at checkout. Nothing is stored for advertising, and no third-party ad networks run here. Free scoring runs entirely in your browser, so it sets no storage at all."
+    },
+    {
+      "id": "controlling-cookies",
+      "title": "Clearing and blocking",
+      "body": "Your browser's settings control storage: clearing site data signs you out and forgets your plan choice, and blocking storage does not stop the free checker from working. Questions about stored data go through the contact form; deletion requests are honoured the same way."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Cookie policy",
+    "url": "https://letterfit.net/cookies/"
+  }
+}

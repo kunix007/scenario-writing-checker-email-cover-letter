@@ -1,80 +1,180 @@
 {
   "title": "How Long Should a Cover Letter Be? Words & Pages",
-  "description": "A cover letter should be one page and roughly 250–400 words. See where that comes from, how to cut or add words, and check your draft's length score free.",
+  "description": "A cover letter should run 250–400 words, under one page. See the word range for your experience level, then check your letter's length and score it free.",
   "h1": "How Long Should a Cover Letter Be?",
-  "heroText": "One page, about 250 to 400 words, in three or four short paragraphs. Here's where that range comes from, how to fit what matters into it, and how to check whether your draft already does.",
+  "heroText": "Most hiring managers expect a cover letter of 250–400 words — half a page to a full page. Shorter, and you haven't shown why you fit the role; longer, and the reader skims or skips. Below you'll find the range for your situation, the rules that move it, and a quick way to score your draft before you send it.",
   "ctas": [
     {
-      "label": "Check your letter's length — free",
+      "label": "Score your letter free",
       "href": "/",
       "primary": true
     },
     {
-      "label": "Read the full writing guide",
-      "href": "/how-to-write-a-cover-letter/"
+      "label": "See the writing steps",
+      "href": "/how-to-write-a-cover-letter/",
+      "primary": false
     }
   ],
   "sections": [
     {
-      "id": "the-answer",
-      "title": "The short answer",
-      "body": "A cover letter should fit on one page and land somewhere between 250 and 400 words, arranged as three or four short paragraphs. That isn't one guide's opinion — it's the range you get when you put the published advice from Indeed, CareerKit, WriterMag and LoopCV side by side. They disagree about the edges; they agree about the shape. Under a page, a few paragraphs, nothing the hiring manager has to scroll or flip for.\n\nIf your draft sits in that window, its length is not your problem — its content probably is, and that's what the rest of this page is about. If it doesn't, the fix table further down shows the fastest cuts and additions."
+      "id": "word-range",
+      "title": "The word range by experience level",
+      "body": "The working range is 250–400 words on one page. Where you sit inside it depends on how much relevant experience you can point to.",
+      "items": [
+        {
+          "title": "Entry level: 200–300 words",
+          "body": "Recruiters hiring for junior roles read for fit, not history. One paragraph tying a course project, internship or part-time job to the posting's requirements is enough; the rest is structure and intent."
+        },
+        {
+          "title": "Mid-career: 300–400 words",
+          "body": "This is where quantified achievements earn their space. One number per paragraph — cut onboarding time 30%, kept 96% of accounts through a migration — beats a list of duties."
+        },
+        {
+          "title": "Senior and executive: 300–400 words",
+          "body": "More experience does not mean more length. At this level the reader wants judgment and scope in three tight paragraphs; the resume already carries the record."
+        },
+        {
+          "title": "Career change: 300–350 words",
+          "body": "Budget two or three lines to connect your old field to the new one. Name the skill that transfers and show it working, or the letter reads as a detour."
+        }
+      ]
     },
     {
-      "id": "why-the-range",
-      "title": "Why the range matters",
-      "body": "The 250–400 word window exists because of how cover letters are actually read: skimmed, not studied. A hiring manager with a stack of applications gives each letter its first pass in well under a minute. Past one page, the skim turns into a skip — the close asking for the interview, the last thing you wrote and the thing you most want read, is the part least likely to get eyes on it.\n\nLength and structure are the same decision. The site's [guide to writing a cover letter](/how-to-write-a-cover-letter/) breaks the letter into three jobs — an opening that names the role, a proof paragraph, and a close that asks for the interview. Three or four short paragraphs is simply what those three jobs fill when nothing is padded. A letter at 600 words usually isn't doing more work; it's doing the same work with repeated internships, doubled adjectives and throat-clearing openers. A letter at 150 words usually isn't being efficient; it's missing the proof paragraph entirely.\n\nSo the range isn't a formatting rule to obey after writing. It's a signal while writing: if you can't fit the letter in the window, something in the structure — not the margins — needs to go."
+      "id": "one-page-limit",
+      "title": "Stay under one page",
+      "body": "A second page is where cover letters get skipped. At standard margins and an 11-point font, 250–400 words fills most of one page with room to breathe; dense whitespace-free blocks read longer than their word count."
     },
     {
-      "id": "what-fits",
-      "title": "What fits in the space",
-      "body": "A letter in the right range has room for exactly three things, and the discipline of the length is what forces you to choose them well:\n\n1. Open with a named reader. Address the hiring manager by name if the posting or LinkedIn gives you one; \"Dear Hiring Manager\" when it doesn't. Your first paragraph names the role and the one thing about it that made you apply — not \"I am writing to express my interest,\" which spends your most-read line on nothing.\n2. Prove one result that matches the posting. Pick the single requirement in the job description you can back hardest, and back it with a concrete outcome — a number, a timeframe, a named project. One proven result beats three asserted skills, and it's also what the checker looks for on [job-description match](/cover-letter-vs-job-description-match/).\n3. Close by asking for the interview. One or two sentences: you'd welcome the chance to discuss the role, and here's how to reach you. No re-summarizing the letter you just wrote.\n\nThat's a letter of roughly 300 words that a skimmer can fully read in one pass. Everything you're tempted to add beyond it — every duty from a decade-old job, every soft skill — is competing with those three things for the same limited attention."
+      "id": "email-body-length",
+      "title": "When the letter is the email",
+      "body": "If your letter is the email body rather than an attachment, aim for 150–250 words with the strongest sentence first. It is usually read on a phone, and the checker built for that format scores the [job application email version](/email-checker/) separately."
     },
     {
-      "id": "worked-example",
-      "title": "The same letter, inside and outside the range",
-      "body": "Here's a proof paragraph the way drafts usually arrive, and then the way it fits the range. The long version isn't wrong in substance — it's wrong in width.\n\nBefore (94 words):\n\n\"In my previous position, I was responsible for handling customer inquiries and complaints, which I did with professionalism and care. I was also involved in streamlining various internal processes, and I worked closely with multiple departments to ensure smooth communication across the organization. During my time there, I noticed that our response times were not as efficient as they could be, so I took the initiative to propose and implement a new triage system for incoming requests. This resulted in a significant improvement in overall customer satisfaction, which was something I was very proud of, and my manager praised the work that I did.\"\n\nAfter (31 words):\n\n\"When our complaint response times slipped past three days, I proposed a triage system for incoming requests — and average response time dropped to under 24 hours within a quarter.\"\n\nNothing was cut that a hiring manager would miss. The responsibility framing, the department liaison, the pride and the manager's praise — all of it was already implied by the result. This is the standard move for most over-length letters: not deleting facts, but deleting the scaffolding around facts."
-    },
-    {
-      "id": "quick-fixes",
-      "title": "Quick fixes for a draft outside the range",
-      "body": "Run your word count, then use the row that matches. Both edits take minutes, and both examples below are the kind of single edit that moves a whole letter back inside the range.",
-      "table": {
-        "columns": ["If your draft is…", "The one edit that brings it back"],
-        "rows": [
-          { "cells": ["Over 400 words", "Delete the scaffolding, not the facts: the responsibility framing, the doubled adjectives and the throat-clearing openers the result already implies."] },
-          { "cells": ["Under 250 words", "Add the missing proof paragraph: one requirement from the posting backed by a concrete outcome — a number, a timeframe, a named project."] }
-        ]
+      "id": "length-check",
+      "title": "How to check your length in four steps",
+      "body": "Length is the easiest problem to fix, and the last thing to fix before sending.",
+      "steps": [
+        {
+          "title": "Count the words",
+          "body": "Paste the draft into the free checker on the home page. It reports length as one scored item, so you see the number and what it costs you at the same time."
+        },
+        {
+          "title": "Cut the repeat lines",
+          "body": "Anything that restates a resume bullet verbatim goes. So do openers like \"I am writing to apply for\" — the subject line and first sentence already say that."
+        },
+        {
+          "title": "Add one number per paragraph",
+          "body": "Swap a vague claim for a measured one. Quantified achievements add credibility without adding many words, which is exactly the trade a too-short letter needs."
+        },
+        {
+          "title": "Re-read it on your phone",
+          "body": "If it scrolls past three or four short paragraphs, it fits the range. If your thumb gets tired, it doesn't."
+        }
+      ],
+      "image": {
+        "src": "/images/how-it-works-paste.jpg",
+        "alt": "Hands pasting a draft cover letter into a laptop",
+        "credit": "Israel Torres via Pexels",
+        "sourceUrl": "https://www.pexels.com/photo/hands-on-laptop-keyboard-17810854/"
       }
     },
     {
-      "id": "check-your-draft",
-      "title": "Check the length — and everything else — free",
-      "body": "You don't have to eyeball this. Paste your finished draft into the [free cover letter checker](/) and you'll see the length score alongside tone, structure and match to the job description — each with specific feedback pointing at the sentences involved, no signup to get the first look.\n\nThe length score is most useful as a loop, not a verdict. Make the edit the fix table suggested, paste the revised draft, and see the score change against your previous check. That re-check is the whole point: it turns \"I think it's shorter now\" into knowing it's right before you hit send.",
+      "id": "wrong-length-signals",
+      "title": "Signs your length is wrong",
+      "body": "Two failure modes, with different fixes.",
       "items": [
         {
-          "title": "Check your letter now",
-          "body": "The checker lives on the home page — paste your draft, add the job description, and read the feedback."
+          "title": "Too long",
+          "body": "Over 450 words or past one page: the reader starts mid-letter or not at all. Cut whole sentences, not words — trimming word by word keeps the weak lines and loses the rhythm."
         },
         {
-          "title": "Want the full method?",
-          "body": "The step-by-step guide walks through the whole letter — opening, proof, close — the structure this page's word count is built to serve."
-        },
-        {
-          "title": "See the range in finished letters",
-          "body": "The annotated examples are all complete letters within the word range, with the sentences that cost points marked."
+          "title": "Too short",
+          "body": "Under 200 words with no numbers usually means one generic paragraph. Add the posting's own keywords against a specific achievement, or run the [letter vs job description match](/cover-letter-vs-job-description-match/) to find what's missing."
         }
       ]
+    },
+    {
+      "id": "closing-check-length",
+      "title": "Check your length now",
+      "body": "Paste your draft, get the word count with the rest of your score."
     }
   ],
   "faq": [
     {
-      "question": "Do the address block and sign-off count toward the word count?",
-      "answer": "No — aim the range at the body paragraphs, the part the hiring manager actually reads. Your contact details, the date and \"Sincerely\" are furniture, not argument."
+      "question": "How long should a cover letter be in pages?",
+      "answer": "Under one page. At standard margins and 10.5–12 point type, 250–400 words fills a single page comfortably. A letter that spills onto a second page is almost always carrying content the resume already covers."
     },
     {
-      "question": "Should a cover letter sent in an email body be shorter?",
-      "answer": "The same discipline applies. An email letter replaces the attachment, not the standard: same three jobs, same one-page-at-a-glance feel, nothing the manager has to keep scrolling through."
+      "question": "How many paragraphs should it have?",
+      "answer": "Three to four: an opening that names the role, one or two body paragraphs with proof, and a short close with a call to action. A five-paragraph letter at 400 words is fine; ten two-line paragraphs are not."
+    },
+    {
+      "question": "Is a shorter letter ever better?",
+      "answer": "Yes. Application forms with small text boxes, internal referrals, and email-body letters all reward 150–250 words. Match the length to where the text will actually be read."
+    },
+    {
+      "question": "Can I check my cover letter for length here for free?",
+      "answer": "Yes. Paste it on the home page and the checker scores length alongside tone, structure, wording and keyword match. The check runs on your own device, needs no sign-up, and your text is never uploaded."
+    },
+    {
+      "question": "Does length affect my score?",
+      "answer": "It is one of the scored items, so a letter far outside the 250–400 word range loses points on that line even if everything else is strong. Fixing it is usually a cut, not a rewrite."
     }
-  ]
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Article",
+        "headline": "How Long Should a Cover Letter Be? Words & Pages",
+        "description": "The word range for a cover letter by experience level, the one-page rule, and how to check your draft's length.",
+        "url": "https://letterfit.net/how-long-should-a-cover-letter-be/",
+        "author": {
+          "@type": "Organization",
+          "name": "Scenario Writing Checker Email Cover Letter"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "name": "Scenario Writing Checker Email Cover Letter"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "How long should a cover letter be in pages?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Under one page. At standard margins and 10.5–12 point type, 250–400 words fills a single page comfortably."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How many paragraphs should it have?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Three to four: an opening that names the role, one or two body paragraphs with proof, and a short close."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is a shorter letter ever better?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Application forms, internal referrals and email-body letters all reward 150–250 words."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does length affect my score?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Length is one of the scored items, so a letter far outside the 250–400 word range loses points on that line."
+            }
+          }
+        ]
+      }
+    ]
+  }
 }

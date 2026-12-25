@@ -1,29 +1,43 @@
 {
   "title": "Contact Us",
-  "description": "Questions about a check result, your plan, billing or your data? Write to the Scenario Writing Checker team through the message form on this page.",
-  "h1": "Contact Us",
-  "heroText": "",
-  "ctas": [],
+  "description": "Write to the people who maintain the scoring rules. Tell us what you were checking and what the tool returned, and we will look into it.",
+  "h1": "Contact",
+  "heroText": "Use the form on this page to reach the person who maintains the checks. Messages are read regularly, and a wrong-looking result is worth reporting even when you fixed it yourself.",
+  "ctas": [
+    {
+      "label": "See how the checks work",
+      "href": "/methodology/",
+      "primary": false
+    }
+  ],
   "sections": [
     {
-      "id": "what-to-write",
-      "title": "What to write",
-      "body": "The form below goes straight to the people running the checker. Use it for anything about your result: a score or finding that looks wrong, a letter the tool mishandled, a question about what a dimension measures. If you are writing about a specific check, paste the letter or the finding text into your message — it saves a round of questions. Bug reports are just as welcome: tell us what you pasted, what you expected and what you saw."
+      "id": "what-to-write-about",
+      "title": "What to write about",
+      "body": "Each kind of message gets a faster answer when it arrives with the right details.",
+      "items": [
+        {
+          "title": "A result that looks wrong",
+          "body": "Paste the letter and job description you used, the score you got, and what you expected instead. Without the input, a result cannot be reproduced."
+        },
+        {
+          "title": "A missing check",
+          "body": "Name the wording, structure or match problem you wanted caught, with a sentence from your letter that shows it."
+        },
+        {
+          "title": "A paid plan or billing question",
+          "body": "Include the email address you paid with and the date of the charge. Refund and cancellation terms are on the refunds and cancellation page."
+        },
+        {
+          "title": "Privacy or deletion",
+          "body": "Say what you sent and when. Only a paid rewrite line is ever stored on the server; the free check sends nothing."
+        }
+      ]
     },
     {
-      "id": "limits",
-      "title": "What we can't do here",
-      "body": "We can't write or rewrite your letter for you — the checker scores and explains, but the letter stays yours. We can't influence individual hiring decisions at companies you applied to, and we can't recover a check you closed before reading: re-run it from the home page, and the pre-check will confirm the same findings instantly. For account, billing and refund questions this form is the right place; you'll get a written answer, not a redirect."
-    },
-    {
-      "id": "response",
-      "title": "How fast we answer",
-      "body": "Messages are read in order, most days within one or two business days. If your message is about a wrong-looking score, expect a concrete reply — what the rule saw in your text and why — rather than a form letter."
-    },
-    {
-      "id": "new-to-the-tool",
-      "title": "New to the checker?",
-      "body": "If you have not run a check yet, [read about Scenario Writing Checker](/about/): how the check works, what it looks for in a draft and a sample report."
+      "id": "what-we-cannot-help-with",
+      "title": "What we cannot help with",
+      "body": "We cannot write your application for you, chase a specific employer for a response, or advise on visa and work-permit questions. For how a score is built, the methodology page explains each check."
     }
   ],
   "schema": {
@@ -33,6 +47,7 @@
     "publisher": {
       "@type": "Organization",
       "name": "Scenario Writing Checker Email Cover Letter"
-    }
+    },
+    "url": "https://letterfit.net/contact/"
   }
 }

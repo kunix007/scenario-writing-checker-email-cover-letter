@@ -1,16 +1,31 @@
 {
   "available": [
+    "/images/about-desk-notes.jpg",
     "/images/closing-interview.jpg",
     "/images/contact-writing-note.jpg",
     "/images/hero-applicant-desk.png",
     "/images/how-it-works-paste.jpg",
+    "/images/limits-phone-kitchen.jpg",
     "/images/vision-manifest.json",
     "/images/what-we-check-recruiter.jpg",
-    "/images/entities/plan-anon.svg",
-    "/images/entities/plan-quota.svg",
-    "/images/entities/plan-recheck.svg",
-    "/images/entities/plan-intro.svg",
-    "/images/entities/plan-billing.svg"
+    "/images/entities/own-tool.svg",
+    "/images/entities/teal-checker.svg",
+    "/images/entities/grammarly-plans.svg",
+    "/images/entities/enhancv-pricing.svg",
+    "/images/entities/clc-pricing.svg",
+    "/images/entities/plan-device-score.svg",
+    "/images/entities/plan-rewrites.svg",
+    "/images/entities/plan-price.svg",
+    "/images/entities/plan-billing.svg",
+    "/images/entities/example-data-engineer.svg",
+    "/images/entities/example-business-analyst.svg",
+    "/images/entities/example-data-scientist.svg",
+    "/images/entities/example-sql-developer.svg",
+    "/images/entities/example-supply-chain-planner.svg",
+    "/images/entities/example-program-manager.svg",
+    "/images/entities/example-project-manager.svg",
+    "/images/entities/example-product-manager.svg",
+    "/images/entities/example-operations-manager.svg"
   ],
   "missing": []
 }

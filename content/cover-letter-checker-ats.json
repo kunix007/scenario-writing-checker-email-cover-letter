@@ -1,113 +1,149 @@
 {
-  "title": "Cover Letter Checker for ATS — Beat the Resume Robots",
-  "description": "A free ATS cover letter check: see how applicant tracking systems parse your letter, which keywords are missing against the job ad, and the formatting that gets letters filtered out.",
+  "title": "Cover Letter Checker for ATS – Beat the Resume Robots",
+  "description": "Applicant tracking systems read your letter before a human does. Check your cover letter for ATS problems — keywords, structure, parsing. Free, no sign-up.",
   "h1": "Cover Letter Checker for ATS",
-  "heroText": "Applicant tracking systems read your cover letter before a human does. Paste your letter and the job ad below for a free ATS cover letter check — keyword matches, missing terms, and the formatting pitfalls that get letters filtered out.",
+  "heroText": "Most mid-size and large employers run applications through an ATS before a person reads any of them. Paste your cover letter and the job description for a free score that flags missing job description keywords, weak structure and wording that parses badly — checked on your own device, no sign-up.",
   "ctas": [
-    { "label": "Run the free ATS check", "href": "#check" }
+    {
+      "label": "Check your letter now",
+      "href": "/",
+      "primary": true
+    },
+    {
+      "label": "See how the score works",
+      "href": "/methodology/",
+      "primary": false
+    }
   ],
   "sections": [
     {
-      "id": "how-ats-filters",
-      "title": "How ATS software filters cover letters",
-      "body": "An applicant tracking system (ATS) is the database behind every job posting. Recruiters rarely read applications one by one: they search and filter inside the ATS, and the ATS scores each application against the posting before a person ever opens it. Three mechanisms decide where your cover letter lands:",
+      "id": "how-ats-reads",
+      "title": "How an ATS reads your letter",
+      "body": "An applicant tracking system is a database with a parser, not a reader. It turns your letter into plain text, matches it against the posting, and ranks you — so what it cannot parse, it cannot credit.",
       "items": [
         {
           "title": "Keyword matching",
-          "body": "Recruiters search the ATS for the posting's exact terms — the job title, required skills, certifications, tools. An ATS cover letter checker looks for the same thing: does your letter contain “registered nurse”, “Salesforce”, “project budget”, or does it only gesture at them with “relevant experience”?\n\nTerms that are true of you should appear in the letter in the posting's own words, not a clever paraphrase the search will never hit."
+          "body": "The system compares your text to the posting's terms. \"Led a team of 5\" matches where \"people-management skills\" may not, if the posting says led."
         },
         {
-          "title": "Parsing",
-          "body": "Before anything is scored, the ATS converts your file into structured fields: name, contact details, work history, and plain text for the letter itself. Parsing is mechanical. A table row can be read across in the wrong order, text inside an image is invisible, and a two-column layout can interleave the halves into gibberish."
+          "title": "Plain-text parsing",
+          "body": "Columns, tables, text boxes and heavy graphics scramble into the wrong order. A cover letter is usually safe because it is prose — which is why structure and wording carry the risk instead."
         },
         {
-          "title": "Ranking and filtering",
-          "body": "Many systems rank applicants by how many required keywords the parsed text contains, and some auto-reject below a threshold. That is why a well-written letter that never says the job's words can lose to a plainer letter that says them — the filter reads words, not promise."
+          "title": "Ranking and screening",
+          "body": "Strong matches rise to the recruiter's queue. A letter with a low keyword match can sit under a resume that ranks, and the human never sees the pair together."
         }
       ]
     },
     {
-      "id": "formatting",
-      "title": "Formatting that gets cover letters filtered out",
-      "body": "Most ATS rejections are not about your writing. They are mechanical failures in how the letter is packaged. These are the pitfalls, and what to do instead:",
-      "table": {
-        "columns": ["Formatting choice", "What goes wrong in the ATS", "What to do instead"],
-        "rows": [
-          { "cells": ["Tables and text columns", "The parser reads across the row or interleaves the columns, scrambling your sentences", "One plain, single-column flow of paragraphs"] },
-          { "cells": ["Graphics, icons and text in images", "Text inside an image is invisible to the parser — it scores nothing", "Every word as real, selectable text"] },
-          { "cells": ["Decorative fonts and tiny sizes", "Some parsers misread unusual glyphs and drop or mangle lines", "A standard font at 10–12pt"] },
-          { "cells": ["Contact details in the header or footer", "Several parsers skip headers and footers entirely", "Put your name and email in the body"] },
-          { "cells": ["A scanned or image-based PDF", "The parser extracts no text at all — the letter reads as blank", "A text-based PDF, or .docx if the posting asks for one"] }
-        ]
+      "id": "what-the-checker-flags",
+      "title": "What this cover letter checker flags",
+      "body": "The checker scores the same lines an ATS weighs, so you fix them before the system sees them.",
+      "items": [
+        {
+          "title": "Missing job description keywords",
+          "body": "It lists the posting's important terms your letter never uses, in the words the posting itself uses — not synonyms it has to guess at."
+        },
+        {
+          "title": "Cover letter structure",
+          "body": "It checks that a named role, proof paragraphs and a clear close all appear where a parser and a recruiter both expect them."
+        },
+        {
+          "title": "Wording that parses badly",
+          "body": "Abbreviations the posting spells out, inconsistent formatting of dates and titles, and phrasing that only works if a human infers the context."
+        },
+        {
+          "title": "Weak, vague lines",
+          "body": "\"Responsible for\" and \"team player\" match nothing and prove less. The checker quotes each one and shows the swap."
+        }
+      ]
+    },
+    {
+      "id": "ats-check-steps",
+      "title": "Check your letter in three steps",
+      "body": "The whole loop runs in under a minute.",
+      "steps": [
+        {
+          "title": "Paste your cover letter",
+          "body": "Plain text straight from your document. The check runs in your browser; the text is never uploaded."
+        },
+        {
+          "title": "Paste the job description",
+          "body": "The keyword match is only as good as its target. Give it the posting you are actually applying to."
+        },
+        {
+          "title": "Fix the flagged lines and recheck",
+          "body": "Work down the itemized findings, then paste the revision to watch the before/after score confirm each fix."
+        }
+      ],
+      "image": {
+        "src": "/images/what-we-check-recruiter.jpg",
+        "alt": "A recruiter reviewing an application at a desk",
+        "credit": "Sora Shimazaki via Pexels",
+        "sourceUrl": "https://www.pexels.com/photo/woman-filling-job-application-form-in-office-with-boss-5668858/"
       }
     },
     {
-      "id": "self-check",
-      "title": "The ATS self-check: five steps before you send",
-      "body": "Run this against every letter, with the job ad open beside it. It takes about ten minutes, and it is exactly what the checker above automates:",
-      "items": [
-        {
-          "title": "1. Headline and job-title keywords",
-          "body": "The job title in the posting should appear in your letter — in your opening line or a short headline under your name (“Application for Operations Manager”). If the posting titles the role differently from your last job title, use the posting's wording first and your real title second."
-        },
-        {
-          "title": "2. Skills keywords from the job ad",
-          "body": "Pull out the hard terms: required skills, tools, certifications, industry words. Each one that is true of you belongs in the letter, in the ad's own phrasing, attached to something you actually did. Skip the ones that are not true — keyword-stuffing a claim a human will see through loses the interview the filter wins you."
-        },
-        {
-          "title": "3. File format",
-          "body": "Send a text-based PDF unless the posting names another format. Never a scan, never a photo of a page, and no pages exported from design tools as images."
-        },
-        {
-          "title": "4. Length",
-          "body": "One page, roughly 250–400 words. Longer letters get skimmed by humans and add nothing to a keyword filter; shorter ones rarely carry enough substance to rank."
-        },
-        {
-          "title": "5. No tables, columns or graphics",
-          "body": "Single column, no tables, no charts, no icons, contact details in the body. If your letter template fights these rules, change the template — the prettiest layout that parses as gibberish scores zero."
-        }
-      ]
-    },
-    {
-      "id": "switch",
-      "title": "Now run the check",
-      "body": "The tool above is the site's [free cover letter checker](/) with the checks that matter to a screening filter in front: the job ad's keywords, the salutation and closing, length, and the filler phrases filters and humans both discount. The check above runs free with no sign-in.",
-      "items": [
-        {
-          "title": "How the score is built",
-          "body": "The [scoring methodology](/methodology/) documents every dimension the checker scores."
-        },
-        {
-          "title": "Write the whole letter",
-          "body": "[How to write a cover letter](/how-to-write-a-cover-letter/) walks the whole letter step by step."
-        },
-        {
-          "title": "What the plans cover",
-          "body": "[Cover letter checker pricing](/pricing/) shows what the Free plan covers and what the Pro plan adds if you check letters each week."
-        },
-        {
-          "title": "Tighten the match, not the prose",
-          "body": "If what needs tightening is the letter’s match with the posting itself, [cover letter vs job description match](/cover-letter-vs-job-description-match/) shows how to align the two before you send."
-        }
-      ]
+      "id": "closing-ats",
+      "title": "Run the ATS check now",
+      "body": "Paste your letter and the posting above, and fix what the score flags."
     }
   ],
   "faq": [
     {
-      "question": "Do applicant tracking systems actually read cover letters?",
-      "answer": "Yes — the same system that parses your resume parses the letter attached to it, into the same searchable record. Whether a human reads it later depends on the employer, but the filter stage sees it either way, so the keywords and the parseable formatting matter before anyone's eyes are involved."
+      "question": "Do ATS read cover letters?",
+      "answer": "Often, yes: many systems parse the whole application, letter included, and match it against the posting. Some recruiters read the letter first because it shows judgment the resume cannot. Write as if both will happen."
     },
     {
-      "question": "Which keywords should my cover letter include?",
-      "answer": "The job title as the posting writes it, plus the required skills, tools and certifications you genuinely have — copied in the ad's own phrasing. A posting that says “B2B pipeline management” should hear “B2B pipeline management” back, not “growing enterprise relationships”."
+      "question": "Which keywords should my cover letter use?",
+      "answer": "The posting's own words for the skills and tools the job names. If it says \"stakeholder management\", use that phrase where you actually did it — the checker lists the exact terms your letter is missing."
     },
     {
-      "question": "What file format should a cover letter be for an ATS?",
-      "answer": "A text-based PDF is the safe default, and .docx where the posting asks for one. The format matters less than what is inside it: selectable text, one column, no tables or graphics, contact details in the body."
+      "question": "Is this tool itself an ATS?",
+      "answer": "No. It scores your letter and tells you what to fix. It never screens, ranks or stores applications, and no employer sees anything you paste."
     },
     {
-      "question": "Is this ATS cover letter check free?",
-      "answer": "Yes. Paste your letter and the job ad, and the check runs free in your browser — no account, and your letter stays on your device. You get a score, the matched and missing keywords, and sentence-level feedback you can act on straight away."
+      "question": "Can I check my cover letter for ATS problems for free?",
+      "answer": "Yes. Paste your letter and the job description and the score comes back on your own device, with no sign-up and nothing uploaded. Cloud rewrites of flagged lines are the paid add-on."
     }
-  ]
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "Cover Letter Checker for ATS",
+        "applicationCategory": "BusinessApplication",
+        "operatingSystem": "Web",
+        "url": "https://letterfit.net/cover-letter-checker-ats/",
+        "description": "Scores a pasted cover letter against a pasted job description for keyword match, structure, wording and parsing problems.",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Do ATS read cover letters?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Often, yes: many systems parse the whole application, letter included, and match it against the posting."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is this tool itself an ATS?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. It scores your letter and tells you what to fix; it never screens, ranks or stores applications."
+            }
+          }
+        ]
+      }
+    ]
+  }
 }
