@@ -89,9 +89,7 @@ export function AtsCheckerPage({ content, config }: { content: PageContent; conf
         <section id="related" className="ss-section">
           <div className="ss-container">
             <p className="ss-body">
-              Keywords pass the screener; the match keeps the reader. The{" "}
-              <a href="/cover-letter-vs-job-description-match/">guide to aligning your letter with the job description</a>{" "}
-              shows which of the posting's terms belong in your letter, and how to check the match before you send.
+              Keywords pass the screener; the match keeps the reader. 
             </p>
           </div>
         </section>

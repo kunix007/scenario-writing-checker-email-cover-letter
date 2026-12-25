@@ -4,6 +4,7 @@
 // rendered head via React's stylesheet precedence, so the link lands beside
 // the site's recipe sheet.
 import "./globals.css";
+import "./checklist.css";
 import AnalyticsTags from "@/components/site/AnalyticsTags";
 
 export const metadata = {

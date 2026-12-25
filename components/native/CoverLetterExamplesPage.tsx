@@ -152,7 +152,7 @@ export function CoverLetterExamplesPage({ content, config }: { content: PageCont
             <p className="ss-body">
               Reading finished letters shows the standard; writing yours meets it. The{" "}
               <a href="/how-to-write-a-cover-letter/">step-by-step guide to writing a cover letter</a>{" "}
-              walks through each part of the letter, then hands the finished draft to the free checker.
+              walks through each part of the letter, then hands the finished draft to the free checker. 
             </p>
           </div>
         </section>

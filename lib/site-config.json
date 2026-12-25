@@ -283,6 +283,17 @@
       "navLabel": "Templates",
       "lastModified": "2026-12-24",
       "canonical": "/cover-letter-templates/"
+    },
+    {
+      "path": "/cover-letter-checklist/",
+      "contentKey": "cover-letter-checklist",
+      "role": "guide",
+      "title": "Cover Letter Checklist: 15 Pre-Send Checks",
+      "description": "Use a 15-point cover letter checklist to catch weak tailoring, evidence, formatting and errors, then revise and re-check your draft before sending.",
+      "index": true,
+      "navLabel": "Checklist",
+      "lastModified": "2026-12-25",
+      "canonical": "/cover-letter-checklist/"
     }
   ],
   "nav": [
@@ -309,6 +320,10 @@
     {
       "label": "Templates",
       "href": "/cover-letter-templates/"
+    },
+    {
+      "label": "Checklist",
+      "href": "/cover-letter-checklist/"
     },
     {
       "label": "How to Write",
@@ -1293,6 +1308,10 @@
         {
           "label": "Cover letter examples",
           "href": "/cover-letter-examples/"
+        },
+        {
+          "label": "Cover letter checklist",
+          "href": "/cover-letter-checklist/"
         },
         {
           "label": "Cover letter templates",

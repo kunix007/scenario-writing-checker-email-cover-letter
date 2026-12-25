@@ -133,7 +133,7 @@ export function HowToWriteCoverLetterPage({ content, config }: { content: PageCo
               the <a href="/email-checker/">email checker</a> before you send. And once the draft mirrors the
               posting's own words, the{" "}
               <a href="/cover-letter-vs-job-description-match/">job-description match guide</a> shows how to
-              check the match the way a recruiter reads it.
+              check the match the way a recruiter reads it. 
             </p>
           </div>
         </section>

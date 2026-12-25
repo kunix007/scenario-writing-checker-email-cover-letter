@@ -1,0 +1,112 @@
+{
+  "title": "Cover Letter Checklist: 15 Pre-Send Checks",
+  "description": "Use a 15-point cover letter checklist to catch weak tailoring, evidence, formatting and errors, then revise and re-check your draft before sending.",
+  "h1": "Cover Letter Checklist: 15 Checks Before You Send",
+  "heroText": "Paste your draft and the job description into the checker below, then use the 15 checks to revise and re-check before sending.",
+  "ctas": [
+    {
+      "label": "Open the cover letter checker",
+      "href": "/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "the-15-checks",
+      "title": "The 15-point pre-send checklist",
+      "body": "Mark each item pass or fail against the draft you will actually send, not the version you remember writing. Work through the groups in order: fix every failed item before moving to the next group, because polishing formatting cannot rescue weak evidence or the wrong role.",
+      "items": [
+        {
+          "title": "1. The right role and company — PASS when both names match the posting exactly.",
+          "body": "Fail if an old employer, a similar title, or a generic phrase such as “your organization” could belong to another application."
+        },
+        {
+          "title": "2. The salutation is addressed to a person or role — PASS when it uses a found contact’s name, or “Dear Hiring Manager.”",
+          "body": "Fail on “To Whom It May Concern,” “Dear Sir/Madam,” or a salutation naming someone outside the hiring process."
+        },
+        {
+          "title": "3. The opening names this opportunity — PASS when the first paragraph identifies the role and connects it to the employer.",
+          "body": "Fail if the opener could be pasted unchanged into another letter."
+        },
+        {
+          "title": "4. The opening is not a biography — PASS when its first sentences give the reader a reason to continue.",
+          "body": "Fail if it leads with “I am writing to apply,” your job-search history, or an apology for your experience."
+        },
+        {
+          "title": "5. Named requirements are answered — PASS when the letter addresses the requirements central to doing the job.",
+          "body": "Fail when it discusses only your overall background while skipping a requirement the posting emphasizes."
+        },
+        {
+          "title": "6. Each main claim has proof — PASS when a concrete example, responsibility, or result supports it.",
+          "body": "Fail on unsupported labels such as “detail-oriented,” “results-driven,” or “excellent communication skills.”"
+        },
+        {
+          "title": "7. Evidence is interpreted for this role — PASS when you explain what the example lets you do for this employer.",
+          "body": "Fail if a strong result merely sits on the page without its relevance to the posting."
+        },
+        {
+          "title": "8. Duties are not simply repeated — PASS when examples show judgment, scope, or outcome rather than mirroring your resume.",
+          "body": "Fail when a paragraph restates job-history bullets in the same order with no added insight."
+        },
+        {
+          "title": "9. Relevant posting language appears naturally — PASS when keywords you genuinely have are used inside accurate sentences.",
+          "body": "Fail on a detached skills list, repeated exact phrases, or claims made only to match the description."
+        },
+        {
+          "title": "10. Company interest is specific and credible — PASS when it cites a stated need, team focus, or problem you can address.",
+          "body": "Fail on praise such as “innovative,” “world-class,” or “your esteemed company” that supplies no reason."
+        },
+        {
+          "title": "11. Tone stays professional — PASS when it is confident, courteous, and free of flattery, apology, or overfamiliar language.",
+          "body": "Fail on “I cannot wait,” “please feel free,” exaggerated claims, or apologies that weaken otherwise valid evidence."
+        },
+        {
+          "title": "12. The closing makes a clear, courteous ask — PASS when it requests a conversation and thanks the reader.",
+          "body": "Fail if it simply ends with “I look forward to hearing from you” or demands a response by a deadline."
+        }
+      ]
+    },
+    {
+      "id": "beyond-the-resume",
+      "title": "Does the letter add anything beyond the resume?",
+      "body": "A hiring manager can already read what your jobs were. The letter earns space by interpreting one piece of that history for this decision: here is the problem I handled, here is what I did, and here is why that matters to the work you posted.\n\nCompare these two approaches:\n\nResume-shaped: “Responsible for scheduling, vendor communication, and monthly reporting.”\n\nRole-directed: “I coordinated scheduling across three teams and rebuilt our monthly reporting handoff, which fits your posting’s emphasis on cross-department coordination and reliable reporting.”\n\nThe second version adds scope, a concrete action, and a reason for the employer to care. You do not need a dramatic percentage for every sentence; a specific process, audience, scale, or observable result is proof. Never invent a figure to make a weak claim sound stronger. If a sentence repeats a resume bullet, keep it only when it supplies context or connects that evidence to a named requirement."
+    },
+    {
+      "id": "tailoring",
+      "title": "Is it tailored to this posting and company?",
+      "body": "Tailoring is not sprinkling the posting’s nouns through a reusable letter. It is a chain of choices: the correct role, a credible reason for this employer, its most important requirements, and evidence that proves you can meet them.\n\nRead the posting once for requirements and once for emphasis. Repeated duties, items listed as essential, and the team’s stated problem usually deserve attention before a long preferred-qualifications list. Then use relevant ATS keywords where they describe something you genuinely did. “Customer onboarding” inside a sentence about improving onboarding handoffs is meaningful; the same phrase four times is stuffing.\n\nCompany detail should lead to a work connection. Instead of admiring the brand, connect its stated expansion, customer promise, or operational priority to your experience. For more background on building the letter around this match, see [how to write a cover letter](/how-to-write-a-cover-letter/). If you want a fuller explanation of keyword and matching checks, visit [the ATS cover letter checker](/cover-letter-checker-ats/)."
+    },
+    {
+      "id": "worked-example",
+      "title": "Worked example: failed checks to revised draft",
+      "body": "Use this sample as your test input in the checker. Keep the posting beside it so you can edit the draft and re-check without losing your place.",
+      "items": [
+        {
+          "title": "Job description to paste",
+          "body": "Customer Support Team Lead at Northstar Clinic. We need someone with experience coaching support agents, improving ticket quality, and reporting on customer response trends. The role works closely with operations to reduce recurring support problems. Please attach your cover letter as a PDF."
+        },
+        {
+          "title": "Editable sample draft",
+          "body": "Dear Hiring Manager,\n\nI am writing to apply for the Customer Support Team Lead position at your innovative company. I am a hard-working, detail-oriented professional with excellent communication skills.\n\nIn my current role at Brightline, I am responsible for supporting customers and working with my team. My resume lists my experience with tickets, coaching, and reporting.\n\nI am passionate about customer service and confident I would be a great asset. Please feel free to contact me.\n\nBest,\nMaya Chen"
+        },
+        {
+          "title": "Exact failed items and quoted lines",
+          "body": "Items 3 and 4 fail: “I am writing to apply” gives no specific reason for Northstar Clinic. Item 6 fails: “hard-working, detail-oriented” and “excellent communication skills” are unsupported labels. Items 7 and 8 fail: “supporting customers and working with my team” supplies no outcome and “My resume lists” sends the reader elsewhere instead of presenting evidence. Item 5 fails: coaching, ticket quality, response trends, and operations are not addressed with proof. Item 10 fails: “your innovative company” is generic flattery. Items 11 and 12 fail: “great asset” overclaims, “Please feel free to contact me” avoids making an interview request, and there is no thanks."
+        },
+        {
+          "title": "Targeted revisions — leave the sound parts alone",
+          "body": "Replace “I am writing to apply” with a role-specific opening that mentions coaching and ticket quality. Delete “innovative company” and the list of adjectives. Replace the entire Brightline paragraph with a truthful example from your own work: describe coaching agents on ticket reviews, what you tracked about response trends, and how you shared recurring problems with operations. Do not copy an outcome you cannot support. Replace the final sentence with a courteous request for an interview and a brief thank-you, and close with “Sincerely” or “Best regards.”\n\nA model revision of the middle paragraph, using only the details established here, is: “At Brightline, I coached support agents through ticket reviews and used response-trend reporting to identify recurring customer issues. I shared those findings with operations so they could address causes rather than repeated symptoms.” This connects three stated requirements and gives each a work purpose."
+        },
+        {
+          "title": "Re-check findings and the remaining manual work",
+          "body": "Run the first draft through the checker and keep its quoted feedback beside the marked items above. Paste the targeted revision into the same draft field and re-check; compare the score change and read each new comment rather than treating a higher total as proof. Look for whether feedback about generic language, evidence, posting match, and closing improves, and revise any line still flagged. Expect no guarantee that every suggestion is useful: keep accurate claims and your natural voice.\n\nFinally, complete what text checking cannot verify. Export or save as PDF, open that PDF, confirm it is attached to the application, and name it something like Maya-Chen-Cover-Letter.pdf. Check Northstar Clinic and Customer Support Team Lead one last time against the posting."
+        }
+      ]
+    },
+    {
+      "id": "self-check-loop",
+      "title": "Run the self-check loop before sending",
+      "body": "Make the cover letter self-check a loop, not a single verdict. Paste your draft and the full job description, run the checker, and fix the flagged lines where its reasoning is accurate. Re-check the revised text and compare the score and feedback, then decide whether another edit solves a real problem or merely chases a number.\n\nThis is the final stage of the things to check before sending, not a substitute for judgment. After the tool is satisfied, complete your own items 13–15: length, layout, consistency, requested format, attachment, file name, and error-free text. If the checker’s suggestions still leave you unsure how a paragraph should earn its place, compare your evidence choices with annotated [cover letter examples](/cover-letter-examples/), then return to your own facts rather than borrowing their wording."
+    }
+  ]
+}
