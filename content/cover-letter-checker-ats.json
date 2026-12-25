@@ -95,6 +95,10 @@
       "answer": "Often, yes: many systems parse the whole application, letter included, and match it against the posting. Some recruiters read the letter first because it shows judgment the resume cannot. Write as if both will happen."
     },
     {
+      "question": "Do you keep or read my letter after I paste it?",
+      "answer": "No. The free check runs entirely in your browser on your own device — your letter and the job description are never uploaded or stored anywhere. Only a paid cloud rewrite sends the single flagged line to the model, and only when you ask for it. No account is required for the check itself."
+    },
+    {
       "question": "Which keywords should my cover letter use?",
       "answer": "The posting's own words for the skills and tools the job names. If it says \"stakeholder management\", use that phrase where you actually did it — the checker lists the exact terms your letter is missing."
     },
