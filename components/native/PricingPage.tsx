@@ -6,18 +6,9 @@ import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
 import { ConversionProof } from "@/components/site/ConversionProof";
 import { InlineText } from "@/components/site/InlineText";
 import { uiStringsFor } from "@/lib/ui-strings";
-import { PlanCheckoutCta, AllowanceCell } from "@/components/native/PayGate";
+import { PlanCheckoutCta } from "@/components/native/PayGate";
 import { RestorePurchase } from "@/components/native/RestorePurchase";
 import type { PageContent, PageSection, SiteConfig } from "@/lib/content";
-
-/** The paid column of the comparison table, from the pricing contract. */
-const PRO_FACTS: Record<string, string> = {
-  "Checks without signing in": "2 a day",
-  "Full AI checks a month": "120",
-  "Score movement on re-checks": "Score moves after each edit",
-  "First month price": "$1.95 (new customers)",
-  "Billing": "Month to month, or $90 a year",
-};
 
 export function PricingPage({ content, config, path }: { content: PageContent; config: SiteConfig; path?: string }) {
   const t = uiStringsFor(config.language ?? "en");
@@ -96,12 +87,9 @@ export function PricingPage({ content, config, path }: { content: PageContent; c
                     {(compare.table.rows ?? []).map((row, i) => (
                       <tr key={row.recordKey ?? i}>
                         <th scope="row">{row.cells[0]}</th>
-                        <td>
-                          <AllowanceCell label={row.cells[0]} tier="free" fallback={row.cells[1]} />
-                        </td>
-                        <td>
-                          <AllowanceCell label={row.cells[0]} tier="pro" fallback={PRO_FACTS[row.cells[0]] ?? "Same as Free"} />
-                        </td>
+                        {row.cells.slice(1).map((cell, index) => (
+                          <td key={`${row.recordKey ?? i}-${index}`}>{cell}</td>
+                        ))}
                       </tr>
                     ))}
                   </tbody>

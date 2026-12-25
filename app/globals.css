@@ -394,17 +394,25 @@ body h1, body h2, body h3, body h4 {
   margin-bottom: 8px;
 }
 .tool-hint { font-weight: 400; color: var(--text-muted); font-size: 0.9rem; }
-.tool-primary { width: 100%; min-height: 56px; font-size: 1.1rem; border: 1.5px solid var(--on-accent); }
-/* Not ready yet: outlined, not the accent fill — the solid accent belongs to
-   the ready primary only, and aria-disabled in the markup names the state. */
+.tool-primary { width: 100%; min-height: 56px; font-size: 1.1rem; }
+/* On the bone manuscript sheet the primary is solid madder, never bone on
+   bone. The not-ready state stays filled and legible while its lighter fill
+   and aria-disabled attribute distinguish it from the ready action. */
+.tool-card .tool-primary {
+  background: var(--background);
+  color: var(--accent);
+  border-color: var(--background);
+}
+.tool-card .tool-primary:hover { background: var(--surface); }
+.tool-card .tool-primary:active { background: var(--surface-alt); }
 .tool-primary.btn-not-ready {
-  background: #efe3c3;
-  border-color: #b49a6d;
-  color: #8a7148;
+  background: #745058;
+  border-color: #745058;
+  color: var(--accent);
   cursor: not-allowed;
 }
 .tool-primary.btn-not-ready:hover,
-.tool-primary.btn-not-ready:active { background: #efe3c3; }
+.tool-primary.btn-not-ready:active { background: #745058; }
 .tool-sample { margin: 0 0 var(--space-related); font-size: 0.95rem; color: var(--text-muted); }
 .tool-sample > .btn { min-height: 44px; vertical-align: middle; margin-right: 4px; }
 .tool-status { margin: var(--space-related) 0 0; }

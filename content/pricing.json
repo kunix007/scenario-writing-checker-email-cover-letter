@@ -27,7 +27,7 @@
         },
         {
           "title": "Rewrite yearly — $8/mo",
-          "body": "The same 150 cloud rewrites a month at $8/mo, save 33%. Billed $96 yearly. Cancels anytime, keeping the month you paid for.",
+          "body": "Billed $96 yearly. Cancels anytime, keeping the month you paid for.",
           "cta": { "label": "Get Rewrite yearly", "href": "/api/pay/checkout?plan=rewrite-annual", "product": "rewrite-annual" }
         },
         {
@@ -37,7 +37,7 @@
         },
         {
           "title": "Pro yearly — $20/mo",
-          "body": "The same 600 cloud rewrites a month at $20/mo, save 17%. Billed $240 yearly.",
+          "body": "Billed $240 yearly.",
           "cta": { "label": "Get Pro yearly", "href": "/api/pay/checkout?plan=pro-annual", "product": "pro-annual" }
         }
       ]
@@ -62,6 +62,7 @@
               "Yes",
               "Yes",
               "Yes",
+              "Yes",
               "Yes"
             ],
             "status": "working",
@@ -74,6 +75,7 @@
               "0",
               "150",
               "150",
+              "600",
               "600"
             ],
             "status": "working",
@@ -85,8 +87,9 @@
               "Effective monthly price",
               "$0",
               "$12/mo ($4 first month)",
-              "$8/mo",
-              "$24/mo"
+              "$8/mo · save 33%",
+              "$24/mo",
+              "$20/mo · save 17%"
             ],
             "status": "working",
             "recordKey": "plan-price",
@@ -98,7 +101,8 @@
               "—",
               "Monthly",
               "$96 yearly",
-              "Monthly"
+              "Monthly",
+              "$240 yearly"
             ],
             "status": "working",
             "recordKey": "plan-billing",
