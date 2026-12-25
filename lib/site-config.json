@@ -6,803 +6,626 @@
   "language": "en",
   "locales": [],
   "routes": [
-  {
-    "path": "/",
-    "contentKey": "home",
-    "title": "Free Cover Letter Checker – Score Your Letter or Email Before You Send",
-    "description": "Free cover letter checker for letters and application emails. Paste your draft and the job description, get a score with line-by-line fixes. No sign-up.",
-    "index": true,
-    "canonical": "/",
-    "navLabel": "Home",
-    "role": "home",
-    "routeArchetype": "home_tool",
-    "indexPolicy": "index",
-    "publicExposure": true,
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/",
-    "coverageMode": "direct_screen",
-    "representativeScreenId": null,
-    "designIrHash": "730a5c7a5f101daacc81759e9b06ec2aaf1059c50f8e03e3a6f835fb4e1ad621",
-    "requiredStates": [
-      "empty",
-      "selected_or_uploaded",
-      "processing",
-      "success",
-      "validation_error",
-      "runtime_error",
-      "reset"
-    ],
-    "requiredActions": [
-      "select_or_upload",
-      "preview_source",
-      "start_or_confirm_processing",
-      "preview_result",
-      "download",
-      "replace_or_reset"
-    ],
-    "copyContractRef": "copy:9dee3da8962713f48fe2789e894f24e70e3c67e195c8588f8fb16eb224485d12",
-    "verdict": "not_applicable",
-    "lastModified": "2026-12-25"
-  },
-  {
-    "path": "/pricing/",
-    "contentKey": "pricing",
-    "title": "Pricing – Cover Letter Checker Plans",
-    "description": "Free scoring on your device, paid cloud rewrites from $4 for your first month. See what each plan costs and what it unlocks before you buy.",
-    "index": true,
-    "canonical": "/pricing/",
-    "navLabel": "Pricing",
-    "role": "pricing",
-    "routeArchetype": "pricing",
-    "indexPolicy": "index",
-    "publicExposure": true,
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/pricing/",
-    "coverageMode": "direct_screen",
-    "representativeScreenId": null,
-    "designIrHash": "bfd898a7ea227d6447e15aa1e63e9f507f639ddfcc7ce2c65c32f01bdb182703",
-    "requiredStates": [
-      "plans_ready",
-      "checkout_unavailable_or_removed"
-    ],
-    "requiredActions": [
-      "inspect_plan_limits",
-      "select_plan_or_contact"
-    ],
-    "copyContractRef": "copy:547a85468ab156b92333931a38afd1d6f2c3abbdaaa21c8e5cd8b83567048ced",
-    "verdict": "not_applicable",
-    "lastModified": "2026-12-25"
-  },
-  {
-    "path": "/email-checker/",
-    "contentKey": "email-checker",
-    "title": "Job Application Email Checker – Score It Before You Send",
-    "description": "Paste your application email and the job ad. The checker scores your subject line, greeting, structure and keywords free, on your own device, before you send.",
-    "index": true,
-    "canonical": "/email-checker/",
-    "navLabel": "Email checker",
-    "role": "tool_variant",
-    "routeArchetype": "article_guide",
-    "indexPolicy": "index",
-    "publicExposure": true,
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/email-checker/",
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": "3bdcf14af2f64c092dc1027190445401dbc80626f0a524e3a18f792eedf36e35",
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_context",
-      "follow_contextual_cta"
-    ],
-    "copyContractRef": "copy:1273038e654bfa572d102487af6b4b94c3b2e9d0be95dc61b419f731b2faee5d",
-    "verdict": "not_applicable",
-    "lastModified": "2026-12-25"
-  },
-  {
-    "path": "/cover-letter-checker-ats/",
-    "contentKey": "cover-letter-checker-ats",
-    "title": "Cover Letter Checker for ATS – Beat the Resume Robots",
-    "description": "Applicant tracking systems read your letter before a human does. Check your cover letter for ATS problems — keywords, structure, parsing. Free, no sign-up.",
-    "index": true,
-    "canonical": "/cover-letter-checker-ats/",
-    "navLabel": "ATS checker",
-    "role": "tool_adjacent",
-    "routeArchetype": "article_guide",
-    "indexPolicy": "index",
-    "publicExposure": true,
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/cover-letter-checker-ats/",
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": "43089c577522070742c1aabe697327f9f58df5b839edcd00eda329af12a8ce76",
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_context",
-      "follow_contextual_cta"
-    ],
-    "copyContractRef": "copy:256e31e67dad3c731401023d612453c5042d69708aee0654ce132dd290297dd2",
-    "verdict": "not_applicable",
-    "lastModified": "2026-12-25"
-  },
-  {
-    "path": "/methodology/",
-    "contentKey": "methodology",
-    "title": "How the Cover Letter Checker Scores — Methodology",
-    "description": "What the checker reads, the five checks behind your cover letter score, and the honest limits of a check that runs on your own device.",
-    "index": true,
-    "canonical": "/methodology/",
-    "navLabel": "Scoring methodology",
-    "role": "feature",
-    "routeArchetype": "article_guide",
-    "indexPolicy": "index",
-    "publicExposure": true,
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": null,
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": null,
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_context",
-      "follow_contextual_cta"
-    ],
-    "copyContractRef": "copy:19684275be1b1680e4ea4ac221585070b14401f3fefaa93949f87d98ed4900ff",
-    "verdict": "not_applicable",
-    "lastModified": "2026-12-25"
-  },
-  {
-    "path": "/cover-letter-examples/",
-    "contentKey": "cover-letter-examples",
-    "title": "Cover Letter Examples by Job – Annotated & Scored Free",
-    "description": "Annotated cover letter examples by job, with what each strong letter proves. Score any draft you write from them free, in your browser, before you send it.",
-    "index": true,
-    "canonical": "/cover-letter-examples/",
-    "navLabel": "Examples",
-    "role": "directory",
-    "routeArchetype": "article_guide",
-    "indexPolicy": "index",
-    "publicExposure": true,
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": null,
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": null,
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_context",
-      "follow_contextual_cta"
-    ],
-    "copyContractRef": "copy:b03166087615d9469b5034b9a0f91967c7c9dafe8d3c815ea1d2c7606b6a4744",
-    "verdict": "not_applicable",
-    "lastModified": "2026-12-25"
-  },
-  {
-    "path": "/cover-letter-templates/",
-    "contentKey": "cover-letter-templates",
-    "title": "Cover Letter Template – Annotated Structure to Copy",
-    "description": "A five-paragraph cover letter template with notes on what each paragraph must do, a greeting that works, and a free score of your finished draft.",
-    "index": true,
-    "canonical": "/cover-letter-templates/",
-    "navLabel": "Templates",
-    "role": "directory",
-    "routeArchetype": "article_guide",
-    "indexPolicy": "index",
-    "publicExposure": true,
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": null,
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": null,
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_context",
-      "follow_contextual_cta"
-    ],
-    "copyContractRef": "copy:4a49458dfd838dbb30cfc312ad555402c17b5eb5ba597c3df3147be3b9ebc5bc",
-    "verdict": "not_applicable",
-    "lastModified": "2026-12-25"
-  },
-  {
-    "path": "/how-to-write-a-cover-letter/",
-    "contentKey": "how-to-write-a-cover-letter",
-    "title": "How to Write a Cover Letter: 7 Steps + Free Self-Check",
-    "description": "How to write a cover letter in 7 steps: greeting, hook, proof, fit and close, with a self-check. Score the finished letter free in your browser.",
-    "index": true,
-    "canonical": "/how-to-write-a-cover-letter/",
-    "navLabel": "How to Write",
-    "role": "guide",
-    "routeArchetype": "article_guide",
-    "indexPolicy": "index",
-    "publicExposure": true,
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": null,
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": null,
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_context",
-      "follow_contextual_cta"
-    ],
-    "copyContractRef": "copy:600d9a6d92485b82cb4ebc854af0ccb07dca40d06862b76fc9eaeaa30763a23c",
-    "verdict": "not_applicable",
-    "lastModified": "2026-12-25"
-  },
-  {
-    "path": "/how-long-should-a-cover-letter-be/",
-    "contentKey": "how-long-should-a-cover-letter-be",
-    "title": "How Long Should a Cover Letter Be? Words & Pages",
-    "description": "A cover letter should run 250–400 words, under one page. See the word range for your experience level, then check your letter's length and score it free.",
-    "index": true,
-    "canonical": "/how-long-should-a-cover-letter-be/",
-    "navLabel": "Cover Letter Length",
-    "role": "guide",
-    "routeArchetype": "article_guide",
-    "indexPolicy": "index",
-    "publicExposure": true,
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": null,
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": null,
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_context",
-      "follow_contextual_cta"
-    ],
-    "copyContractRef": "copy:b3b308d4fed35d4dd68bd5a6f77367130a23df46b98ee7da920f73c033b48044",
-    "verdict": "not_applicable",
-    "lastModified": "2026-12-25"
-  },
-  {
-    "path": "/cover-letter-vs-job-description-match/",
-    "contentKey": "cover-letter-vs-job-description-match",
-    "title": "Cover Letter vs Job Description Match – Align & Check Free",
-    "description": "Match your cover letter to the job description: pull the keywords, map your evidence, weave it in, then check the match free in your browser.",
-    "index": true,
-    "canonical": "/cover-letter-vs-job-description-match/",
-    "navLabel": "Letter vs Job Match",
-    "role": "guide",
-    "routeArchetype": "article_guide",
-    "indexPolicy": "index",
-    "publicExposure": true,
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": null,
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": null,
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_context",
-      "follow_contextual_cta"
-    ],
-    "copyContractRef": "copy:2b4bff8e763b9b08f83ab67970c0c1a134005585de28f7e07dc6c25c5faffd0d",
-    "verdict": "not_applicable",
-    "lastModified": "2026-12-25"
-  },
-  {
-    "path": "/about/",
-    "contentKey": "about",
-    "title": "About Scenario Writing Checker – What It Checks & How",
-    "description": "Who runs Scenario Writing Checker Email Cover Letter, how a check works on your device, and what the tool honestly does not do.",
-    "index": true,
-    "canonical": "/about/",
-    "navLabel": "About",
-    "role": "about",
-    "routeArchetype": "article_guide",
-    "indexPolicy": "index",
-    "publicExposure": true,
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": null,
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": null,
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_context",
-      "follow_contextual_cta"
-    ],
-    "copyContractRef": "copy:8ecd4ba3386d7b523e542ca45dcac297e583df497b1cb4253d936bdb9525f7fd",
-    "verdict": "not_applicable",
-    "lastModified": "2026-12-25"
-  },
-  {
-    "path": "/contact/",
-    "contentKey": "contact",
-    "title": "Contact Us",
-    "description": "Write to the people who maintain the scoring rules. Tell us what you were checking and what the tool returned, and we will look into it.",
-    "index": false,
-    "canonical": "/contact/",
-    "navLabel": "Contact",
-    "role": "contact",
-    "routeArchetype": "article_guide",
-    "indexPolicy": "noindex",
-    "publicExposure": true,
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": null,
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": null,
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_context",
-      "follow_contextual_cta"
-    ],
-    "copyContractRef": "copy:3000fe266461c7696b9ffaad0a12e4b858e7cf02c6c2f6d6be461c67a17fd6a0",
-    "verdict": "not_applicable",
-    "lastModified": "2026-12-25"
-  },
-  {
-    "path": "/privacy/",
-    "contentKey": "privacy",
-    "title": "Privacy Policy",
-    "description": "What the free check keeps on your device, what a paid rewrite sends to the server, and how to ask for deletion.",
-    "index": false,
-    "canonical": "/privacy/",
-    "navLabel": "Privacy",
-    "role": "legal",
-    "routeArchetype": "legal",
-    "indexPolicy": "noindex",
-    "publicExposure": true,
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": null,
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": null,
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_document",
-      "return_to_product"
-    ],
-    "copyContractRef": "copy:8b6b266f1e81b59c2d65ec6845d32a4200d86356d32091b400ffdc93d1ee7c5e",
-    "verdict": "not_applicable",
-    "lastModified": "2026-12-25"
-  },
-  {
-    "path": "/terms/",
-    "contentKey": "terms",
-    "title": "Terms of Service – Cover Letter Checker",
-    "description": "The terms that govern your use of Scenario Writing Checker Email Cover Letter: the free checker, paid plans, your content and our limits.",
-    "index": false,
-    "canonical": "/terms/",
-    "navLabel": "Terms",
-    "role": "legal",
-    "routeArchetype": "legal",
-    "indexPolicy": "noindex",
-    "publicExposure": true,
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": null,
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": null,
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_document",
-      "return_to_product"
-    ],
-    "copyContractRef": "copy:324dece16e889c88a0b67e992a49df0f671a351f7696b28d1c05a54d3ce04533",
-    "verdict": "not_applicable",
-    "lastModified": "2026-12-25"
-  },
-  {
-    "path": "/refunds/",
-    "contentKey": "refunds",
-    "title": "Refunds & Cancellation – Cover Letter Checker Plans",
-    "description": "How to cancel a plan, what happens to your allowance, and when a refund is due. Refund requests go through the contact form and are answered by the site owner.",
-    "index": true,
-    "canonical": "/refunds/",
-    "navLabel": "Refunds",
-    "role": "legal",
-    "routeArchetype": "legal",
-    "indexPolicy": "index",
-    "publicExposure": true,
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": null,
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": null,
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_document",
-      "return_to_product"
-    ],
-    "copyContractRef": "copy:6352d5a5cc1d7d0beb124d7125300b3831517ad8bd789587f52ca0176724e871",
-    "verdict": "not_applicable",
-    "lastModified": "2026-12-25"
-  },
-  {
-    "path": "/refund/",
-    "contentKey": "refund",
-    "title": "Refund Policy",
-    "description": "The site's refund and cancellation policy lives on the refunds page, with the request steps and the response time.",
-    "index": false,
-    "canonical": "/refund/",
-    "navLabel": "Refund Policy",
-    "routeArchetype": "legal",
-    "indexPolicy": "noindex",
-    "publicExposure": true,
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": null,
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": null,
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_document",
-      "return_to_product"
-    ],
-    "copyContractRef": "copy:8ea161b6d269165a5d8e67ce56baef92f69ea6d891b73b28d66fe63ddee96dc1",
-    "verdict": "not_applicable",
-    "lastModified": "2026-12-25"
-  },
-  {
-    "path": "/cookies/",
-    "contentKey": "cookies",
-    "title": "Cookie Policy",
-    "description": "What this site stores in your browser: essential cookies only, no advertising cookies, and how to clear or block them.",
-    "index": false,
-    "canonical": "/cookies/",
-    "navLabel": "Cookie Policy",
-    "routeArchetype": "legal",
-    "indexPolicy": "noindex",
-    "publicExposure": true,
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": null,
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": null,
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_document",
-      "return_to_product"
-    ],
-    "copyContractRef": "copy:82ab25e4c3ac07546bc7c7f723636f30a401e41f34b849c2d9f4198902b8b5bc",
-    "verdict": "not_applicable",
-    "lastModified": "2026-12-25"
-  }
-],
+    {
+      "path": "/",
+      "contentKey": "home",
+      "title": "Free Cover Letter Checker – Score Your Letter or Email Before You Send",
+      "description": "Free cover letter checker for letters and application emails. Paste your draft and the job description, get a score with line-by-line fixes. No sign-up.",
+      "index": true,
+      "canonical": "/",
+      "navLabel": "Home",
+      "role": "home",
+      "routeArchetype": "home_tool",
+      "indexPolicy": "index",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/",
+      "coverageMode": "direct_screen",
+      "representativeScreenId": null,
+      "designIrHash": "730a5c7a5f101daacc81759e9b06ec2aaf1059c50f8e03e3a6f835fb4e1ad621",
+      "requiredStates": [
+        "empty",
+        "selected_or_uploaded",
+        "processing",
+        "success",
+        "validation_error",
+        "runtime_error",
+        "reset"
+      ],
+      "requiredActions": [
+        "select_or_upload",
+        "preview_source",
+        "start_or_confirm_processing",
+        "preview_result",
+        "download",
+        "replace_or_reset"
+      ],
+      "copyContractRef": "copy:9dee3da8962713f48fe2789e894f24e70e3c67e195c8588f8fb16eb224485d12",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-25"
+    },
+    {
+      "path": "/pricing/",
+      "contentKey": "pricing",
+      "title": "Pricing – Cover Letter Checker Plans",
+      "description": "Free scoring on your device, paid cloud rewrites from $4 for your first month. See what each plan costs and what it unlocks before you buy.",
+      "index": true,
+      "canonical": "/pricing/",
+      "navLabel": "Pricing",
+      "role": "pricing",
+      "routeArchetype": "pricing",
+      "indexPolicy": "index",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/pricing/",
+      "coverageMode": "direct_screen",
+      "representativeScreenId": null,
+      "designIrHash": "bfd898a7ea227d6447e15aa1e63e9f507f639ddfcc7ce2c65c32f01bdb182703",
+      "requiredStates": [
+        "plans_ready",
+        "checkout_unavailable_or_removed"
+      ],
+      "requiredActions": [
+        "inspect_plan_limits",
+        "select_plan_or_contact"
+      ],
+      "copyContractRef": "copy:547a85468ab156b92333931a38afd1d6f2c3abbdaaa21c8e5cd8b83567048ced",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-25"
+    },
+    {
+      "path": "/email-checker/",
+      "contentKey": "email-checker",
+      "title": "Job Application Email Checker – Score It Before You Send",
+      "description": "Paste your application email and the job ad. The checker scores your subject line, greeting, structure and keywords free, on your own device, before you send.",
+      "index": true,
+      "canonical": "/email-checker/",
+      "navLabel": "Email checker",
+      "role": "tool_variant",
+      "routeArchetype": "article_guide",
+      "indexPolicy": "index",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/email-checker/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "3bdcf14af2f64c092dc1027190445401dbc80626f0a524e3a18f792eedf36e35",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_context",
+        "follow_contextual_cta"
+      ],
+      "copyContractRef": "copy:1273038e654bfa572d102487af6b4b94c3b2e9d0be95dc61b419f731b2faee5d",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-25"
+    },
+    {
+      "path": "/cover-letter-checker-ats/",
+      "contentKey": "cover-letter-checker-ats",
+      "title": "Cover Letter Checker for ATS – Beat the Resume Robots",
+      "description": "Applicant tracking systems read your letter before a human does. Check your cover letter for ATS problems — keywords, structure, parsing. Free, no sign-up.",
+      "index": true,
+      "canonical": "/cover-letter-checker-ats/",
+      "navLabel": "ATS checker",
+      "role": "tool_adjacent",
+      "routeArchetype": "article_guide",
+      "indexPolicy": "index",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/cover-letter-checker-ats/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "43089c577522070742c1aabe697327f9f58df5b839edcd00eda329af12a8ce76",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_context",
+        "follow_contextual_cta"
+      ],
+      "copyContractRef": "copy:256e31e67dad3c731401023d612453c5042d69708aee0654ce132dd290297dd2",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-25"
+    },
+    {
+      "path": "/methodology/",
+      "contentKey": "methodology",
+      "title": "How the Cover Letter Checker Scores — Methodology",
+      "description": "What the checker reads, the five checks behind your cover letter score, and the honest limits of a check that runs on your own device.",
+      "index": true,
+      "canonical": "/methodology/",
+      "navLabel": "Scoring methodology",
+      "role": "feature",
+      "routeArchetype": "article_guide",
+      "indexPolicy": "index",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": null,
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": null,
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_context",
+        "follow_contextual_cta"
+      ],
+      "copyContractRef": "copy:19684275be1b1680e4ea4ac221585070b14401f3fefaa93949f87d98ed4900ff",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-25"
+    },
+    {
+      "path": "/cover-letter-examples/",
+      "contentKey": "cover-letter-examples",
+      "title": "Cover Letter Examples by Job – Annotated & Scored Free",
+      "description": "Annotated cover letter examples by job, with what each strong letter proves. Score any draft you write from them free, in your browser, before you send it.",
+      "index": true,
+      "canonical": "/cover-letter-examples/",
+      "navLabel": "Examples",
+      "role": "directory",
+      "routeArchetype": "article_guide",
+      "indexPolicy": "index",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": null,
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": null,
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_context",
+        "follow_contextual_cta"
+      ],
+      "copyContractRef": "copy:b03166087615d9469b5034b9a0f91967c7c9dafe8d3c815ea1d2c7606b6a4744",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-25"
+    },
+    {
+      "path": "/cover-letter-templates/",
+      "contentKey": "cover-letter-templates",
+      "title": "Cover Letter Template – Annotated Structure to Copy",
+      "description": "A five-paragraph cover letter template with notes on what each paragraph must do, a greeting that works, and a free score of your finished draft.",
+      "index": true,
+      "canonical": "/cover-letter-templates/",
+      "navLabel": "Templates",
+      "role": "directory",
+      "routeArchetype": "article_guide",
+      "indexPolicy": "index",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": null,
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": null,
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_context",
+        "follow_contextual_cta"
+      ],
+      "copyContractRef": "copy:4a49458dfd838dbb30cfc312ad555402c17b5eb5ba597c3df3147be3b9ebc5bc",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-25"
+    },
+    {
+      "path": "/how-to-write-a-cover-letter/",
+      "contentKey": "how-to-write-a-cover-letter",
+      "title": "How to Write a Cover Letter: 7 Steps + Free Self-Check",
+      "description": "How to write a cover letter in 7 steps: greeting, hook, proof, fit and close, with a self-check. Score the finished letter free in your browser.",
+      "index": true,
+      "canonical": "/how-to-write-a-cover-letter/",
+      "navLabel": "How to Write",
+      "role": "guide",
+      "routeArchetype": "article_guide",
+      "indexPolicy": "index",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": null,
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": null,
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_context",
+        "follow_contextual_cta"
+      ],
+      "copyContractRef": "copy:600d9a6d92485b82cb4ebc854af0ccb07dca40d06862b76fc9eaeaa30763a23c",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-25"
+    },
+    {
+      "path": "/how-long-should-a-cover-letter-be/",
+      "contentKey": "how-long-should-a-cover-letter-be",
+      "title": "How Long Should a Cover Letter Be? Words & Pages",
+      "description": "A cover letter should run 250–400 words, under one page. See the word range for your experience level, then check your letter's length and score it free.",
+      "index": true,
+      "canonical": "/how-long-should-a-cover-letter-be/",
+      "navLabel": "Cover Letter Length",
+      "role": "guide",
+      "routeArchetype": "article_guide",
+      "indexPolicy": "index",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": null,
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": null,
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_context",
+        "follow_contextual_cta"
+      ],
+      "copyContractRef": "copy:b3b308d4fed35d4dd68bd5a6f77367130a23df46b98ee7da920f73c033b48044",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-25"
+    },
+    {
+      "path": "/cover-letter-vs-job-description-match/",
+      "contentKey": "cover-letter-vs-job-description-match",
+      "title": "Cover Letter vs Job Description Match – Align & Check Free",
+      "description": "Match your cover letter to the job description: pull the keywords, map your evidence, weave it in, then check the match free in your browser.",
+      "index": true,
+      "canonical": "/cover-letter-vs-job-description-match/",
+      "navLabel": "Letter vs Job Match",
+      "role": "guide",
+      "routeArchetype": "article_guide",
+      "indexPolicy": "index",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": null,
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": null,
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_context",
+        "follow_contextual_cta"
+      ],
+      "copyContractRef": "copy:2b4bff8e763b9b08f83ab67970c0c1a134005585de28f7e07dc6c25c5faffd0d",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-25"
+    },
+    {
+      "path": "/about/",
+      "contentKey": "about",
+      "title": "About Scenario Writing Checker – What It Checks & How",
+      "description": "Who runs Scenario Writing Checker Email Cover Letter, how a check works on your device, and what the tool honestly does not do.",
+      "index": true,
+      "canonical": "/about/",
+      "navLabel": "About",
+      "role": "about",
+      "routeArchetype": "article_guide",
+      "indexPolicy": "index",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": null,
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": null,
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_context",
+        "follow_contextual_cta"
+      ],
+      "copyContractRef": "copy:8ecd4ba3386d7b523e542ca45dcac297e583df497b1cb4253d936bdb9525f7fd",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-25"
+    },
+    {
+      "path": "/contact/",
+      "contentKey": "contact",
+      "title": "Contact Us",
+      "description": "Write to the people who maintain the scoring rules. Tell us what you were checking and what the tool returned, and we will look into it.",
+      "index": false,
+      "canonical": "/contact/",
+      "navLabel": "Contact",
+      "role": "contact",
+      "routeArchetype": "article_guide",
+      "indexPolicy": "noindex",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": null,
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": null,
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_context",
+        "follow_contextual_cta"
+      ],
+      "copyContractRef": "copy:3000fe266461c7696b9ffaad0a12e4b858e7cf02c6c2f6d6be461c67a17fd6a0",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-25"
+    },
+    {
+      "path": "/privacy/",
+      "contentKey": "privacy",
+      "title": "Privacy Policy",
+      "description": "What the free check keeps on your device, what a paid rewrite sends to the server, and how to ask for deletion.",
+      "index": false,
+      "canonical": "/privacy/",
+      "navLabel": "Privacy",
+      "role": "legal",
+      "routeArchetype": "legal",
+      "indexPolicy": "noindex",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": null,
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": null,
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:8b6b266f1e81b59c2d65ec6845d32a4200d86356d32091b400ffdc93d1ee7c5e",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-25"
+    },
+    {
+      "path": "/terms/",
+      "contentKey": "terms",
+      "title": "Terms of Service – Cover Letter Checker",
+      "description": "The terms that govern your use of Scenario Writing Checker Email Cover Letter: the free checker, paid plans, your content and our limits.",
+      "index": false,
+      "canonical": "/terms/",
+      "navLabel": "Terms",
+      "role": "legal",
+      "routeArchetype": "legal",
+      "indexPolicy": "noindex",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": null,
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": null,
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:324dece16e889c88a0b67e992a49df0f671a351f7696b28d1c05a54d3ce04533",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-25"
+    },
+    {
+      "path": "/refunds/",
+      "contentKey": "refunds",
+      "title": "Refunds & Cancellation – Cover Letter Checker Plans",
+      "description": "How to cancel a plan, what happens to your allowance, and when a refund is due. Refund requests go through the contact form and are answered by the site owner.",
+      "index": true,
+      "canonical": "/refunds/",
+      "navLabel": "Refunds",
+      "role": "legal",
+      "routeArchetype": "legal",
+      "indexPolicy": "index",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": null,
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": null,
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:6352d5a5cc1d7d0beb124d7125300b3831517ad8bd789587f52ca0176724e871",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-25"
+    },
+    {
+      "path": "/refund/",
+      "contentKey": "refund",
+      "title": "Refund Policy",
+      "description": "The site's refund and cancellation policy lives on the refunds page, with the request steps and the response time.",
+      "index": false,
+      "canonical": "/refund/",
+      "navLabel": "Refund Policy",
+      "routeArchetype": "legal",
+      "indexPolicy": "noindex",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": null,
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": null,
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:8ea161b6d269165a5d8e67ce56baef92f69ea6d891b73b28d66fe63ddee96dc1",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-25"
+    },
+    {
+      "path": "/cookies/",
+      "contentKey": "cookies",
+      "title": "Cookie Policy",
+      "description": "What this site stores in your browser: essential cookies only, no advertising cookies, and how to clear or block them.",
+      "index": false,
+      "canonical": "/cookies/",
+      "navLabel": "Cookie Policy",
+      "routeArchetype": "legal",
+      "indexPolicy": "noindex",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": null,
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": null,
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:82ab25e4c3ac07546bc7c7f723636f30a401e41f34b849c2d9f4198902b8b5bc",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-25"
+    }
+  ],
   "nav": [
-  {
-    "label": "Home",
-    "href": "/"
-  },
-  {
-    "label": "Pricing",
-    "href": "/pricing/"
-  },
-  {
-    "label": "Email checker",
-    "href": "/email-checker/"
-  },
-  {
-    "label": "ATS checker",
-    "href": "/cover-letter-checker-ats/"
-  }
-],
+    {
+      "label": "Home",
+      "href": "/"
+    },
+    {
+      "label": "Pricing",
+      "href": "/pricing/"
+    },
+    {
+      "label": "Email checker",
+      "href": "/email-checker/"
+    },
+    {
+      "label": "ATS checker",
+      "href": "/cover-letter-checker-ats/"
+    }
+  ],
   "navGroups": [
-  {
-    "label": "Guides",
-    "items": [
-      {
-        "label": "How to Write",
-        "href": "/how-to-write-a-cover-letter/"
-      },
-      {
-        "label": "Cover Letter Length",
-        "href": "/how-long-should-a-cover-letter-be/"
-      },
-      {
-        "label": "Letter vs Job Match",
-        "href": "/cover-letter-vs-job-description-match/"
-      },
-      {
-        "label": "Examples",
-        "href": "/cover-letter-examples/"
-      },
-      {
-        "label": "Templates",
-        "href": "/cover-letter-templates/"
-      },
-      {
-        "label": "Scoring methodology",
-        "href": "/methodology/"
-      }
-    ]
-  }
-],
+    {
+      "label": "Guides",
+      "items": [
+        {
+          "label": "How to Write",
+          "href": "/how-to-write-a-cover-letter/"
+        },
+        {
+          "label": "Cover Letter Length",
+          "href": "/how-long-should-a-cover-letter-be/"
+        },
+        {
+          "label": "Letter vs Job Match",
+          "href": "/cover-letter-vs-job-description-match/"
+        },
+        {
+          "label": "Examples",
+          "href": "/cover-letter-examples/"
+        },
+        {
+          "label": "Templates",
+          "href": "/cover-letter-templates/"
+        },
+        {
+          "label": "Scoring methodology",
+          "href": "/methodology/"
+        }
+      ]
+    }
+  ],
   "navMore": [],
   "design": {
-  "background": "#5c1f27",
-  "surface": "#35191f",
-  "text": "#f6e8cb",
-  "accent": "#f6e8cb",
-  "font": "Hanken Grotesk, Arial, sans-serif"
-},
-  "visual": {
-  "layoutArchetype": "",
-  "navigationModel": "",
-  "heroComposition": "",
-  "radiusFamily": "",
-  "buttonGeometry": "",
-  "surfaceTreatment": "",
-  "backgroundTexture": "",
-  "dataDisplay": "",
-  "iconLanguage": "",
-  "sectionSequence": [
-    "tool",
-    "what-it-checks",
-    "how-it-checks",
-    "emails",
-    "keywords",
-    "compare",
-    "fix-loop",
-    "length",
-    "who",
-    "close"
-  ],
-  "density": "compact",
-  "motion": "subtle",
-  "motionMotifs": [
-    "",
-    ""
-  ],
-  "typeScale": 1.25,
-  "headingWeight": 600,
-  "headingCase": "none",
-  "contentMeasure": 68,
-  "maxWidth": 1120,
-  "colors": {
     "background": "#5c1f27",
     "surface": "#35191f",
     "text": "#f6e8cb",
     "accent": "#f6e8cb",
-    "secondary": "#e7c9a0",
-    "gradient": {
-      "angle": 150,
-      "from": "#6e373b",
-      "to": "#8a5b58"
+    "font": "Hanken Grotesk, Arial, sans-serif"
+  },
+  "visual": {
+    "layoutArchetype": "",
+    "navigationModel": "",
+    "heroComposition": "",
+    "radiusFamily": "",
+    "buttonGeometry": "",
+    "surfaceTreatment": "",
+    "backgroundTexture": "",
+    "dataDisplay": "",
+    "iconLanguage": "",
+    "sectionSequence": [
+      "tool",
+      "what-it-checks",
+      "how-it-checks",
+      "emails",
+      "keywords",
+      "compare",
+      "fix-loop",
+      "length",
+      "who",
+      "close"
+    ],
+    "density": "compact",
+    "motion": "subtle",
+    "motionMotifs": [
+      "",
+      ""
+    ],
+    "typeScale": 1.25,
+    "headingWeight": 600,
+    "headingCase": "none",
+    "contentMeasure": 68,
+    "maxWidth": 1120,
+    "colors": {
+      "background": "#5c1f27",
+      "surface": "#35191f",
+      "text": "#f6e8cb",
+      "accent": "#f6e8cb",
+      "secondary": "#e7c9a0",
+      "gradient": {
+        "angle": 150,
+        "from": "#6e373b",
+        "to": "#8a5b58"
+      },
+      "font": "Hanken Grotesk, Arial, sans-serif",
+      "headingFont": "Literata, Georgia, serif"
     },
-    "font": "Hanken Grotesk, Arial, sans-serif",
-    "headingFont": "Literata, Georgia, serif"
-  },
-  "variantDefaults": {
-    "hero": "",
-    "tool": "",
-    "actions": "",
-    "cards": ""
-  },
-  "aestheticDirection": "",
-  "customDialect": {
-    "space": {
-      "related": 0.9,
-      "group": 1.1,
-      "section": 1.2
+    "variantDefaults": {
+      "hero": "",
+      "tool": "",
+      "actions": "",
+      "cards": ""
     },
-    "displayFloorBoost": 1.05,
-    "textureOpacity": 0,
-    "motion": {
-      "duration": 0.6,
-      "distance": 0.8,
-      "ease": "cubic-bezier(0.2,0,0.2,1)"
-    }
-  },
-  "firstScreenBrief": "",
-  "brandVoice": {
-    "headline": "The margin tells you what to fix.",
-    "lede": "Paste the letter and the job ad. Get a score and five marks before you send."
-  },
-  "signatureObject": "",
-  "subjectInventory": []
-},
-  "composition": {
-  "root": {
-    "type": "shell",
-    "children": [
-      {
-        "type": "nav"
+    "aestheticDirection": "",
+    "customDialect": {
+      "space": {
+        "related": 0.9,
+        "group": 1.1,
+        "section": 1.2
       },
-      {
-        "type": "hero",
-        "variant": "one compact title line, nothing between it and the tool",
-        "emphasis": "lead"
-      },
-      {
-        "type": "tool",
-        "variant": "bone sheet on the madder field: two paste wells, one bone bu",
-        "capability": "letter-check"
-      },
-      {
-        "type": "prose",
-        "source": "what-it-checks"
-      },
-      {
-        "type": "steps",
-        "source": "how-it-checks"
-      },
-      {
-        "type": "prose",
-        "source": "application-emails"
-      },
-      {
-        "type": "prose",
-        "source": "job-description-keywords"
-      },
-      {
-        "type": "table",
-        "source": "compare",
-        "mobilePresentation": "cards"
-      },
-      {
-        "type": "prose",
-        "source": "fix-loop"
-      },
-      {
-        "type": "prose",
-        "source": "length-and-structure"
-      },
-      {
-        "type": "cards",
-        "variant": "quiet sheets, no icons",
-        "source": "who-its-for"
-      },
-      {
-        "type": "faq",
-        "source": "get-started"
-      },
-      {
-        "type": "actions",
-        "variant": "one closing action, the tool verb, linking to #tool",
-        "source": "get-started"
-      },
-      {
-        "type": "footer"
+      "displayFloorBoost": 1.05,
+      "textureOpacity": 0,
+      "motion": {
+        "duration": 0.6,
+        "distance": 0.8,
+        "ease": "cubic-bezier(0.2,0,0.2,1)"
       }
-    ]
-  }
-},
-  "routeCompositions": {
-  "/email-checker/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "hero",
-          "variant": "one compact title line"
-        },
-        {
-          "type": "tool",
-          "variant": "same bone sheet, placeholders speak email: subject, greeting",
-          "capability": "letter-check"
-        },
-        {
-          "type": "prose",
-          "source": "what-it-reviews"
-        },
-        {
-          "type": "steps",
-          "source": "how-to-use"
-        },
-        {
-          "type": "cards",
-          "variant": "quiet sheets, no icons",
-          "source": "common-email-mistakes"
-        },
-        {
-          "type": "actions",
-          "variant": "one closing action linking to #tool",
-          "source": "closing-email"
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
+    },
+    "firstScreenBrief": "",
+    "brandVoice": {
+      "headline": "The margin tells you what to fix.",
+      "lede": "Paste the letter and the job ad. Get a score and five marks before you send."
+    },
+    "signatureObject": "",
+    "subjectInventory": []
   },
-  "/cover-letter-checker-ats/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "hero",
-          "variant": "one compact title line"
-        },
-        {
-          "type": "tool",
-          "variant": "same bone sheet; result leads with the keyword and structure",
-          "capability": "letter-check"
-        },
-        {
-          "type": "prose",
-          "source": "how-ats-reads"
-        },
-        {
-          "type": "prose",
-          "source": "what-the-checker-flags"
-        },
-        {
-          "type": "steps",
-          "source": "ats-check-steps"
-        },
-        {
-          "type": "actions",
-          "variant": "one closing action linking to #tool",
-          "source": "closing-ats"
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
-  },
-  "/pricing/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "hero",
-          "variant": "one line, then the billing toggle and three plan cards"
-        },
-        {
-          "type": "cards",
-          "variant": "three plan cards side by side, Rewrite highlighted",
-          "source": "plans"
-        },
-        {
-          "type": "table",
-          "source": "comparison",
-          "mobilePresentation": "cards"
-        },
-        {
-          "type": "faq",
-          "source": "faq"
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
-  },
-  "/": {
+  "composition": {
     "root": {
       "type": "shell",
       "children": [
@@ -867,565 +690,764 @@
         }
       ]
     }
-  }
-},
+  },
+  "routeCompositions": {
+    "/email-checker/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero",
+            "variant": "one compact title line"
+          },
+          {
+            "type": "tool",
+            "variant": "same bone sheet, placeholders speak email: subject, greeting",
+            "capability": "letter-check"
+          },
+          {
+            "type": "prose",
+            "source": "what-it-reviews"
+          },
+          {
+            "type": "steps",
+            "source": "how-to-use"
+          },
+          {
+            "type": "cards",
+            "variant": "quiet sheets, no icons",
+            "source": "common-email-mistakes"
+          },
+          {
+            "type": "actions",
+            "variant": "one closing action linking to #tool",
+            "source": "closing-email"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/cover-letter-checker-ats/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero",
+            "variant": "one compact title line"
+          },
+          {
+            "type": "tool",
+            "variant": "same bone sheet; result leads with the keyword and structure",
+            "capability": "letter-check"
+          },
+          {
+            "type": "prose",
+            "source": "how-ats-reads"
+          },
+          {
+            "type": "prose",
+            "source": "what-the-checker-flags"
+          },
+          {
+            "type": "steps",
+            "source": "ats-check-steps"
+          },
+          {
+            "type": "actions",
+            "variant": "one closing action linking to #tool",
+            "source": "closing-ats"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/pricing/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero",
+            "variant": "one line, then the billing toggle and three plan cards"
+          },
+          {
+            "type": "cards",
+            "variant": "three plan cards side by side, Rewrite highlighted",
+            "source": "plans"
+          },
+          {
+            "type": "table",
+            "source": "comparison",
+            "mobilePresentation": "cards"
+          },
+          {
+            "type": "faq",
+            "source": "faq"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero",
+            "variant": "one compact title line, nothing between it and the tool",
+            "emphasis": "lead"
+          },
+          {
+            "type": "tool",
+            "variant": "bone sheet on the madder field: two paste wells, one bone bu",
+            "capability": "letter-check"
+          },
+          {
+            "type": "prose",
+            "source": "what-it-checks"
+          },
+          {
+            "type": "steps",
+            "source": "how-it-checks"
+          },
+          {
+            "type": "prose",
+            "source": "application-emails"
+          },
+          {
+            "type": "prose",
+            "source": "job-description-keywords"
+          },
+          {
+            "type": "table",
+            "source": "compare",
+            "mobilePresentation": "cards"
+          },
+          {
+            "type": "prose",
+            "source": "fix-loop"
+          },
+          {
+            "type": "prose",
+            "source": "length-and-structure"
+          },
+          {
+            "type": "cards",
+            "variant": "quiet sheets, no icons",
+            "source": "who-its-for"
+          },
+          {
+            "type": "faq",
+            "source": "get-started"
+          },
+          {
+            "type": "actions",
+            "variant": "one closing action, the tool verb, linking to #tool",
+            "source": "get-started"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    }
+  },
   "capabilities": [],
   "toolSpecs": [
-  {
-    "id": "letter-check",
-    "title": "Cover letter and email checker",
-    "jtbd": "Checks a pasted cover letter or job application email against a pasted target job description and returns a total score with itemized feedback on tone, structure, length, wording and keyword match, plus a before/after score on recheck.",
-    "inputs": [
-      {
-        "id": "draft",
-        "kind": "text",
-        "label": "Your cover letter or application email",
-        "placeholder": "Paste the letter or email you are about to send",
-        "required": true,
-        "multiline": true
-      },
-      {
-        "id": "job",
-        "kind": "text",
-        "label": "Job description",
-        "placeholder": "Paste the job ad",
-        "required": true,
-        "multiline": true,
-        "typical": {
+    {
+      "id": "letter-check",
+      "title": "Cover letter and email checker",
+      "jtbd": "Checks a pasted cover letter or job application email against a pasted target job description and returns a total score with itemized feedback on tone, structure, length, wording and keyword match, plus a before/after score on recheck.",
+      "inputs": [
+        {
+          "id": "draft",
           "kind": "text",
-          "content": "job description"
+          "label": "Your cover letter or application email",
+          "placeholder": "Paste the letter or email you are about to send",
+          "required": true,
+          "multiline": true
+        },
+        {
+          "id": "job",
+          "kind": "text",
+          "label": "Job description",
+          "placeholder": "Paste the job ad",
+          "required": true,
+          "multiline": true,
+          "typical": {
+            "kind": "text",
+            "content": "job description"
+          }
         }
-      }
-    ],
-    "output": {
-      "label": "Score and five marks",
-      "description": "A total score out of 100, five item scores for tone, structure, length, wording and keyword match, one fix line per failing mark, and on a second check the previous score beside the new score."
-    },
-    "acceptance": [
-      {
-        "id": "short-letter",
-        "given": {
-          "draft": "Dear hiring manager, I want this job. I am a hard worker. Please hire me soon.",
-          "job": "We need a product designer who has shipped a mobile app, writes clear specs, and works with engineers daily."
-        },
-        "expect": [
-          {
-            "kind": "contains",
-            "value": "Score"
-          },
-          {
-            "kind": "contains",
-            "value": "Length"
-          },
-          {
-            "kind": "contains",
-            "value": "Keyword match"
-          },
-          {
-            "kind": "not-contains",
-            "value": "uploaded"
-          }
-        ],
-        "expectedState": "success"
+      ],
+      "output": {
+        "label": "Score and five marks",
+        "description": "A total score out of 100, five item scores for tone, structure, length, wording and keyword match, one fix line per failing mark, and on a second check the previous score beside the new score."
       },
-      {
-        "id": "fitted-letter",
-        "given": {
-          "draft": "Dear Northform team, I am a product designer who shipped a mobile app used by forty thousand people. I write specs engineers can build from, and I sit with the engineering team each week. In my last role I cut onboarding from six steps to three. I would like to do that work here and can start in two weeks. Thank you for reading this letter.",
-          "job": "Product designer who has shipped a mobile app, writes clear specs, and works with engineers."
+      "acceptance": [
+        {
+          "id": "short-letter",
+          "given": {
+            "draft": "Dear hiring manager, I want this job. I am a hard worker. Please hire me soon.",
+            "job": "We need a product designer who has shipped a mobile app, writes clear specs, and works with engineers daily."
+          },
+          "expect": [
+            {
+              "kind": "contains",
+              "value": "Score"
+            },
+            {
+              "kind": "contains",
+              "value": "Length"
+            },
+            {
+              "kind": "contains",
+              "value": "Keyword match"
+            },
+            {
+              "kind": "not-contains",
+              "value": "uploaded"
+            }
+          ],
+          "expectedState": "success"
         },
-        "expect": [
-          {
-            "kind": "contains",
-            "value": "Score"
+        {
+          "id": "fitted-letter",
+          "given": {
+            "draft": "Dear Northform team, I am a product designer who shipped a mobile app used by forty thousand people. I write specs engineers can build from, and I sit with the engineering team each week. In my last role I cut onboarding from six steps to three. I would like to do that work here and can start in two weeks. Thank you for reading this letter.",
+            "job": "Product designer who has shipped a mobile app, writes clear specs, and works with engineers."
           },
-          {
-            "kind": "contains",
-            "value": "Keyword match"
-          },
-          {
-            "kind": "contains",
-            "value": "mobile app"
-          }
-        ],
-        "expectedState": "success"
-      },
-      {
-        "id": "recheck-higher",
-        "given": {
-          "draft": "Dear Northform team, I shipped a mobile app and I write clear specs with engineers each week. I cut onboarding from six steps to three and can start in two weeks. This letter is three hundred words of proof, not a plea. Thank you.",
-          "job": "Product designer. Shipped a mobile app. Writes clear specs. Works with engineers."
+          "expect": [
+            {
+              "kind": "contains",
+              "value": "Score"
+            },
+            {
+              "kind": "contains",
+              "value": "Keyword match"
+            },
+            {
+              "kind": "contains",
+              "value": "mobile app"
+            }
+          ],
+          "expectedState": "success"
         },
-        "expect": [
-          {
-            "kind": "contains",
-            "value": "Score"
+        {
+          "id": "recheck-higher",
+          "given": {
+            "draft": "Dear Northform team, I shipped a mobile app and I write clear specs with engineers each week. I cut onboarding from six steps to three and can start in two weeks. This letter is three hundred words of proof, not a plea. Thank you.",
+            "job": "Product designer. Shipped a mobile app. Writes clear specs. Works with engineers."
           },
-          {
-            "kind": "contains",
-            "value": "before"
-          },
-          {
-            "kind": "contains",
-            "value": "Keyword match"
-          }
-        ],
-        "expectedState": "success"
-      }
+          "expect": [
+            {
+              "kind": "contains",
+              "value": "Score"
+            },
+            {
+              "kind": "contains",
+              "value": "before"
+            },
+            {
+              "kind": "contains",
+              "value": "Keyword match"
+            }
+          ],
+          "expectedState": "success"
+        }
+      ],
+      "execution": "client",
+      "privacy": "in-browser",
+      "privacyNote": "The free check runs in the browser. The draft is not uploaded."
+    }
+  ],
+  "runtimeRequirements": {
+    "requiresCapability": true,
+    "requiredCapabilityOperations": [],
+    "toolPromises": [
+      "Checks a pasted cover letter or job application email against a pasted target job description and returns a total score with itemized feedback on tone, structure, length, wording and keyword match, plus a before/after score on recheck."
     ],
-    "execution": "client",
-    "privacy": "in-browser",
-    "privacyNote": "The free check runs in the browser. The draft is not uploaded."
-  }
-],
-  "runtimeRequirements": {"requiresCapability":true,"requiredCapabilityOperations":[],"toolPromises":["Checks a pasted cover letter or job application email against a pasted target job description and returns a total score with itemized feedback on tone, structure, length, wording and keyword match, plus a before/after score on recheck."],"requiresAuth":true,"requiresBilling":true},
+    "requiresAuth": true,
+    "requiresBilling": true
+  },
   "publicSalesAllowed": true,
-  "freeFirstLaunch": null,
-  "runtimePrivacy": {"analytics":"aggregate","requiresConsent":false},
+  "runtimePrivacy": {
+    "analytics": "aggregate",
+    "requiresConsent": false
+  },
   "demandSelectionHash": "de9d1e293f81264be21f1802646ca1fc5071f2984acd211b3ff2423af4817c95",
   "assetPlan": [
-  {
-    "path": "/images/how-it-works-paste.jpg",
-    "subject": "Hands typing a draft on a laptop",
-    "purpose": "",
-    "alt": "Hands typing on a laptop keyboard in a dim room.",
-    "source": "https://images.pexels.com/photos/17810854/pexels-photo-17810854.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
-    "sourcePage": "https://www.pexels.com/photo/hands-on-laptop-keyboard-17810854/",
-    "license": "pexels-license",
-    "attribution": "Israel Torres via Pexels",
-    "kind": "decorative",
-    "role": "section-media",
-    "route": "/",
-    "sectionId": "how-it-checks",
-    "recordKey": null,
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null,
-    "treatment": "Cropped into the bone panel under the steps, no frame, caption in secondary ink.",
-    "caption": "The check starts from a draft you already wrote."
-  },
-  {
-    "path": "/images/entities/own-tool.svg",
-    "subject": "Scenario Writing Checker Email Cover Letter",
-    "purpose": "",
-    "alt": "Scenario Writing Checker Email Cover Letter",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "own-tool",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/teal-checker.svg",
-    "subject": "Teal",
-    "purpose": "",
-    "alt": "Teal",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "teal-checker",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/grammarly-plans.svg",
-    "subject": "Grammarly",
-    "purpose": "",
-    "alt": "Grammarly",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "grammarly-plans",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/enhancv-pricing.svg",
-    "subject": "Enhancv",
-    "purpose": "",
-    "alt": "Enhancv",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "enhancv-pricing",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/clc-pricing.svg",
-    "subject": "Cover Letter Copilot",
-    "purpose": "",
-    "alt": "Cover Letter Copilot",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "clc-pricing",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/plan-device-score.svg",
-    "subject": "Device score and itemized check",
-    "purpose": "",
-    "alt": "Device score and itemized check",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "plan-device-score",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/plan-rewrites.svg",
-    "subject": "Cloud rewrites per month",
-    "purpose": "",
-    "alt": "Cloud rewrites per month",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "plan-rewrites",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/plan-price.svg",
-    "subject": "Effective monthly price",
-    "purpose": "",
-    "alt": "Effective monthly price",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "plan-price",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/plan-billing.svg",
-    "subject": "Billing",
-    "purpose": "",
-    "alt": "Billing",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "plan-billing",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/example-data-engineer.svg",
-    "subject": "Data engineer",
-    "purpose": "",
-    "alt": "Data engineer",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "example-data-engineer",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/example-business-analyst.svg",
-    "subject": "Business analyst",
-    "purpose": "",
-    "alt": "Business analyst",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "example-business-analyst",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/example-data-scientist.svg",
-    "subject": "Data scientist",
-    "purpose": "",
-    "alt": "Data scientist",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "example-data-scientist",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/example-sql-developer.svg",
-    "subject": "SQL developer",
-    "purpose": "",
-    "alt": "SQL developer",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "example-sql-developer",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/example-supply-chain-planner.svg",
-    "subject": "Supply chain planner",
-    "purpose": "",
-    "alt": "Supply chain planner",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "example-supply-chain-planner",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/example-program-manager.svg",
-    "subject": "Program manager",
-    "purpose": "",
-    "alt": "Program manager",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "example-program-manager",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/example-project-manager.svg",
-    "subject": "Project manager",
-    "purpose": "",
-    "alt": "Project manager",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "example-project-manager",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/example-product-manager.svg",
-    "subject": "Product manager",
-    "purpose": "",
-    "alt": "Product manager",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "example-product-manager",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/example-operations-manager.svg",
-    "subject": "Operations manager",
-    "purpose": "",
-    "alt": "Operations manager",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "example-operations-manager",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  }
-],
+    {
+      "path": "/images/how-it-works-paste.jpg",
+      "subject": "Hands typing a draft on a laptop",
+      "purpose": "",
+      "alt": "Hands typing on a laptop keyboard in a dim room.",
+      "source": "https://images.pexels.com/photos/17810854/pexels-photo-17810854.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "sourcePage": "https://www.pexels.com/photo/hands-on-laptop-keyboard-17810854/",
+      "license": "pexels-license",
+      "attribution": "Israel Torres via Pexels",
+      "kind": "decorative",
+      "role": "section-media",
+      "route": "/",
+      "sectionId": "how-it-checks",
+      "recordKey": null,
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null,
+      "treatment": "Cropped into the bone panel under the steps, no frame, caption in secondary ink.",
+      "caption": "The check starts from a draft you already wrote."
+    },
+    {
+      "path": "/images/entities/own-tool.svg",
+      "subject": "Scenario Writing Checker Email Cover Letter",
+      "purpose": "",
+      "alt": "Scenario Writing Checker Email Cover Letter",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "own-tool",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/teal-checker.svg",
+      "subject": "Teal",
+      "purpose": "",
+      "alt": "Teal",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "teal-checker",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/grammarly-plans.svg",
+      "subject": "Grammarly",
+      "purpose": "",
+      "alt": "Grammarly",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "grammarly-plans",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/enhancv-pricing.svg",
+      "subject": "Enhancv",
+      "purpose": "",
+      "alt": "Enhancv",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "enhancv-pricing",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/clc-pricing.svg",
+      "subject": "Cover Letter Copilot",
+      "purpose": "",
+      "alt": "Cover Letter Copilot",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "clc-pricing",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/plan-device-score.svg",
+      "subject": "Device score and itemized check",
+      "purpose": "",
+      "alt": "Device score and itemized check",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "plan-device-score",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/plan-rewrites.svg",
+      "subject": "Cloud rewrites per month",
+      "purpose": "",
+      "alt": "Cloud rewrites per month",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "plan-rewrites",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/plan-price.svg",
+      "subject": "Effective monthly price",
+      "purpose": "",
+      "alt": "Effective monthly price",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "plan-price",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/plan-billing.svg",
+      "subject": "Billing",
+      "purpose": "",
+      "alt": "Billing",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "plan-billing",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/example-data-engineer.svg",
+      "subject": "Data engineer",
+      "purpose": "",
+      "alt": "Data engineer",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "example-data-engineer",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/example-business-analyst.svg",
+      "subject": "Business analyst",
+      "purpose": "",
+      "alt": "Business analyst",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "example-business-analyst",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/example-data-scientist.svg",
+      "subject": "Data scientist",
+      "purpose": "",
+      "alt": "Data scientist",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "example-data-scientist",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/example-sql-developer.svg",
+      "subject": "SQL developer",
+      "purpose": "",
+      "alt": "SQL developer",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "example-sql-developer",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/example-supply-chain-planner.svg",
+      "subject": "Supply chain planner",
+      "purpose": "",
+      "alt": "Supply chain planner",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "example-supply-chain-planner",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/example-program-manager.svg",
+      "subject": "Program manager",
+      "purpose": "",
+      "alt": "Program manager",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "example-program-manager",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/example-project-manager.svg",
+      "subject": "Project manager",
+      "purpose": "",
+      "alt": "Project manager",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "example-project-manager",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/example-product-manager.svg",
+      "subject": "Product manager",
+      "purpose": "",
+      "alt": "Product manager",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "example-product-manager",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/example-operations-manager.svg",
+      "subject": "Operations manager",
+      "purpose": "",
+      "alt": "Operations manager",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "example-operations-manager",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    }
+  ],
   "recipeCss": ":root{--background:#5C1F27;--surface:#35191F;--text:#F6E8CB;--accent:#F6E8CB;--secondary:#E7C9A0;--on-accent:#35191F;--line:#E7C9A0;--radius:10px}html,body{background:var(--background);color:var(--text)}p a{display:inline}a:focus-visible,button:focus-visible{outline:2px solid #F6E8CB;outline-offset:3px}@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}",
   "qualityContractVersion": "site-factory-v2.1@2.1.0",
   "runtimeCapabilityTruth": {
-  "executableCapabilityIds": [
-    "letter-check"
+    "executableCapabilityIds": [
+      "letter-check"
+    ],
+    "authE2E": true,
+    "billingE2E": false,
+    "backendMode": "WORKER_REQUIRED"
+  },
+  "fontLinks": [
+    "https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;700&display=swap",
+    "https://fonts.googleapis.com/css2?family=Literata:wght@400;700&display=swap"
   ],
-  "authE2E": true,
-  "billingE2E": false,
-  "backendMode": "WORKER_REQUIRED"
-},
-  "fontLinks": ["https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;700&display=swap","https://fonts.googleapis.com/css2?family=Literata:wght@400;700&display=swap"],
   "ogImage": "/images/how-it-works-paste.jpg",
   "brandLogo": "/brand/logo.svg",
   "footerGroups": [
-  {
-    "title": "Check",
-    "links": [
-      {
-        "label": "Home",
-        "href": "/"
-      },
-      {
-        "label": "Email checker",
-        "href": "/email-checker/"
-      },
-      {
-        "label": "ATS checker",
-        "href": "/cover-letter-checker-ats/"
-      },
-      {
-        "label": "Pricing",
-        "href": "/pricing/"
-      }
-    ]
-  },
-  {
-    "title": "Guides",
-    "links": [
-      {
-        "label": "How to Write",
-        "href": "/how-to-write-a-cover-letter/"
-      },
-      {
-        "label": "Cover Letter Length",
-        "href": "/how-long-should-a-cover-letter-be/"
-      },
-      {
-        "label": "Letter vs Job Match",
-        "href": "/cover-letter-vs-job-description-match/"
-      },
-      {
-        "label": "Examples",
-        "href": "/cover-letter-examples/"
-      },
-      {
-        "label": "Templates",
-        "href": "/cover-letter-templates/"
-      },
-      {
-        "label": "Scoring methodology",
-        "href": "/methodology/"
-      }
-    ]
-  },
-  {
-    "title": "Trust",
-    "links": [
-      {
-        "label": "About",
-        "href": "/about/"
-      },
-      {
-        "label": "Contact",
-        "href": "/contact/"
-      },
-      {
-        "label": "Privacy",
-        "href": "/privacy/"
-      },
-      {
-        "label": "Terms",
-        "href": "/terms/"
-      },
-      {
-        "label": "Refunds",
-        "href": "/refunds/"
-      },
-      {
-        "label": "Refund Policy",
-        "href": "/refund/"
-      },
-      {
-        "label": "Cookie Policy",
-        "href": "/cookies/"
-      }
-    ]
+    {
+      "title": "Check",
+      "links": [
+        {
+          "label": "Home",
+          "href": "/"
+        },
+        {
+          "label": "Email checker",
+          "href": "/email-checker/"
+        },
+        {
+          "label": "ATS checker",
+          "href": "/cover-letter-checker-ats/"
+        },
+        {
+          "label": "Pricing",
+          "href": "/pricing/"
+        }
+      ]
+    },
+    {
+      "title": "Guides",
+      "links": [
+        {
+          "label": "How to Write",
+          "href": "/how-to-write-a-cover-letter/"
+        },
+        {
+          "label": "Cover Letter Length",
+          "href": "/how-long-should-a-cover-letter-be/"
+        },
+        {
+          "label": "Letter vs Job Match",
+          "href": "/cover-letter-vs-job-description-match/"
+        },
+        {
+          "label": "Examples",
+          "href": "/cover-letter-examples/"
+        },
+        {
+          "label": "Templates",
+          "href": "/cover-letter-templates/"
+        },
+        {
+          "label": "Scoring methodology",
+          "href": "/methodology/"
+        }
+      ]
+    },
+    {
+      "title": "Trust",
+      "links": [
+        {
+          "label": "About",
+          "href": "/about/"
+        },
+        {
+          "label": "Contact",
+          "href": "/contact/"
+        },
+        {
+          "label": "Privacy",
+          "href": "/privacy/"
+        },
+        {
+          "label": "Terms",
+          "href": "/terms/"
+        },
+        {
+          "label": "Refunds",
+          "href": "/refunds/"
+        },
+        {
+          "label": "Refund Policy",
+          "href": "/refund/"
+        },
+        {
+          "label": "Cookie Policy",
+          "href": "/cookies/"
+        }
+      ]
+    }
+  ],
+  "footerNote": "Letterfit is an independent checker. It is not Grammarly, Kickresume, Teal or any employer. The free score is an estimate made on your device, not hiring advice.",
+  "analyticsTags": {
+    "ga4": "G-2QEECWQCDS",
+    "clarity": "zts3ej3qya",
+    "cloudflare": "a486db757bb74d4e89033593b3f7501b",
+    "plausible": {
+      "src": "https://plausible.shipsolo.io/js/script.js",
+      "domain": "letterfit.net"
+    }
   }
-],
-  "footerNote": "Letterfit is an independent checker. It is not Grammarly, Kickresume, Teal or any employer. The free score is an estimate made on your device, not hiring advice."
 }

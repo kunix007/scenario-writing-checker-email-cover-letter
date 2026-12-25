@@ -22,19 +22,23 @@
         },
         {
           "title": "Rewrite — $4 for your first month, then $12/mo",
-          "body": "New customers pay $4 for the first month instead of $12/mo. 150 cloud rewrites a month: send a weak line to a stronger cloud model and get it back rewritten. Renews at $12/mo."
+          "body": "New customers pay $4 for the first month instead of $12/mo. 150 cloud rewrites a month: send a weak line to a stronger cloud model and get it back rewritten. Renews at $12/mo.",
+          "cta": { "label": "Get Rewrite", "href": "/api/pay/checkout?plan=rewrite", "product": "rewrite" }
         },
         {
           "title": "Rewrite yearly — $8/mo",
-          "body": "The same 150 cloud rewrites a month at $8/mo, save 33%. Billed $96 yearly. Cancels anytime, keeping the month you paid for."
+          "body": "The same 150 cloud rewrites a month at $8/mo, save 33%. Billed $96 yearly. Cancels anytime, keeping the month you paid for.",
+          "cta": { "label": "Get Rewrite yearly", "href": "/api/pay/checkout?plan=rewrite-annual", "product": "rewrite-annual" }
         },
         {
           "title": "Pro — $24/mo",
-          "body": "600 cloud rewrites a month for a heavy application season or a whole team of applicants. Renews monthly; cancel anytime."
+          "body": "600 cloud rewrites a month for a heavy application season or a whole team of applicants. Renews monthly; cancel anytime.",
+            "cta": { "label": "Get Pro", "href": "/api/pay/checkout?plan=pro", "product": "pro" }
         },
         {
           "title": "Pro yearly — $20/mo",
-          "body": "The same 600 cloud rewrites a month at $20/mo, save 17%. Billed $240 yearly."
+          "body": "The same 600 cloud rewrites a month at $20/mo, save 17%. Billed $240 yearly.",
+          "cta": { "label": "Get Pro yearly", "href": "/api/pay/checkout?plan=pro-annual", "product": "pro-annual" }
         }
       ]
     },
