@@ -26,7 +26,7 @@
           "cta": { "label": "Get Rewrite", "href": "/api/pay/checkout?plan=rewrite", "product": "rewrite" }
         },
         {
-          "title": "Rewrite yearly — $8/mo",
+          "title": "Rewrite yearly — $8/mo · save 33%",
           "body": "Billed $96 yearly. Cancels anytime, keeping the month you paid for.",
           "cta": { "label": "Get Rewrite yearly", "href": "/api/pay/checkout?plan=rewrite-annual", "product": "rewrite-annual" }
         },
