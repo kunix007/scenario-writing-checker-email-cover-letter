@@ -451,7 +451,7 @@ export default function CheckToolPanel({ t, requireJob = true, salesLive = true 
             data-tool-run
             data-jtbd-action="full-check"
             aria-disabled={ready ? undefined : "true"}
-            onClick={run}
+            onClick={() => run()}
           >
             {!ready ? (missing === "draft" ? t.draftRequired : t.jobRequired) : stale && result ? t.recheck : t.checkFree}
           </button>
