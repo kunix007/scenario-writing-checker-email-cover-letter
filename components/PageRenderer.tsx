@@ -4,6 +4,7 @@ import type { PageContent } from "../lib/content";
 import { recipeStyles } from "./native/recipe-styles";
 import { staticAssetHref } from "../lib/static-assets";
 import { mergeJsonLdGraph } from "../lib/json-ld-graph";
+import AnalyticsTags from "./site/AnalyticsTags";
 import { shareCard } from "../lib/share-card";
 // Static import by construction: the registry template always ships (empty by
 // default), so a static export can resolve it at build time. The native
@@ -418,6 +419,10 @@ export function PageRenderer({ route, content, config, locale }: { route: Route;
             notice, sign-in, checkout, analytics and ads are the site's own
             code (owner 2026-11-20); QA measures each outcome. */}
         {NativeInterior ? <NativeInterior route={route} content={content} config={pageConfig(renderConfig)} /> : null}
+        {/* The owner's analytics tags, mounted once in the rendered body: a
+            client component that renders nothing and loads the configured
+            tags in an effect on the production build only. */}
+        <AnalyticsTags />
       </body>
     </html>
   );

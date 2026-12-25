@@ -76,10 +76,22 @@ export default function AnalyticsTags() {
       });
     }
 
-    // Plausible (self-hosted or cloud; both values come from the config)
-    if (tags.plausible?.src) {
-      appendScript(tags.plausible.src, {
-        "data-domain": tags.plausible.domain ?? "",
+    // Plausible (self-hosted or cloud; both values come from the config).
+    // A script URL that is not a valid https: address is skipped: the loader
+    // never guesses a host of its own.
+    const plausibleSrc = tags.plausible?.src;
+    let plausibleUrl: URL | null = null;
+    try {
+      if (plausibleSrc) {
+        const parsed = new URL(plausibleSrc);
+        if (parsed.protocol === "https:") plausibleUrl = parsed;
+      }
+    } catch {
+      plausibleUrl = null;
+    }
+    if (plausibleUrl) {
+      appendScript(plausibleUrl.href, {
+        "data-domain": tags.plausible?.domain ?? "",
       });
     }
   }, []);

@@ -5,6 +5,8 @@
 // only: nothing a visitor pastes is ever written to D1, a log or a secret.
 
 import { WaffoPancake } from "@waffo/pancake-ts";
+import { recordTrialTask } from "./trial-task.mjs";
+import siteConfig from "../lib/site-config.json";
 
 const DAY_MS = 86400000;
 
@@ -253,6 +255,61 @@ function normalizeRewrites(parsed, draftLines, requested) {
   }
   return out;
 }
+// ---- trial_task settlement ------------------------------------------------
+// One server-only measurement row per logical rewrite job, written by
+// backend/trial-task.mjs into shipsite_events. It is reachable only from the
+// settlement call sites inside handleRewrite below — no /api route exposes it,
+// so a browser can never create a trial_task row. Every field comes from
+// server facts (the verified session, the active paid order, the D1 counter),
+// never from the request payload, the page's claims, the price or the plan
+// name. Own use, probes and tests stay out: the production gate plus the
+// real Google session + active paid order required here exclude everything a
+// probe or a preview check could produce.
+const TRIAL_TASK_COVERED_FROM = "2026-12-25"; // first build carrying continuous, complete measurement under this policy
+
+// Mirror lib/shipsite-measure-mode.js on the server: only the aggregate mode
+// measures, and a browser opt-out signal (DNT / Sec-GPC) keeps the row out.
+function analyticsAllowed(request) {
+  const policy = siteConfig?.runtimePrivacy;
+  const mode = policy?.analytics === "none" ? "none"
+    : policy?.analytics === "session" && policy.requiresConsent === true ? "session" : "aggregate";
+  if (mode !== "aggregate") return false;
+  return request.headers.get("DNT") !== "1" && request.headers.get("Sec-GPC") !== "1";
+}
+
+async function settleTrialTask(env, request, task) {
+  try {
+    await recordTrialTask(env.DB, {
+      projectId: env.SHIPSITE_PROJECT_ID,
+      jobId: task.jobId,
+      outcome: task.outcome,
+      completedAt: new Date().toISOString(),
+      production: env.SHIPSITE_ENVIRONMENT === "production",
+      realVisitor: task.realVisitor === true,
+      analyticsAllowed: analyticsAllowed(request),
+      // The entitlement actually reserved by the gates above: an active paid
+      // order. This site sells no packs, so no pack can change that.
+      access: "paid",
+      // No free limit exists for this job — free checking is unmetered
+      // on-device and the metered rewrite is a paid calendar-month allowance,
+      // not a free 30-day limit — so the contract's "null for incompatible
+      // policies" applies. Unknown cost stays null too: the model does not
+      // report an actual USD price and a per-token estimate is never
+      // substituted.
+      allowance: null,
+      costMicros: null,
+      // 1 once per account reaching its plan's rewrite allowance (the job that
+      // spends the last unit — the jobId embeds the count, so exactly one job
+      // per period carries it), else 0.
+      hit: task.hit === true,
+      coveredFrom: TRIAL_TASK_COVERED_FROM,
+    });
+  } catch (error) {
+    // Measurement never breaks the visitor's rewrite answer.
+    console.error(`trial_task_settlement_failed: ${error?.message ?? error}`);
+  }
+}
+
 // POST /api/rewrite — the paid cloud line rewrite. Signed-in buyers on the
 // Rewrite or Pro tiers only: anonymous and free accounts get 402
 // upgrade_required, a spent month gets 429, a missing owner key 503. The
@@ -324,6 +381,18 @@ async function handleRewrite(request, env) {
     );
   }
 
+  // The logical job id, from server facts only. Stable across client retries
+  // of a failed call (the counter moves only on success), so a retry settles
+  // into the same trial_task row via INSERT OR IGNORE instead of a second one.
+  const trialJobId = `rewrite:${(user.email ?? "").trim().toLowerCase()}:${readout.periodKey}:${readout.used + 1}`;
+  const settleTrial = (outcome) =>
+    settleTrialTask(env, request, {
+      jobId: trialJobId,
+      outcome,
+      realVisitor: Boolean(user && order),
+      hit: readout.used + 1 >= readout.limit,
+    });
+
   let parsed;
   try {
     const outcome = await callRewriteModel(env, draft, job, lines);
@@ -336,6 +405,9 @@ async function handleRewrite(request, env) {
     parsed = outcome.parsed;
   } catch (error) {
     console.error(`rewrite_failed: ${error?.message ?? error}`);
+    // The model was attempted (retries included) and delivered nothing usable:
+    // an error settlement for this logical job.
+    await settleTrial("error");
     return json(
       { error: "rewrite_failed", message: "The rewrite service didn't answer just now. Nothing was counted — try again in a moment." },
       502,
@@ -343,6 +415,7 @@ async function handleRewrite(request, env) {
   }
   const rewrites = normalizeRewrites(parsed, draftLines, lines);
   if (!rewrites.length) {
+    await settleTrial("error");
     return json(
       { error: "rewrite_failed", message: "The rewrite came back empty for the lines you picked. Nothing was counted — try again." },
       502,
@@ -361,6 +434,7 @@ async function handleRewrite(request, env) {
     now,
     now,
   );
+  await settleTrial("ok");
   return json({ rewrites, rewrite_used: readout.used + 1, rewrite_limit: readout.limit });
 }
 // ---- auth ----------------------------------------------------------------
