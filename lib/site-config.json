@@ -295,7 +295,7 @@
       ],
       "copyContractRef": "copy:2b4bff8e763b9b08f83ab67970c0c1a134005585de28f7e07dc6c25c5faffd0d",
       "verdict": "not_applicable",
-      "lastModified": "2026-12-25"
+      "lastModified": "2026-12-26"
     },
     {
       "path": "/about/",
@@ -1460,6 +1460,7 @@
     }
   ],
   "footerNote": "Letterfit is an independent checker. It is not Grammarly, Kickresume, Teal or any employer. The free score is an estimate made on your device, not hiring advice.",
+  "attribution": false,
   "analyticsTags": {
     "ga4": "G-2QEECWQCDS",
     "clarity": "zts3ej3qya",

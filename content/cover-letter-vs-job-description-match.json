@@ -17,57 +17,51 @@
   ],
   "sections": [
     {
-      "id": "four-moves",
-      "title": "The four moves",
       "body": "Work through them in order; each one feeds the next.",
+      "id": "four-moves",
       "steps": [
         {
-          "title": "1. Pull the keywords",
-          "body": "From the posting, lift every noun that names a skill, tool, responsibility or domain: the title, the first two requirement lines, and any word that repeats. Ten to fifteen terms is typical."
+          "body": "From the posting, lift every noun that names a skill, tool, responsibility or domain: the title, the first two requirement lines, and any word that repeats. Ten to fifteen terms is typical.",
+          "title": "1. Pull the keywords"
         },
         {
-          "title": "2. Map your evidence",
-          "body": "Beside each keyword, write the result of yours that proves it, or mark it as a gap. Gaps decide: apply anyway with your nearest evidence, or skip a posting built on skills you lack."
+          "body": "Beside each keyword, write the result of yours that proves it, or mark it as a gap. Gaps decide: apply anyway with your nearest evidence, or skip a posting built on skills you lack.",
+          "title": "2. Map your evidence"
         },
         {
-          "title": "3. Weave them in",
-          "body": "Use the posting's word where it is true: the title in paragraph one, the top requirements answered in paragraph two, one quoted phrase in the fit paragraph. Never list keywords; recruiters read sentences, not clouds."
+          "body": "Use the posting's word where it is true: the title in paragraph one, the top requirements answered in paragraph two, one quoted phrase in the fit paragraph. Never list keywords; recruiters read sentences, not clouds.",
+          "title": "3. Weave them in"
         },
         {
-          "title": "4. Check the match",
-          "body": "Paste letter and posting into the free checker. Its keyword-match notes show which posting terms your letter covers and which are missing, so the final read is against the real ad, not your memory of it."
+          "body": "Paste letter and posting into the free checker. Its keyword-match notes show which posting terms your letter covers and which are missing, so the final read is against the real ad, not your memory of it.",
+          "title": "4. Check the match"
         }
-      ]
+      ],
+      "title": "The four moves"
     },
     {
-      "id": "worked-match",
-      "title": "A match, worked through",
       "body": "The same posting line, traced from ad to letter.",
+      "id": "worked-match",
       "steps": [
         {
-          "title": "The posting says",
-          "body": "\"Own weekly reporting for the sales org; reduce manual work in the pipeline.\" Two keywords: reporting, and cutting manual work."
+          "body": "\"Own weekly reporting for the sales org; reduce manual work in the pipeline.\" Two keywords: reporting, and cutting manual work.",
+          "title": "The posting says"
         },
         {
-          "title": "Your evidence",
-          "body": "You rebuilt a Monday report that saved 6 analyst hours a week. Both keywords, one result."
+          "body": "You rebuilt a Monday report that saved 6 analyst hours a week. Both keywords, one result.",
+          "title": "Your evidence"
         },
         {
-          "title": "The letter says",
-          "body": "\"I rebuilt Brightline's weekly sales report, cutting 6 analyst hours a week of manual work — the same reporting load your posting describes.\""
+          "body": "\"I rebuilt Brightline's weekly sales report, cutting 6 analyst hours a week of manual work — the same reporting load your posting describes.\"",
+          "title": "The letter says"
         }
-      ]
+      ],
+      "title": "A match, worked through"
     },
     {
+      "body": "**The full match check is free, with no sign-up.** [Teal](https://www.tealhq.com/pricing) reserves full keyword matching for its paid tier (read 25 Dec 2026), while its free checker covers a letter's basics. Here you can paste the letter and posting and run the match check for every application without opening an account or hitting a premium gate.\n\n**Your letter stays on your device.** The free check runs in your browser: neither your letter nor the job description is uploaded or stored. That matters when a draft contains employers, names or work you have not yet made public.\n\n**You get specific gaps, not just a match number.** The result lists important terms from the posting that your letter does not use, in the posting's own words. After you edit, run it again to see the before-and-after scores and which findings now pass. The [published methodology](/methodology/) explains what the score reads, so you can check the reasoning instead of trusting a black box.\n\n**It also checks the application email.** Most matching tools stop at the attached letter. This one can read the email you send instead of a letter, with dedicated subject-line, greeting and email-structure checks in the [email checker](/email-checker/). For applications through screening software, pair the match result with the [ATS-focused checker](/cover-letter-checker-ats/).",
       "id": "what-matchers-do",
-      "title": "How matching fits your other tools",
-      "body": "Job platforms close to this space sell matching as a paid feature: [Teal](https://www.tealhq.com/pricing) reserves full keyword matching for its paid tier (read 25 Dec 2026), while its free checker covers a letter's basics. Here the match check runs free on your device for every application — matching is not a premium gate on a task you repeat dozens of times during a search. Pair it with the [ATS-focused checker](/cover-letter-checker-ats/) when a posting goes through screening software.",
-      "image": {
-        "src": "/images/hero-applicant-desk.png",
-        "alt": "A job seeker working on an application at a laptop",
-        "credit": "Kampus Production via Pexels",
-        "sourceUrl": "https://www.pexels.com/photo/close-up-photo-of-person-using-computer-laptop-6684798/"
-      }
+      "title": "Why this match checker is different"
     }
   ],
   "faq": [
