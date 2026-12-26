@@ -795,6 +795,10 @@ table + p, p + table { margin-top: var(--space-related); }
   margin: 0 0 12px; padding: 8px 12px; font-size: 0.875rem; line-height: 1.4;
   background: var(--well, #241318); color: var(--bone, #F6E8CB); border-radius: 6px;
 }
+.tool-sample-tag {
+  margin: 0 0 12px; padding: 8px 12px; font-size: 0.875rem; line-height: 1.4;
+  background: var(--well, #241318); color: var(--bone, #F6E8CB); border-radius: 6px;
+}
 .tool-result { margin-top: 20px; }
 .manuscript { display: grid; gap: 20px 26px; grid-template-columns: 210px minmax(0, 1fr); align-items: start; }
 .manuscript-margin { display: grid; gap: 4px; justify-items: start; }

@@ -58,15 +58,16 @@ export default function CheckToolPanel({ t, requireJob = true, salesLive = true 
   const [phase, setPhase] = useState<Phase>("idle");
   const [progress, setProgress] = useState(0);
   const [result, setResult] = useState<CheckResult | null>(null);
+  const [resultSample, setResultSample] = useState(false);
   const [prevScore, setPrevScore] = useState<number | null>(null);
   const [errorCode, setErrorCode] = useState("");
   const [stale, setStale] = useState(false);
   const [status, setStatus] = useState("");
   const [copied, setCopied] = useState(false);
-  const [sampleActive, setSampleActive] = useState(true);
+  const [sampleActive, setSampleActive] = useState(false);
   // The tool opens on a filled example so the first click shows a real result;
   // "Undo" returns the visitor to their own words, empty at first.
-  const saved = useRef<{ draft: string; job: string } | null>({ draft: "", job: "" });
+  const saved = useRef<{ draft: string; job: string } | null>(null);
   const timers = useRef<number[]>([]);
   const draftRef = useRef<HTMLTextAreaElement>(null);
   const jobRef = useRef<HTMLTextAreaElement>(null);
@@ -115,9 +116,9 @@ export default function CheckToolPanel({ t, requireJob = true, salesLive = true 
     if (errorCode) setErrorCode("");
   }
 
-  function run(draftOverride?: string) {
+  function run(draftOverride?: string, jobOverride?: string, sampleRun = false) {
     const draftText = (draftOverride ?? draft).trim();
-    const jobText = job.trim();
+    const jobText = (jobOverride ?? job).trim();
     if (!draftText) {
       setErrorCode("empty_draft");
       setStatus("");
@@ -143,10 +144,11 @@ export default function CheckToolPanel({ t, requireJob = true, salesLive = true 
           const next = runCheck(draftText, jobText);
           setPrevScore(result ? result.score : null);
           setResult(next);
+          setResultSample(sampleRun);
           setStale(false);
           setProgress(100);
           setPhase("result");
-          setStatus(t.statusDone);
+          setStatus(sampleRun ? t.sampleLoaded : t.statusDone);
         } catch {
           setErrorCode("check_error");
           setProgress(0);
@@ -171,9 +173,10 @@ export default function CheckToolPanel({ t, requireJob = true, salesLive = true 
     setDraft(SAMPLE_DRAFT);
     setJob(SAMPLE_JOB);
     setSampleActive(true);
-    if (result) setStale(true);
     setErrorCode("");
-    setStatus(t.sampleLoaded);
+    // The example runs itself: its report appears as the visible output, so a
+    // visitor can verify what the tool produces before typing anything.
+    run(SAMPLE_DRAFT, SAMPLE_JOB, true);
   }
 
   function clearAll() {
@@ -498,6 +501,9 @@ export default function CheckToolPanel({ t, requireJob = true, salesLive = true 
 
         {result && phase !== "working" ? (
           <div className="tool-result" data-tool-output role="region" aria-live="polite" aria-label={t.resultRegion}>
+            {resultSample ? (
+              <p className="tool-sample-tag">{t.sampleOutput}</p>
+            ) : null}
             {stale ? (
               <p className="tool-stale" role="status">
                 {t.resultStale}

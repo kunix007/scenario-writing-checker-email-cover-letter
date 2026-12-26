@@ -19,7 +19,7 @@
     {
       "id": "word-range",
       "title": "The word range by experience level",
-      "body": "The working range is 250–400 words on one page. Where you sit inside it depends on how much relevant experience you can point to.",
+      "body": "Where you sit inside the range depends on how much relevant experience you can point to.",
       "items": [
         {
           "title": "Entry level: 200–300 words",
@@ -42,7 +42,7 @@
     {
       "id": "one-page-limit",
       "title": "Stay under one page",
-      "body": "A second page is where cover letters get skipped. At standard margins and an 11-point font, 250–400 words fills most of one page with room to breathe; dense whitespace-free blocks read longer than their word count. For the exact margins, spacing and block order, use the [cover letter format guide](/cover-letter-format/) before exporting the final page."
+      "body": "A second page is where cover letters get skipped. At standard margins and an 11-point font, a letter in that range fills most of one page with room to breathe; dense whitespace-free blocks read longer than their word count. For the exact margins, spacing and block order, use the [cover letter format guide](/cover-letter-format/) before exporting the final page."
     },
     {
       "id": "email-body-length",
