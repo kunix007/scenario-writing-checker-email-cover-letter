@@ -501,6 +501,17 @@
       "navLabel": "Checklist",
       "lastModified": "2026-12-25",
       "canonical": "/cover-letter-checklist/"
+    },
+    {
+      "path": "/cover-letter-format/",
+      "contentKey": "cover-letter-format",
+      "role": "guide",
+      "title": "Cover Letter Format: Layout, Spacing & Header Guide",
+      "description": "Learn the standard cover letter format, from header and salutation to margins, spacing and sign-off, plus how the layout changes in an application email.",
+      "index": true,
+      "navLabel": "Cover letter format",
+      "lastModified": "2026-12-26",
+      "canonical": "/cover-letter-format/"
     }
   ],
   "nav": [
@@ -528,6 +539,10 @@
         {
           "label": "How to Write",
           "href": "/how-to-write-a-cover-letter/"
+        },
+        {
+          "label": "Cover letter format",
+          "href": "/cover-letter-format/"
         },
         {
           "label": "Checklist",
@@ -1398,6 +1413,10 @@
         {
           "label": "How to Write",
           "href": "/how-to-write-a-cover-letter/"
+        },
+        {
+          "label": "Cover letter format",
+          "href": "/cover-letter-format/"
         },
         {
           "label": "Checklist",

@@ -1,0 +1,81 @@
+{
+  "title": "Cover Letter Format: Layout, Spacing & Header Guide",
+  "description": "Learn the standard cover letter format, from header and salutation to margins, spacing and sign-off, plus how the layout changes in an application email.",
+  "h1": "Cover Letter Format: A Clear Layout From Header to Sign-Off",
+  "heroText": "Use a clean one-page letter: contact header, date, employer block, greeting, opening, body paragraphs, closing and sign-off. Keep the text left-aligned, single-spaced within paragraphs and separated by clear white space between blocks. When the layout is set, [check the letter free](/) before you send it — the checker runs in your browser, with no sign-up.",
+  "ctas": [
+    {
+      "label": "Check my cover letter free",
+      "href": "/",
+      "primary": true
+    },
+    {
+      "label": "Learn how to write each part",
+      "href": "/how-to-write-a-cover-letter/"
+    }
+  ],
+  "sections": [
+    {
+      "id": "standard-layout",
+      "title": "The standard one-page layout, in order",
+      "body": "A conventional cover letter format puts identification first and the argument second. Your contact header gives your name and the details an employer needs to reach you, with a clean visual style that matches your resume. The date follows, then the employer block: the recipient's name and title when known, the company name and its address when you have them. Next comes the greeting, such as “Dear Ms. Rivera” or “Dear Hiring Manager.” The opening paragraph names the role and gives a specific reason to keep reading. One or two body paragraphs supply the evidence: relevant results, the way you worked and a clear connection to this employer. A closing paragraph asks for the next conversation without repeating the whole letter. Finish with a courteous sign-off, such as “Sincerely,” your typed name and, where useful, a simple line with your contact details. Treat this as a dependable default rather than a law. An employer's application instructions take priority, and an application email uses a leaner structure."
+    },
+    {
+      "id": "plain-text-skeleton",
+      "title": "A labeled plain-text skeleton",
+      "body": "The skeleton below shows placement, not required wording. Each blank line represents one paragraph break between blocks; within a paragraph, sentences run on without blank lines between them. Do not add extra blank lines inside the employer block or beneath the sign-off. Replace the bracketed labels with your details and remove any recipient line you genuinely cannot verify rather than guessing.\n\n[YOUR NAME]\n[City, State] | [Phone number] | [Email address] | [Portfolio or LinkedIn, optional]\n\n[Date]\n\n[Recipient Name, if known]\n[Recipient Title, if known]\n[Company Name]\n[Company Address, if available]\n\nDear [Hiring Manager Name or Hiring Manager],\n\n[Opening paragraph: name the role and employer, then give one specific reason you fit. Keep it as one compact paragraph.]\n\n[First body paragraph: answer a priority requirement with a relevant result and its context.]\n\n[Second body paragraph: add another piece of evidence or explain why this company and work suit you.]\n\n[Closing paragraph: briefly restate your interest and request a conversation or interview.]\n\nSincerely,\n[Your Full Name]\n[Optional phone number or email address]\n\nBefore you send, view the letter as the recipient will see it. A paragraph break should be visible without turning every block into a large gap, and the final page should not end with your sign-off stranded on its own."
+    },
+    {
+      "id": "typography-spacing",
+      "title": "Typography, margins and spacing",
+      "body": "Good typography disappears into the reading experience. Choose a conventional, readable font you can also use comfortably on your resume — for example a clean serif or sans serif rather than a decorative or condensed display face. Use one consistent body size and keep headings, labels and body text from competing. A readable middle range is more sensible than shrinking the type until a long letter fits or enlarging it to fill a page. Set margins to leave comfortable breathing room on every side; adjust modestly for the amount of text, but do not crowd the page edges. Align the body left, including the header and address blocks. Ragged right edges are normal and often easier to read than stretched justification. Use single spacing within each paragraph and white space between paragraphs. The same spacing logic applies to the date, employer block, greeting and sign-off: a clear separation between blocks, with no ornate dividers or alternating gaps. If your letter overflows, shorten weak wording before making the page look cramped. If it barely reaches halfway down, improve the evidence rather than inflating font size or margins."
+    },
+    {
+      "id": "greeting-signoff",
+      "title": "Greetings, names and sign-offs",
+      "body": "Use a person's name when you can verify it from the job posting, the company website or a reliable professional profile. Match the name and professional title accurately; “Dear Ms. Rivera” works when you know how she is addressed, while a full name can avoid guessing a title you are unsure about. “Dear Hiring Manager” is the practical default when the recipient's name is genuinely unknown. “Dear [Company] Hiring Team” can also suit a team-based process. Avoid “To Whom It May Concern,” which feels distant, and avoid informal openings such as “Hi there” for a traditional letter. Do not invent a name or rely on an outdated listing just to personalize the salutation. For the sign-off, “Sincerely” and “Kind regards” are safe, professional choices. Keep the wording consistent with the tone of the letter, type your full name clearly beneath it and leave the signature area clean in a digital file. Your contact header already supplies your details, so repeating a long block below the name is unnecessary unless it helps the recipient respond."
+    },
+    {
+      "id": "email-form-format",
+      "title": "When the letter goes into an email or form",
+      "body": "Pasting an attached-letter layout into an email creates clutter: two sets of contact details, an address block in the middle of the message and spacing that shifts between mail clients. Adapt the structure instead. Write a specific subject line that identifies the role and your name where that fits the employer's instructions. Open directly with your greeting, then use a compact header only if the message needs one — usually your name and a useful contact link are enough because your email already identifies you. Follow with the same opening, body and closing logic, trimmed to suit the message. Use plain, simple text, standard punctuation and short paragraphs separated by a single blank line. Avoid tables, text boxes, embedded graphics, elaborate fonts and spacing that only looks right in your word processor. Put your typed name and a concise contact line under the sign-off. In an online form, paste into a plain-text draft first and check the preview or character counter where available. Never assume that bold labels, indents or multiple blank lines will survive. If the instructions request an attachment, follow those instructions and use the message itself for a brief, professional note."
+    },
+    {
+      "id": "worked-example",
+      "title": "From raw paste to checked letter",
+      "body": "Layout work and content review solve different problems. In a worked paste for a fictional operations role, the opening line reads: “I am writing to apply for the Operations Manager position. I am a hard worker and a team player.” That is neatly formatted, yet it announces rather than proves. The checker's free rule checks review the text you paste and provide issue notes with line-specific guidance you can act on. A stronger revision is: “Your posting asks for someone to cut fulfilment errors. At Brightline I cut pick errors 32% in six months by rewriting the checklist and training 9 staff on it.” The evidence paragraph remains one block, left-aligned and separated from the paragraphs around it. Keep the improved opening in that clean block, then recheck the letter and review the notes that still apply. The checker helps you review the text; it does not arrange margins, choose a font or insert page breaks in your document. Make those layout changes in your document editor and inspect the exported file yourself. That division matters: a passed text check is not proof that a PDF looks clean."
+    },
+    {
+      "id": "format-is-not-length",
+      "title": "Format is not length, writing or job match",
+      "body": "Formatting answers where each part sits and whether the page is easy to scan. It cannot decide whether the letter is the right length, whether each paragraph earns its place or whether your examples answer the posting. If you are still deciding how much to include, use the guide on [how long a cover letter should be](/how-long-should-a-cover-letter-be/). If you need the drafting sequence from first paragraph to close, follow the steps for [how to write a cover letter](/how-to-write-a-cover-letter/). If the letter reads well but seems generic beside the posting, focus on [cover letter and job description matching](/cover-letter-vs-job-description-match/). Keep those jobs separate while you work: set the page and paragraph structure first, draft or revise the substance second, then compare the finished wording with the job description. Doing it in that order prevents a formatting pass from disguising weak content."
+    },
+    {
+      "id": "pre-send-check",
+      "title": "Pre-send format check",
+      "body": "Use this short check on the actual file or message you plan to send, not only on the draft screen. Then [paste the letter into the homepage checker](/) and review its feedback on the greeting, opening, length, wording and job-description keywords before you send.",
+      "items": [
+        {
+          "title": "Blocks and order",
+          "body": "Confirm that contact details, date, employer block, greeting, opening, body, closing and sign-off appear in a sensible order. Remove only the address lines you cannot verify, not the greeting."
+        },
+        {
+          "title": "Type and alignment",
+          "body": "Check for one readable font, consistent body sizing, natural alignment and clear separation between blocks. Make sure margins and white space remain comfortable."
+        },
+        {
+          "title": "Page and file",
+          "body": "Keep the standard letter to a clean one-page presentation, with no orphaned sign-off or accidental blank page. Open the exported file and read it at normal viewing size."
+        },
+        {
+          "title": "Email and form version",
+          "body": "Use a clear subject line, a direct greeting, simple text and a compact signature. Check that pasted spacing has not doubled and that the employer's submission instructions are followed."
+        },
+        {
+          "title": "Revise and recheck",
+          "body": "Fix the lines the checker flags, then run it again to see whether those issues are resolved. Keep adjusting the document layout separately until the exported file also looks clean."
+        }
+      ]
+    }
+  ]
+}
