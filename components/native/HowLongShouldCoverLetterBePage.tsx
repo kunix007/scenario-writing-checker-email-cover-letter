@@ -1,106 +1,17 @@
 // The /how-long-should-a-cover-letter-be/ length guide: the short answer,
-// why the 250–400 range holds, what fits in it, the same letter worked
-// inside and outside the range, the fix table and the way back to the
-// checker. Same shell, type, measure and section system as
-// /cover-letter-examples/ and /how-to-write-a-cover-letter/; every word
-// comes from content/how-long-should-a-cover-letter-be.json.
+// why the 250–400 range holds, what fits in it, how to check the length and
+// the signals the length is wrong. Same shell, type, measure and section
+// system as /cover-letter-examples/ and /how-to-write-a-cover-letter/;
+// every word comes from content/how-long-should-a-cover-letter-be.json.
 
 import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
 import { InlineText } from "@/components/site/InlineText";
 import { BodyText } from "@/components/site/BodyText";
+import { SectionCards } from "@/components/site/SectionCards";
+import { SectionImage } from "@/components/site/SectionImage";
+import { SectionSteps } from "@/components/site/SectionSteps";
 import { SectionTable } from "@/components/site/SectionTable";
 import type { PageContent, PageSection, SiteConfig } from "@/lib/content";
-
-type SectionItem = NonNullable<PageSection["items"]>[number];
-
-function paragraphs(text: string): string[] {
-  return text
-    .split("\n\n")
-    .map((b) => b.trim())
-    .filter(Boolean);
-}
-
-/** "What fits in the space": the copy's 1./2./3. block as an ordered list, words exact. */
-function NumberedBody({ text }: { text: string }) {
-  return (
-    <div className="ss-body ss-body-multi">
-      {paragraphs(text).map((block) =>
-        /^1\. /.test(block) ? (
-          <ol key={block.slice(0, 24)}>
-            {block
-              .split(/(?=\d\. )/)
-              .map((step) => step.replace(/^\d\. /, "").trim())
-              .map((step) => (
-                <li key={step.slice(0, 24)}>
-                  <InlineText text={step} />
-                </li>
-              ))}
-          </ol>
-        ) : (
-          <p key={block.slice(0, 24)}>
-            <InlineText text={block} />
-          </p>
-        ),
-      )}
-    </div>
-  );
-}
-
-/**
- * The worked example: the intro paragraph, then the two quoted versions as
- * equal-width cards, then the closing note. The copy labels each version
- * "Before (94 words):" / "After (31 words):"; the labels become the card
- * headings and the quoted letters the card bodies — words unchanged.
- */
-function WorkedExample({ text }: { text: string }) {
-  const blocks = paragraphs(text);
-  const labels = ["Before (94 words):", "After (31 words):"];
-  const cardHeadings = ["Before — 94 words", "After — 31 words"];
-  const labelIdx = labels.map((label) => blocks.findIndex((b) => b.startsWith(label)));
-  const intro = labelIdx[0] > 0 ? blocks.slice(0, labelIdx[0]) : [];
-  const closing =
-    labelIdx[1] >= 0 && labelIdx[1] + 2 <= blocks.length ? blocks.slice(labelIdx[1] + 2) : [];
-  const cards = labels.map((label, i) => {
-    const at = labelIdx[i];
-    return at >= 0 && blocks[at + 1] ? { heading: cardHeadings[i], quote: blocks[at + 1] } : null;
-  });
-  return (
-    <>
-      {intro.length ? <BodyText text={intro.join("\n\n")} /> : null}
-      <div className="ss-cards">
-        {cards.map((card) =>
-          card ? (
-            <div key={card.heading} className="ss-card">
-              <h3>{card.heading}</h3>
-              <p className="ss-card-body">
-                <InlineText text={card.quote} />
-              </p>
-            </div>
-          ) : null,
-        )}
-      </div>
-      {closing.length ? <BodyText text={closing.join("\n\n")} /> : null}
-    </>
-  );
-}
-
-/** "Check the length — and everything else — free": each card heading links out. */
-const CARD_LINKS = ["/", "/how-to-write-a-cover-letter/", "/cover-letter-examples/"];
-
-function LinkCards({ items }: { items: SectionItem[] }) {
-  return (
-    <div className="ss-cards">
-      {items.map((item, i) => (
-        <div key={item.title} className="ss-card">
-          <h3>
-            <a href={CARD_LINKS[i] ?? "/"}>{item.title}</a>
-          </h3>
-          <BodyText text={item.body ?? ""} className="ss-card-body" />
-        </div>
-      ))}
-    </div>
-  );
-}
 
 export function HowLongShouldCoverLetterBePage({
   content,
@@ -144,17 +55,11 @@ export function HowLongShouldCoverLetterBePage({
                 <span key={anchor} id={anchor} className="ss-anchor" aria-hidden="true" />
               ))}
               {section.title ? <h2>{section.title}</h2> : null}
-              {section.id === "what-fits" && section.body ? (
-                <NumberedBody text={section.body} />
-              ) : section.id === "worked-example" && section.body ? (
-                <WorkedExample text={section.body} />
-              ) : section.body ? (
-                <BodyText text={section.body} />
-              ) : null}
+              {section.body ? <BodyText text={section.body} /> : null}
               {section.table ? <SectionTable section={section} /> : null}
-              {section.id === "check-your-draft" && section.items?.length ? (
-                <LinkCards items={section.items} />
-              ) : null}
+              {section.steps?.length ? <SectionSteps section={section} /> : null}
+              {section.items?.length ? <SectionCards section={section} /> : null}
+              {section.image ? <SectionImage image={section.image} /> : null}
             </div>
           </section>
         ))}

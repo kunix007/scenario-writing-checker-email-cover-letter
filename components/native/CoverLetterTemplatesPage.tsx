@@ -1,47 +1,14 @@
-// The /cover-letter-templates/ page: four copyable cover letter templates,
-// one per situation, each annotated with the lines that stay fixed and the
-// bracketed lines to replace. Same shell, type, measure and section system
-// as /cover-letter-examples/; every word comes from
-// content/cover-letter-templates.json. Each template item's body is the
-// letter (kept as its own pre block so the line breaks read as a letter)
-// followed by the "Keep as written:" annotation; the split here is also
-// what the copy button copies — the letter, never the annotation.
+// The /cover-letter-templates/ page: the annotated five-paragraph skeleton,
+// how to adapt it to each situation, and why the shape works. Same shell,
+// type, measure and section system as /cover-letter-examples/; every word
+// comes from content/cover-letter-templates.json.
 
 import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
 import { InlineText } from "@/components/site/InlineText";
-import { CopyTemplateButton } from "@/components/site/CopyTemplateButton";
+import { SectionCards } from "@/components/site/SectionCards";
+import { SectionImage } from "@/components/site/SectionImage";
+import { SectionSteps } from "@/components/site/SectionSteps";
 import type { PageContent, PageSection, SiteConfig } from "@/lib/content";
-
-type SectionItem = NonNullable<PageSection["items"]>[number];
-
-const NOTE_MARKER = "\n\nKeep as written:";
-
-/** The four templates as equal-width cards: copy control beside the letter. */
-function TemplateCards({ section }: { section: PageSection }) {
-  const items = section.items ?? [];
-  return (
-    <div className="ss-cards">
-      {items.map((item: SectionItem) => {
-        const body = item.body ?? "";
-        const cut = body.indexOf(NOTE_MARKER);
-        const letter = cut >= 0 ? body.slice(0, cut) : body;
-        const note = cut >= 0 ? body.slice(cut + 2) : "";
-        return (
-          <div key={item.title} className="ss-card">
-            <h3>{item.title}</h3>
-            <CopyTemplateButton text={letter} label="Copy template" />
-            <pre className="template-letter">{letter}</pre>
-            {note ? (
-              <p className="template-note">
-                <InlineText text={note} />
-              </p>
-            ) : null}
-          </div>
-        );
-      })}
-    </div>
-  );
-}
 
 export function CoverLetterTemplatesPage({ content, config }: { content: PageContent; config: SiteConfig }) {
   const sections: PageSection[] = content.sections ?? [];
@@ -79,7 +46,9 @@ export function CoverLetterTemplatesPage({ content, config }: { content: PageCon
                   <InlineText text={section.body} />
                 </p>
               ) : null}
-              {section.id === "templates" ? <TemplateCards section={section} /> : null}
+              {section.steps?.length ? <SectionSteps section={section} /> : null}
+              {section.items?.length ? <SectionCards section={section} /> : null}
+              {section.image ? <SectionImage image={section.image} /> : null}
             </div>
           </section>
         ))}

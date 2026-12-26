@@ -9,6 +9,8 @@
 import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
 import { InlineText } from "@/components/site/InlineText";
 import { BodyText } from "@/components/site/BodyText";
+import { SectionImage } from "@/components/site/SectionImage";
+import { SectionSteps } from "@/components/site/SectionSteps";
 import { TEMPLATES } from "@/lib/templates";
 import type { PageContent, PageSection, SiteConfig } from "@/lib/content";
 
@@ -104,6 +106,8 @@ export function HowToWriteCoverLetterPage({ content, config }: { content: PageCo
               {section.id === "templates" ? <TemplateCards /> : null}
               {section.table ? <SectionTable table={section.table} /> : null}
               {section.items?.length ? <SectionItems section={section} /> : null}
+              {section.steps?.length ? <SectionSteps section={section} /> : null}
+              {section.image ? <SectionImage image={section.image} /> : null}
             </div>
           </section>
         ))}

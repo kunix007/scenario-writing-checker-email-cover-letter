@@ -1,5 +1,5 @@
 {
-  "title": "Free Cover Letter Checker – Score Your Letter or Email Before You Send",
+  "title": "Scenario Writing Checker (Email/Cover Letter) – Score Your Letter or Email Free Before You Send",
   "description": "Free cover letter checker for letters and application emails. Paste your draft and the job description, get a score with line-by-line fixes. No sign-up.",
   "h1": "Scenario Writing Checker Email Cover Letter – Score It Free Before You Send",
   "heroText": "Paste your draft and the job description, and this free cover letter checker returns a total score with line-by-line fixes on tone, structure, length, wording and keyword match. It runs in your browser, needs no sign-up, and your letter never leaves your device. When you fix a line and recheck, you see the before and after scores, so you know exactly what changed.",
@@ -52,7 +52,7 @@
     {
       "id": "how-it-checks",
       "title": "How the cover letter checker works",
-      "body": "The scoring is a set of published rules, not a black box. Everything runs on your own device in a few seconds, and the [methodology page](/methodology/) lists what each check looks for, so you can verify a finding instead of trusting it.",
+      "body": "The scoring is a set of published rules, not a black box. Everything runs on your own device in a few seconds, and the [methodology page](/methodology/) lists what each check looks for, so you can verify a finding instead of trusting it. That is what makes it a scenario writing checker (email/cover letter): the same published rules read the letter you attach and the application email you send in its place, so one pass covers both texts.",
       "steps": [
         {
           "title": "Paste the job description",
