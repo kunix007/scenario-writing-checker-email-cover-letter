@@ -121,6 +121,10 @@ body h1, body h2, body h3, body h4 {
 .ss-section > .ss-container > h1,
 .ss-section > .ss-container > h2 { max-width: var(--ss-measure); }
 .ss-body { color: var(--text); margin: 0 0 var(--space-group); max-width: var(--ss-measure); }
+/* frame.css's .ss-body grid is for wrappers of block children (.ss-flow > p); when a
+   single paragraph itself carries ss-body, its inline links/emphasis get blockified
+   into separate grid rows with --ss-group gaps. Keep paragraphs in normal text flow. */
+p.ss-body { display: block; }
 /* Several body paragraphs (BodyText): keep the same measure, space the paragraphs */
 .ss-body-multi p { margin-bottom: 16px; }
 .ss-body-multi p:last-child { margin-bottom: 0; }
