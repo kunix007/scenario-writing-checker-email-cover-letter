@@ -1,0 +1,125 @@
+{
+  "title": "Cover Letter Checklist: 8 Send-Ready Checks + Free Tool",
+  "description": "A send-ready cover letter checklist: name the role, greet the hiring manager, quantify claims, 250–400 words, then clear every finding in the free checker.",
+  "h1": "Cover Letter Checklist: Every Box You Tick Before You Send",
+  "heroText": "Your draft is written. These 8 checks are the last pass before it leaves — tick them top to bottom, then [paste the letter into the free checker](/), fix what each finding points at, and send when the findings are gone. It runs in your browser, with no sign-up.",
+  "ctas": [
+    {
+      "label": "Check my letter free",
+      "href": "/",
+      "primary": true
+    },
+    {
+      "label": "Revisit the writing steps",
+      "href": "/how-to-write-a-cover-letter/"
+    }
+  ],
+  "sections": [
+    {
+      "id": "last-pass",
+      "title": "The last pass, not the first draft",
+      "body": "A checklist does a different job from a tutorial. [How to write a cover letter](/how-to-write-a-cover-letter/) builds the letter from a blank page, step by step; this page inspects the finished draft, the way a pilot runs the pre-flight list after the plane is fuelled, not while taking off. Work down the eight checks below once the draft is done — each takes under a minute — and treat any box you cannot tick as an edit, not a note to self."
+    },
+    {
+      "id": "the-8-checks",
+      "title": "The 8 send-ready checks",
+      "body": "Each check answers one question a hiring manager silently asks in the first read. A letter that fails one still goes out — but weaker than the resume behind it.",
+      "items": [
+        {
+          "title": "1. The letter names the role and company in the first paragraph",
+          "body": "The reader should know which job you want before the first paragraph closes: \"the Operations Coordinator role at Brightline\". A letter that could have gone to any company reads as a mass mailing. For an application email, the subject line carries this job — see the email check below."
+        },
+        {
+          "title": "2. The greeting uses a real name where one is findable",
+          "body": "Search the posting, LinkedIn and the company site for the hiring manager's name, and open with it: \"Dear Ms. Okafor\". If nothing surfaces after a genuine search, \"Dear Hiring Manager\" is the accepted fallback. \"To Whom It May Concern\" is not — it tells the reader nobody checked."
+        },
+        {
+          "title": "3. Every claim about you is shown, not just stated",
+          "body": "\"Improved customer satisfaction\" is an assertion; \"raised our CSAT score from 71% to 86% in two quarters\" is evidence. Read each sentence about yourself and ask what a reader could verify — if the answer is nothing, add a number, a timeframe or a team size. The [cover letter examples](/cover-letter-examples/) page pairs weak claims with their quantified rewrites."
+        },
+        {
+          "title": "4. The length holds the one-page range",
+          "body": "Stay within 250–400 words: what a recruiter's first read comfortably covers. Cut anything your resume already says, and merge sentences that make the same point twice. The checker counts the words for you, so you never have to guess; the [length guide](/how-long-should-a-cover-letter-be/) goes into where to cut when you are over."
+        },
+        {
+          "title": "5. The wording has no filler or empty claims",
+          "body": "Phrases like \"hard-working team player\", \"strong communication skills\", \"passionate about\" and \"results-driven professional\" say what anyone could claim about any job, which is why the checker flags them. Where one appears, replace it with the act that proves it — \"trained 9 staff on the new checklist\" instead of \"team player\"."
+        },
+        {
+          "title": "6. The posting's repeated keywords appear where they are true",
+          "body": "Note which terms the posting repeats — a tool, a duty, a certification — and use those same words wherever they honestly describe you. The quickest way to see the gap is to paste the posting into the checker alongside your letter and read them side by side; the [ATS cover letter checker](/cover-letter-checker-ats/) page explains how that match is measured."
+        },
+        {
+          "title": "7. The close asks for the next step, then signs off properly",
+          "body": "One line requests the conversation: \"I would welcome a chance to talk about the team's summer roadmap.\" Below it, a signature block with your name, phone and email, matching the header of your resume. A letter that informs but never asks leaves the reader with nothing to do."
+        },
+        {
+          "title": "8. Every checker finding is cleared",
+          "body": "Paste the letter into the [free checker](/), fix what each finding points at, and run it again. Your passes rise as findings clear; when the count stops moving, the letter is done and the box is ticked."
+        }
+      ]
+    },
+    {
+      "id": "worked-example",
+      "title": "One check in action, from draft to cleared finding",
+      "body": "Here is what running the checks looks like on a single paragraph. The draft sentence reads: \"I am a results-driven professional with strong communication skills, and I would love to work at Brightline.\"",
+      "items": [
+        {
+          "title": "What the checker returns",
+          "body": "Two findings on one line: \"results-driven professional\" and \"strong communication skills\" flagged as empty claims, plus a note that the company is named without the role. Each finding quotes the exact words, so there is no guessing which sentence it means."
+        },
+        {
+          "title": "The rewrite the finding points toward",
+          "body": "\"I led the weekly ops review at Fernhill for two years, presenting numbers to a 12-person team — skills I would bring to the Operations Coordinator role at Brightline.\" The claims became an act with a number, and the role joined the company."
+        },
+        {
+          "title": "The rescan",
+          "body": "Paste the fixed paragraph back in and run the check again: the two findings are gone and the pass count moves up. That edit-rescan loop, one finding at a time, is the whole final pass."
+        }
+      ]
+    },
+    {
+      "id": "likely-mistakes",
+      "title": "The three boxes people skip",
+      "body": "Most letters clear the length and greeting checks easily and fail on these three, in this order.",
+      "items": [
+        {
+          "title": "Quantifying only one achievement",
+          "body": "Writers put a number on their best result and leave the rest as duties. Read every paragraph about yourself with check 3 again; a second number somewhere in the middle of the letter is what separates the shortlisted from the rest."
+        },
+        {
+          "title": "Naming the company but not the role",
+          "body": "\"I would love to join Brightline\" passes the eye but fails the check — hiring managers often hire for several openings at once, and an unnamed role leaves them to guess. One phrase fixes it: \"the Operations Coordinator role at Brightline\"."
+        },
+        {
+          "title": "Closing without an ask",
+          "body": "The letter ends on a summary of the writer instead of a request to the reader. Move one sentence to the final line that names a next step — an interview, a call, a portfolio review — and the signature block follows it."
+        }
+      ]
+    },
+    {
+      "id": "application-email",
+      "title": "Sending an email instead? Two checks move",
+      "body": "The same eight checks govern an application email, with one difference in placement: the subject line does the naming that the first paragraph does in a letter. Write it as role plus company — \"Application: Operations Coordinator, Brightline\" — and the greeting sits at the top of the email body rather than under a header. The [email checker](/email-checker/) applies the subject and greeting rules specifically, so run your email through it rather than assuming the letter result carries over."
+    },
+    {
+      "id": "final-pass",
+      "title": "Tick the last box, then send",
+      "body": "Eight ticks and a clean checker run is the whole difference between a draft and a send-ready letter. The check is free, needs no account, and happens on your device — nothing you paste leaves it. [Run the letter through the checker](/) now, clear what it finds, and put the sending time back into applying to the next job."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Should I run the checklist before or after editing for length?",
+      "answer": "After the cut. Trimming a letter to the one-page range often deletes the very numbers and named details the other checks look for, so fix the length first and then verify the remaining checks still hold."
+    },
+    {
+      "question": "Can I reuse one checked letter for several applications?",
+      "answer": "Reuse the evidence, not the letter. Your quantified results carry over to the next application; the role, the company and the posting's keywords do not, so every new job starts back at check 1."
+    },
+    {
+      "question": "The posting never names a hiring manager. Does check 2 fail my letter?",
+      "answer": "No. The check asks for a genuine search, not a found name. If no name surfaces anywhere, \"Dear Hiring Manager\" ticks the box; only the unsearched \"To Whom It May Concern\" fails it."
+    }
+  ]
+}

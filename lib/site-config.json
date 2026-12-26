@@ -490,6 +490,17 @@
       "copyContractRef": "copy:82ab25e4c3ac07546bc7c7f723636f30a401e41f34b849c2d9f4198902b8b5bc",
       "verdict": "not_applicable",
       "lastModified": "2026-12-25"
+    },
+    {
+      "path": "/cover-letter-checklist/",
+      "contentKey": "cover-letter-checklist",
+      "role": "guide",
+      "title": "Cover Letter Checklist: 8 Send-Ready Checks + Free Tool",
+      "description": "A send-ready cover letter checklist: name the role, greet the hiring manager, quantify claims, 250–400 words, then clear every finding in the free checker.",
+      "index": true,
+      "navLabel": "Checklist",
+      "lastModified": "2026-12-25",
+      "canonical": "/cover-letter-checklist/"
     }
   ],
   "nav": [
@@ -517,6 +528,10 @@
         {
           "label": "How to Write",
           "href": "/how-to-write-a-cover-letter/"
+        },
+        {
+          "label": "Checklist",
+          "href": "/cover-letter-checklist/"
         },
         {
           "label": "Cover Letter Length",
@@ -1383,6 +1398,10 @@
         {
           "label": "How to Write",
           "href": "/how-to-write-a-cover-letter/"
+        },
+        {
+          "label": "Checklist",
+          "href": "/cover-letter-checklist/"
         },
         {
           "label": "Cover Letter Length",

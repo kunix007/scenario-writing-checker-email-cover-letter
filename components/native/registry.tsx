@@ -11,6 +11,7 @@ import CookiesPage from "./CookiesPage";
 import AtsCheckerPage from "./AtsCheckerPage";
 import CoverLetterExamplesPage from "./CoverLetterExamplesPage";
 import CoverLetterTemplatesPage from "./CoverLetterTemplatesPage";
+import CoverLetterChecklistPage from "./CoverLetterChecklistPage";
 import CoverLetterVsJobMatchPage from "./CoverLetterVsJobMatchPage";
 import EmailCheckerPage from "./EmailCheckerPage";
 import HowLongShouldCoverLetterBePage from "./HowLongShouldCoverLetterBePage";
@@ -38,6 +39,7 @@ export const nativeRoutes: Record<string, ComponentType<NativeRouteProps>> = {
   "/contact/": ContactPage,
   "/cookies/": CookiesPage,
   "/cover-letter-checker-ats/": AtsCheckerPage,
+  "/cover-letter-checklist/": CoverLetterChecklistPage,
   "/cover-letter-examples/": CoverLetterExamplesPage,
   "/cover-letter-templates/": CoverLetterTemplatesPage,
   "/cover-letter-vs-job-description-match/": CoverLetterVsJobMatchPage,
