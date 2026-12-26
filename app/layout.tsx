@@ -10,6 +10,7 @@
 // here: its variable class has no element to sit on (the layout is a pure
 // passthrough), and hoisted preload links against PageRenderer's custom
 // document caused a hydration mismatch (React #418) in the production build.
+import "./frame.css";
 import "./globals.css";
 
 export const metadata = {

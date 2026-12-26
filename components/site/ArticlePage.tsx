@@ -33,6 +33,18 @@ export function ArticlePage({
             <div className="ss-container article-body">
               <h2>{section.title}</h2>
               {section.body ? <p className="ss-body"><InlineText text={section.body} /></p> : null}
+              {section.steps?.length ? (
+                <ol className="ss-steps">
+                  {section.steps.map((step) => (
+                    <li key={step.title}>
+                      <div>
+                        <h3>{step.title}</h3>
+                        <p><InlineText text={step.body} /></p>
+                      </div>
+                    </li>
+                  ))}
+                </ol>
+              ) : null}
               <SectionTable section={section} />
               {section.items?.length ? (
                 <div className="article-items">
@@ -47,6 +59,21 @@ export function ArticlePage({
             </div>
           </section>
         ))}
+        {content.faq?.length ? (
+          <section id="faq" className="ss-section">
+            <div className="ss-container article-body">
+              <h2>Frequently asked questions</h2>
+              <div className="ss-faq">
+                {content.faq.map((item) => (
+                  <details key={item.question}>
+                    <summary>{item.question}</summary>
+                    <p><InlineText text={item.answer} /></p>
+                  </details>
+                ))}
+              </div>
+            </div>
+          </section>
+        ) : null}
         {content.ctas?.length ? (
           <section className="article-related ss-section">
             <div className="ss-container">

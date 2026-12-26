@@ -64,6 +64,18 @@ export function CoverLetterVsJobMatchPage({ content, config }: { content: PageCo
             <div className="ss-container">
               {section.title ? <h2>{section.title}</h2> : null}
               {section.body ? <BodyText text={section.body} /> : null}
+              {section.steps?.length ? (
+                <ol className="ss-steps">
+                  {section.steps.map((step) => (
+                    <li key={step.title}>
+                      <div>
+                        <h3>{step.title}</h3>
+                        <p><InlineText text={step.body} /></p>
+                      </div>
+                    </li>
+                  ))}
+                </ol>
+              ) : null}
               {ITEM_CARDS[section.id ?? ""] && section.items?.length ? <ItemCards section={section} /> : null}
             </div>
           </section>

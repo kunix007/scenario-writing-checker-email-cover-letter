@@ -725,7 +725,19 @@ body h1, body h2, body h3, body h4 {
 
 /* ---------- Tables ---------- */
 
-.ss-table-wrap { overflow-x: auto; }
+.ss-table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: var(--radius-control); }
+.ss-table-wrap table { border-collapse: collapse; }
+.ss-table-wrap th,
+.ss-table-wrap td {
+  padding: var(--space-2xs) var(--space-xs);
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  vertical-align: top;
+}
+.ss-table-wrap thead th { background: var(--accent-soft); font-weight: 600; }
+.ss-table-wrap tbody tr:nth-child(even) { background: var(--accent-soft); }
+.ss-table-wrap tbody tr:last-child > :where(th, td) { border-bottom: 0; }
+.ss-table-wrap th { font-weight: 500; }
 @media (max-width: 640px) {
   /* Narrow screens: terms stack above their values so long labels
      ("Administrative assistant") keep one line instead of wrapping in a
