@@ -558,17 +558,14 @@ p.ss-body { display: block; }
 
 .price-tiers {
   display: grid;
-  /* Two tiers side by side, the featured annual card spanning both below: card
-     text then reads at a 45-90 character measure instead of ~32 */
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  /* One tier a row: card copy reads at the page measure (--ss-measure,
+     ~80ch, 45-90 characters) instead of ~40 in a half-width card; the
+     content inside each card is capped at the same measure below */
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--space-related);
   align-items: stretch;
 }
-@media (max-width: 700px) {
-  .price-tiers { grid-template-columns: 1fr; }
-}
-.price-tier-featured { grid-column: 1 / -1; }
-.price-tier-featured > * { max-width: var(--ss-measure); }
+.price-tier > * { max-width: var(--ss-measure); }
 .price-tier {
   background: var(--surface);
   border-radius: var(--radius);
