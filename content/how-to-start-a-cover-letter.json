@@ -1,0 +1,82 @@
+{
+  "title": "How to Start a Cover Letter: Opening Lines That Get Read",
+  "description": "Opening lines that get your cover letter read: choose the greeting, name the job and why you, avoid I am writing to apply, and check your first line free.",
+  "h1": "How to Start a Cover Letter: Opening Lines That Get Read",
+  "heroText": "Start with the job title and one concrete reason you fit — in your first sentence, right after the greeting. Everything else in the letter exists to back up that sentence. Draft your opening below, then [check it free](/): paste it into the checker and the structure check tells you within seconds whether it names the job and proves it.",
+  "ctas": [
+    {
+      "label": "Check my opening free",
+      "href": "/",
+      "primary": true
+    },
+    {
+      "label": "See the full letter steps",
+      "href": "/how-to-write-a-cover-letter/"
+    }
+  ],
+  "sections": [
+    {
+      "id": "why-first-lines",
+      "title": "Why the first two lines decide everything",
+      "body": "A reader deciding whether to continue reads about two lines before deciding. In those two lines they look for one thing: is this letter written for this job, or is it one of fifty? A first sentence that names the role and gives a concrete reason you fit answers the question immediately, and the rest of the letter gets read as evidence. A first sentence that says only \"I am writing to apply for...\" answers nothing — it announces an action the reader can already see, and the letter joins the pile it was written to escape.\n\nVagueness is the enemy, not length. \"I am excited about this opportunity\" could open any letter to any company, so it proves the writer read none of them. \"I have run paid social campaigns for three fintechs\" could only open a letter to a company that needs paid social — which is exactly the signal a skimmer is hunting for.\n\nYou do not have to guess whether your opening passes. The [structure check](/) in the free checker reads the opening the way a skimmer does: it flags an opening that never names the role or the company, and one that makes a claim without anything behind it. Fix what it names and your first two lines are doing their job."
+    },
+    {
+      "id": "greeting",
+      "title": "Choose the greeting",
+      "body": "The greeting is the first line, and it has one correct form per situation:\n\n**Use a name when you can find one.** Search the job posting, LinkedIn and the company's team page for the hiring manager. \"Dear Priya Shah,\" beats every alternative, because it shows effort before your first sentence does. Spelling and title matter: copy the name exactly as it appears.\n\n**Use \"Dear Hiring Manager,\" when you cannot.** It is the accepted default when no name surfaces, and no reader holds it against you. What they do hold against you is \"To Whom It May Concern\" — a form that says you did not even try the posting.\n\nThe checker treats the greeting as part of the structure, not a formality. It flags a letter or application email that opens with no greeting at all, and generic forms where a name or \"Dear Hiring Manager\" belongs. In the email scenario it checks the greeting alongside the subject line, because an email has no letterhead to carry the basics."
+    },
+    {
+      "id": "three-openings",
+      "title": "Three plug-and-play openings",
+      "body": "Each template below fits a different way of applying. Fill the brackets with details from the posting and your own record — the structure is reusable, the words are not.",
+      "items": [
+        {
+          "title": "1. An attached cover letter application",
+          "body": "Dear [Name],\n\nYour [job title] posting asks for [the top requirement, in the posting's own words]. At [current or past employer], I [what you did about that exact problem, with a number]: [the result].\n\nExample: \"Your Customer Support Lead posting asks for someone who can cut response times without losing quality. At Ferndale, I cut first-reply time from 9 hours to 90 minutes by rewriting the triage queue — quality scores held steady.\"\n\n**Then:** paste your opening into the [free checker](/) and see its score before you write another paragraph. If the structure check clears it, you have a promise worth keeping for the rest of the letter."
+        },
+        {
+          "title": "2. An email application",
+          "body": "In an email, the subject line does the work a letterhead does, so it comes first:\n\n**Subject:** Application: [Job title] — [Your name]\n\nDear [Name],\n\n[One concrete result with a number] — which is why your [job title] opening caught my attention.\n\nExample: \"I grew newsletter signups 41% in a year with a budget of zero — which is why your Growth Associate opening caught my attention.\"\n\nThe subject line tells the reader what the email is; the first sentence tells them why to keep reading. Missing either is the most common email-application failure there is.\n\n**Then:** paste the subject line and body into the [free checker](/), which scores the email as an email — subject, greeting and structure together."
+        },
+        {
+          "title": "3. A career change, or no referral inside",
+          "body": "When your last job title does not match the posting, or nobody introduced you, the opening has one extra job: explain why the move makes sense before the reader asks.\n\nDear [Name],\n\nI have spent [number] years in [your current field], and your [job title] posting is the first role I have seen that [the concrete overlap — the skill, tool or problem both fields share].\n\nExample: \"I have spent six years teaching high-school maths, and your Training Specialist posting is the first role I have seen that pays for exactly what I do daily: turning hard material into sequences a beginner can follow.\"\n\n**Then:** paste your opening into the [free checker](/). Career-change openings attract vague justification faster than any other kind — the structure check will point at any sentence that claims fit without showing it."
+        }
+      ]
+    },
+    {
+      "id": "opening-mistakes",
+      "title": "Three openings to fix before sending",
+      "body": "These three openings appear on more desks than any others. Each one has a before and after you can copy the shape of.",
+      "items": [
+        {
+          "title": "\"I am writing to apply for...\"",
+          "body": "**Before:** \"I am writing to apply for the Marketing Coordinator position at Northwind.\"\n\n**After:** \"Northwind's posting for a Marketing Coordinator asks for someone who can run campaigns solo — at Delta I ran twelve last year, end to end.\"\n\nThe before restates what your application already proves. The after names the job, quotes the posting's need, and starts proving it in one sentence."
+        },
+        {
+          "title": "Restating the resume",
+          "body": "**Before:** \"I have five years of experience in project management, strong organizational skills, and a proven track record of success.\"\n\n**After:** \"I delivered the Hartwell migration two weeks early with a team of four — the posting's first requirement is exactly that kind of delivery.\"\n\nThe resume already lists duties and dates. The opening's job is the one thing the resume cannot do: connect one specific result to this specific posting."
+        },
+        {
+          "title": "The flattery opener",
+          "body": "**Before:** \"I have long admired Northwind's innovative culture and would be honoured to join such an industry leader.\"\n\n**After:** \"Northwind's move into self-serve onboarding is the problem I spent last year solving at Ferndale — cutting setup time by half.\"\n\nPraise costs the reader time and pays nothing back. Swap it for the company's actual current problem, and your knowledge of it becomes the compliment."
+        }
+      ]
+    },
+    {
+      "id": "rest-of-letter",
+      "title": "From opening to finished letter",
+      "body": "The opening is a promise: whatever requirement or result your first sentence names, the body must prove it with two quantified achievements, and the fit paragraph must quote the posting the way your opener did. If the opening promises \"I can cut response times,\" a body about scheduling software breaks the promise — and readers notice.\n\nThe full sequence, from reading the posting to signing off, is in [how to write a cover letter](/); the opening above replaces that guide's hook step, and the rest applies unchanged.\n\nKeep the opening lean enough to leave room for the proof. A letter fits on one page, which in practice means holding to the [250–400 word range](/how-long-should-a-cover-letter-be/) — if your opening runs past four sentences, the proof paragraphs below it get squeezed.\n\nFinally, check the opening against the posting itself. If your first sentence borrows the posting's own wording for the top requirement, the match is visible to the reader — the [job description match check](/cover-letter-vs-job-description-match/) shows you how much of that wording actually made it in. Then run the whole finished letter through the [free checker](/) once more before it goes out."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Can I reuse the same opening for every application?",
+      "answer": "Reuse the structure, never the sentence. The first sentence must name the role and a requirement from that posting, so it changes with every application — which is why the templates above are shapes to fill, not text to copy."
+    },
+    {
+      "question": "Should the opening mention where I found the posting?",
+      "answer": "Usually no. \"I saw your listing on LinkedIn\" adds a sentence without adding evidence. The one exception is a genuine referral: \"Maya Chen suggested I write to you\" is worth its words, because it is proof no stranger can claim."
+    }
+  ]
+}

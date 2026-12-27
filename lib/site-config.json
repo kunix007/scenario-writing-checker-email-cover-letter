@@ -512,6 +512,17 @@
       "navLabel": "Cover letter format",
       "lastModified": "2026-12-26",
       "canonical": "/cover-letter-format/"
+    },
+    {
+      "path": "/how-to-start-a-cover-letter/",
+      "contentKey": "how-to-start-a-cover-letter",
+      "role": "guide",
+      "title": "How to Start a Cover Letter: Opening Lines That Get Read",
+      "description": "Opening lines that get your cover letter read: choose the greeting, name the job and why you, avoid I am writing to apply, and check your first line free.",
+      "index": true,
+      "navLabel": "How to Start a Cover Letter",
+      "lastModified": "2026-12-26",
+      "canonical": "/how-to-start-a-cover-letter/"
     }
   ],
   "nav": [
@@ -536,6 +547,10 @@
     {
       "label": "Guides",
       "items": [
+        {
+          "label": "How to Start",
+          "href": "/how-to-start-a-cover-letter/"
+        },
         {
           "label": "How to Write",
           "href": "/how-to-write-a-cover-letter/"
@@ -1410,6 +1425,10 @@
     {
       "title": "Guides",
       "links": [
+        {
+          "label": "How to Start",
+          "href": "/how-to-start-a-cover-letter/"
+        },
         {
           "label": "How to Write",
           "href": "/how-to-write-a-cover-letter/"
