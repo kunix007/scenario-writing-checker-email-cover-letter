@@ -1,0 +1,171 @@
+{
+  "title": "How to Address a Cover Letter: Salutations That Work",
+  "description": "How to address a cover letter: pick the right salutation, what to write when you don't know the hiring manager's name, and the greetings to avoid.",
+  "h1": "How to Address a Cover Letter",
+  "heroText": "The greeting that works in almost every application is **Dear Hiring Manager** — or **Dear [Full Name]** when you can confirm the name. This page shows which salutation fits your case, what to do when no name turns up, and how to open the sentence after it. When your draft is ready, [check it free](/): the checker scores the greeting, the subject line and the opening together.",
+  "ctas": [
+    {
+      "label": "Check my greeting and opening",
+      "href": "/",
+      "primary": true
+    },
+    {
+      "label": "See how the scoring works",
+      "href": "/methodology/"
+    }
+  ],
+  "sections": [
+    {
+      "id": "salutations-that-work",
+      "title": "The salutations that work, and when",
+      "body": "Two greetings cover nearly every application. Pick by what you know about the reader, not by how formal you want to sound.",
+      "items": [
+        {
+          "title": "Dear [Full Name] — when you can confirm it",
+          "body": "\"Dear Maya Chen,\" is the strongest greeting a cover letter can carry: it shows you researched and reaches one named reader. Prefer the full name to a guessed title, because a full name cannot misgender anyone and works whether the person goes by Mr., Ms. or Dr."
+        },
+        {
+          "title": "Dear Hiring Manager — the safe default",
+          "body": "When no name turns up, \"Dear Hiring Manager,\" is the accepted default: addressed, current, and exactly what the reader expects to see. It costs you nothing — spend the effort on the first sentence instead."
+        },
+        {
+          "title": "Letter or application email changes the punctuation, not the choice",
+          "body": "On a printed or uploaded letter, close the greeting with a colon — \"Dear Maya Chen:\" — under your header block. In an application email, the greeting is the first line of the body — \"Dear Maya Chen,\" — and the subject line carries the job title, so the greeting does not have to. Same names, same rules; only the punctuation and what sits above the greeting move."
+        }
+      ]
+    },
+    {
+      "id": "find-the-name",
+      "title": "Find the name first",
+      "body": "A name beats any default. Ninety seconds of searching usually surfaces one — look in this order and stop when you find a confirmed match.",
+      "items": [
+        {
+          "title": "Reread the posting",
+          "body": "Check the contact line, any \"reports to\" note, and the signature if the application goes to a named person. Postings often name the manager in plain sight."
+        },
+        {
+          "title": "Search LinkedIn",
+          "body": "Search the company plus \"hiring manager\", \"talent lead\", or the head of the department the posting names. Confirm the person still works there before you use the name."
+        },
+        {
+          "title": "Check the company site",
+          "body": "Team and about pages name the people who lead each function, and a person quoted in the posting's own text is the safest name of all."
+        }
+      ]
+    },
+    {
+      "id": "fallbacks-in-order",
+      "title": "Safe fallbacks, in order of preference",
+      "body": "If three looks produce no confirmed name, work down this list and stop at the first line that fits.",
+      "items": [
+        {
+          "title": "Dear Hiring Manager,",
+          "body": "First choice. It addresses the person whose decision you are trying to influence, and it never reads as careless."
+        },
+        {
+          "title": "Dear [Department] Team,",
+          "body": "Second choice, for example \"Dear Marketing Team,\" — use it when you know the team you would join but not who reads. It shows you know where you would land."
+        },
+        {
+          "title": "Dear Hiring Committee,",
+          "body": "Use only when the posting says a panel or committee reviews applications. Otherwise the singular default is the honest address."
+        }
+      ]
+    },
+    {
+      "id": "outdated-greetings",
+      "title": "Why To Whom It May Concern works against you",
+      "body": "Some greetings were standard once. Readers now treat them as a signal you did not look, and that impression lands before your first argument does.",
+      "items": [
+        {
+          "title": "To Whom It May Concern",
+          "body": "It literally addresses no one, and today it belongs to reference letters and formal complaints. A recruiter screening applications reads it as a mass mailing — which is exactly the reading your letter cannot survive."
+        },
+        {
+          "title": "Dear Sir or Madam",
+          "body": "Dated, and it assumes the reader fits a gender binary. Both halves of the greeting guess; neither needs to."
+        },
+        {
+          "title": "What to use instead",
+          "body": "\"Dear Hiring Manager,\" — or a confirmed name. The replacement is the same length of line; only the signal changes."
+        }
+      ]
+    },
+    {
+      "id": "first-sentence",
+      "title": "The first sentence after the greeting",
+      "body": "The greeting's job is to address the reader. The next sentence's job is to earn the next thirty seconds. Two things go wrong here.",
+      "items": [
+        {
+          "title": "Do not restate the salutation",
+          "body": "\"Dear Hiring Manager, I am writing to apply for the position of...\" says twice what the greeting and the subject line already say. Cut the announcement and give the reader something to check instead."
+        },
+        {
+          "title": "Lead into the role and why you fit",
+          "body": "Name the role and one concrete reason this job fits you now, drawn from the posting's top requirement: \"Your posting asks for a coordinator who can run three campaign calendars at once — that has been my actual week for two years.\" The paragraph that follows deepens that claim; if you are not sure how close your evidence sits to the posting's wording, run the [job description match check](/cover-letter-vs-job-description-match/) before you send."
+        }
+      ]
+    },
+    {
+      "id": "worked-example",
+      "title": "From draft to checked greeting",
+      "body": "The same application email, pasted into the free checker before and after. The checker runs in your browser and names the exact line behind each note.",
+      "items": [
+        {
+          "title": "Pasted in",
+          "body": "\"To Whom It May Concern,\n\nI am writing to apply for the Marketing Coordinator position at Brightline. I believe I would be a great fit for this role.\""
+        },
+        {
+          "title": "What the checker names",
+          "body": "Two lines, quoted back: the greeting, flagged as unaddressed with \"Dear Hiring Manager,\" given as the replacement; and the opening line, flagged for announcing the application instead of answering the posting — with the same fix pattern for both."
+        },
+        {
+          "title": "After the fix",
+          "body": "\"Dear Hiring Manager,\n\nYour Brightline posting asks for a coordinator who can run three campaign calendars at once — at my current job I run four, and cut missed posts to zero last quarter.\" Same writer, same experience; now the greeting is addressed and the first sentence proves something."
+        }
+      ]
+    },
+    {
+      "id": "mistakes-checklist",
+      "title": "The four-mistake checklist before sending",
+      "body": "Greeting lines are short, which makes every error on them visible. Check these four, each in under a minute.",
+      "items": [
+        {
+          "title": "Wrong name or spelling",
+          "body": "Match the name against your source twice — surname spelling as well as first name — and confirm the company name on the greeting-adjacent lines is spelled exactly as the company spells it."
+        },
+        {
+          "title": "Missing punctuation",
+          "body": "Colon after the greeting on a letter, comma in an email, and never a bare name on the line. Read the greeting line aloud; the pause tells you what belongs there."
+        },
+        {
+          "title": "Gendered assumptions",
+          "body": "Never guess a Mr., Ms. or Mrs. If you are not certain of a title, the full name — Dear Alex Rivera, — sidesteps the guess entirely."
+        },
+        {
+          "title": "The salutation restated",
+          "body": "Read the greeting and the first sentence together, aloud. If the sentence begins \"I am writing to apply\", you are hearing the salutation twice — replace it with the role-plus-fit line above."
+        }
+      ]
+    },
+    {
+      "id": "run-the-check",
+      "title": "Check greeting, subject and opening in one pass",
+      "body": "Once the greeting line reads right, paste your full draft into the [free checker](/). It scores the greeting, the subject line and the opening in the same pass — so an email that opens well but carries a weak subject is caught before sending — quotes the exact line behind every note, and hands you a fix you can apply on the spot. No sign-up, nothing leaves your device. Fix, rescan, and send the version that passes."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Is \"Hi\" or \"Hello\" acceptable in an application email?",
+      "answer": "\"Hi Maya Chen,\" is fine where the company's own tone is informal — a startup whose posting reads casually, for example. When you cannot judge the tone, \"Dear [Full Name],\" is the choice that works in both directions."
+    },
+    {
+      "question": "What if I find a name but can't tell whether that person still runs the hiring?",
+      "answer": "Use it only if a current source — the live posting, an active LinkedIn profile at that company — connects them to the role today. If the trail goes cold, \"Dear Hiring Manager,\" beats a name that may be two managers ago."
+    },
+    {
+      "question": "Does the greeting line count toward the letter's length?",
+      "answer": "No. Length refers to the body of the letter, from the first sentence to the sign-off. If you are trimming to fit, the guidance on [how long a cover letter should be](/how-long-should-a-cover-letter-be/) tells you where the cuts belong — and none of them are on the greeting line."
+    }
+  ]
+}

@@ -523,6 +523,17 @@
       "navLabel": "How to Start a Cover Letter",
       "lastModified": "2026-12-26",
       "canonical": "/how-to-start-a-cover-letter/"
+    },
+    {
+      "path": "/how-to-address-a-cover-letter/",
+      "contentKey": "how-to-address-a-cover-letter",
+      "role": "guide",
+      "title": "How to Address a Cover Letter: Salutations That Work",
+      "description": "How to address a cover letter: pick the right salutation, what to write when you don't know the hiring manager's name, and the greetings to avoid.",
+      "index": true,
+      "navLabel": "Addressing a Cover Letter",
+      "lastModified": "2026-12-27",
+      "canonical": "/how-to-address-a-cover-letter/"
     }
   ],
   "nav": [
@@ -550,6 +561,10 @@
         {
           "label": "How to Start",
           "href": "/how-to-start-a-cover-letter/"
+        },
+        {
+          "label": "Addressing a Cover Letter",
+          "href": "/how-to-address-a-cover-letter/"
         },
         {
           "label": "How to Write",
@@ -1428,6 +1443,10 @@
         {
           "label": "How to Start",
           "href": "/how-to-start-a-cover-letter/"
+        },
+        {
+          "label": "Addressing a Cover Letter",
+          "href": "/how-to-address-a-cover-letter/"
         },
         {
           "label": "How to Write",
