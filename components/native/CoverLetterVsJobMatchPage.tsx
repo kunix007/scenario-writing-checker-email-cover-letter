@@ -104,7 +104,9 @@ export function CoverLetterVsJobMatchPage({ content, config }: { content: PageCo
               <a href="/how-to-write-a-cover-letter/">step-by-step guide to writing a cover letter</a> puts it in
               order, from the opening line to the close. And before an application goes through{" "}
               <a href="/cover-letter-checker-ats/">automated screening</a>, the ATS checker shows how your letter
-              parses once the keywords are in place.
+              parses once the keywords are in place. And for the greeting that opens the matched letter, the{" "}
+              <a href="/how-to-address-a-cover-letter/">salutation guide</a> picks how to address it and the first
+              sentence after.
             </p>
           </div>
         </section>

@@ -249,9 +249,10 @@ p.ss-body { display: block; }
 @media (max-width: 760px) {
   .site-nav { display: none; }
   .site-menu-btn { display: inline-flex; }
-  .site-header-inner { justify-content: space-between; }
-  .site-brand { min-width: 0; }
-  .site-brand-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .site-header-inner { justify-content: space-between; flex-wrap: wrap; gap: 14px; }
+  /* The account area and the menu button cannot shrink below their text, so
+     when the row is too narrow for them and the brand name together they
+     wrap onto a second row and the whole brand name stays visible. */
 }
 
 /* ---------- Footer ---------- */

@@ -175,6 +175,17 @@ export function HowLongShouldCoverLetterBePage({
             </div>
           </section>
         ) : null}
+        <section id="related" className="ss-section">
+          <div className="ss-container">
+            <p className="ss-body">
+              Length is one decision at the top of the letter:{" "}
+              <a href="/how-to-address-a-cover-letter/">how to address a cover letter</a> picks the salutation and
+              the first sentence after it, and the{" "}
+              <a href="/cover-letter-vs-job-description-match/">job description match guide</a> lines the rest of
+              the letter up with the posting.
+            </p>
+          </div>
+        </section>
       </main>
       <SiteFooter config={config} />
     </>
