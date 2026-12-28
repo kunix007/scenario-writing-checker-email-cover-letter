@@ -91,7 +91,9 @@ export function CoverLetterChecklistPage({ content, config }: { content: PageCon
               <a href="/cover-letter-examples/">cover letter examples</a> show what a letter looks like when every
               box is ticked, the <a href="/cover-letter-checker-ats/">ATS cover letter checker</a> explains how the
               keyword check is measured, and the <a href="/email-checker/">email checker</a> applies the subject-line
-              and greeting rules to an application sent in the body of an email.
+              and greeting rules to an application sent in the body of an email. If you are deciding what goes in
+              which document, <a href="/cover-letter-vs-resume/">cover letter vs resume</a> separates the two jobs
+              side by side.
             </p>
           </div>
         </section>

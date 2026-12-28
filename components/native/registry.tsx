@@ -14,6 +14,7 @@ import CoverLetterTemplatesPage from "./CoverLetterTemplatesPage";
 import CoverLetterFormatPage from "./CoverLetterFormatPage";
 import CoverLetterChecklistPage from "./CoverLetterChecklistPage";
 import CoverLetterVsJobMatchPage from "./CoverLetterVsJobMatchPage";
+import CoverLetterVsResumePage from "./CoverLetterVsResumePage";
 import EmailCheckerPage from "./EmailCheckerPage";
 import HowToAddressCoverLetterPage from "./HowToAddressCoverLetterPage";
 import HowLongShouldCoverLetterBePage from "./HowLongShouldCoverLetterBePage";
@@ -47,6 +48,7 @@ export const nativeRoutes: Record<string, ComponentType<NativeRouteProps>> = {
   "/cover-letter-format/": CoverLetterFormatPage,
   "/cover-letter-templates/": CoverLetterTemplatesPage,
   "/cover-letter-vs-job-description-match/": CoverLetterVsJobMatchPage,
+  "/cover-letter-vs-resume/": CoverLetterVsResumePage,
   "/email-checker/": EmailCheckerPage,
   "/how-to-address-a-cover-letter/": HowToAddressCoverLetterPage,
   "/how-long-should-a-cover-letter-be/": HowLongShouldCoverLetterBePage,
