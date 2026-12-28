@@ -19,6 +19,7 @@ import EmailCheckerPage from "./EmailCheckerPage";
 import HowToAddressCoverLetterPage from "./HowToAddressCoverLetterPage";
 import HowLongShouldCoverLetterBePage from "./HowLongShouldCoverLetterBePage";
 import HowToStartCoverLetterPage from "./HowToStartCoverLetterPage";
+import HowToEndCoverLetterPage from "./HowToEndCoverLetterPage";
 import HowToWriteCoverLetterPage from "./HowToWriteCoverLetterPage";
 import MethodologyPage from "./MethodologyPage";
 import PricingPage from "./PricingPage";
@@ -52,6 +53,7 @@ export const nativeRoutes: Record<string, ComponentType<NativeRouteProps>> = {
   "/email-checker/": EmailCheckerPage,
   "/how-to-address-a-cover-letter/": HowToAddressCoverLetterPage,
   "/how-long-should-a-cover-letter-be/": HowLongShouldCoverLetterBePage,
+  "/how-to-end-a-cover-letter/": HowToEndCoverLetterPage,
   "/how-to-start-a-cover-letter/": HowToStartCoverLetterPage,
   "/how-to-write-a-cover-letter/": HowToWriteCoverLetterPage,
   "/methodology/": MethodologyPage,

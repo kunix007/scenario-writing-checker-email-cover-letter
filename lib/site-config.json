@@ -545,6 +545,17 @@
       "navLabel": "Cover Letter vs Resume",
       "lastModified": "2026-12-28",
       "canonical": "/cover-letter-vs-resume/"
+    },
+    {
+      "path": "/how-to-end-a-cover-letter/",
+      "contentKey": "how-to-end-a-cover-letter",
+      "role": "guide",
+      "title": "How to End a Cover Letter: Closing Paragraph & Sign-Off",
+      "description": "Write a cover letter closing paragraph that restates your fit, asks for the interview, and signs off right. Includes fixes for weak endings and 3 templates.",
+      "index": true,
+      "navLabel": "Ending a Cover Letter",
+      "lastModified": "2026-12-28",
+      "canonical": "/how-to-end-a-cover-letter/"
     }
   ],
   "nav": [
@@ -580,6 +591,10 @@
         {
           "label": "How to Write",
           "href": "/how-to-write-a-cover-letter/"
+        },
+        {
+          "label": "Ending a Cover Letter",
+          "href": "/how-to-end-a-cover-letter/"
         },
         {
           "label": "Cover letter format",
@@ -1466,6 +1481,10 @@
         {
           "label": "How to Write",
           "href": "/how-to-write-a-cover-letter/"
+        },
+        {
+          "label": "Ending a Cover Letter",
+          "href": "/how-to-end-a-cover-letter/"
         },
         {
           "label": "Cover letter format",

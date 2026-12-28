@@ -1,0 +1,137 @@
+{
+  "title": "How to End a Cover Letter: Closing Paragraph & Sign-Off",
+  "description": "Write a cover letter closing paragraph that restates your fit, asks for the interview, and signs off right. Includes fixes for weak endings and 3 templates.",
+  "h1": "How to End a Cover Letter: Closing Paragraph and Sign-Off That Get a Reply",
+  "heroText": "A cover letter ends well when it does two things: restates one or two concrete reasons you fit this job, then asks for the interview in one clear line — followed by a sign-off that makes a reply easy. Build yours below, then [run the finished letter through the free checker](/) before you send: no sign-up, and the structure and wording checks reach the closing lines too.",
+  "ctas": [
+    {
+      "label": "Check my closing free",
+      "href": "/",
+      "primary": true
+    },
+    {
+      "label": "See what the checker measures",
+      "href": "/methodology/"
+    }
+  ],
+  "sections": [
+    {
+      "id": "what-the-closing-must-do",
+      "title": "What the closing paragraph must do",
+      "body": "The closing paragraph has one job: turn a reader who has just skimmed your letter into a reader who books a call. It does that in two moves, in three or four sentences. Anything more dilutes the ask; anything less wastes the letter's best position.",
+      "items": [
+        {
+          "title": "Move 1: restate one or two match points",
+          "body": "Pick the strongest one or two overlaps between your evidence and the posting — not new claims, a compressed restatement of what the letter already proved — and tie each to the job title and company by name. \"My pick-error cuts at Brightline map directly to the fulfilment targets in your Operations Manager posting\" does more work than a paragraph of enthusiasm, because it hands the reader the conclusion you want them to reach."
+        },
+        {
+          "title": "Move 2: ask for the interview",
+          "body": "One sentence that names the next step you want. \"I'd welcome the chance to discuss the role in a short call\" asks; \"I hope to hear from you\" waits. A concrete availability note — \"I'm free from Monday\" — gives the reader a door to walk through."
+        },
+        {
+          "title": "Then stop",
+          "body": "After the ask, add nothing: no third achievement, no summary of the whole letter, no pleasantries padding toward the signature. A close that keeps talking tells the reader you were still drafting when you should have been finishing."
+        }
+      ]
+    },
+    {
+      "id": "the-sign-off",
+      "title": "How to sign off",
+      "body": "The sign-off is short by design: a professional close, your name, and the details a recruiter needs to reply without searching. Three lines, each doing one thing.",
+      "items": [
+        {
+          "title": "The close itself",
+          "body": "\"Best regards\" is the safe default for almost any application. \"Sincerely\" suits more formal or traditional industries. Both are capitalized, followed by a comma, with your name on the next line. What you avoid matters more than what you pick: \"Cheers\", \"Warmly\" and sign-offs with emojis read as casual in a document a hiring manager may forward."
+        },
+        {
+          "title": "Your name",
+          "body": "Your full name, as it appears on your resume and in your email address. A mismatch — signed \"Liz\" when the resume says Elizabeth Hartley — adds a lookup the reader didn't ask for."
+        },
+        {
+          "title": "Contact details that make a reply easy",
+          "body": "Phone number and professional email address, on the lines beneath your name, matching the header of your letter and your resume. That is the whole point of the block: when the reader decides to call, the number is already in front of them."
+        }
+      ]
+    },
+    {
+      "id": "weak-endings",
+      "title": "Four weak endings, fixed line by line",
+      "body": "These are the endings the checker's wording notes flag most often. Each fix works the same way the checker's line-by-line guidance does: name what the line fails to do, then give the sentence that does it.",
+      "items": [
+        {
+          "title": "The generic thank-you",
+          "body": "Before: \"Thank you for your time and consideration. I look forward to hearing from you.\" This could close any letter to any company, so it closes nothing. After: \"Thank you for reading. I'd welcome a short call to discuss how my forecasting work at Brightline could support Meridian's Q4 launch — I'm free from Monday.\" Same courtesy, plus a named fit and a next step."
+        },
+        {
+          "title": "Begging for a chance",
+          "body": "Before: \"I really hope you'll give me a chance — this opportunity would mean the world to me.\" Gratitude for the role is not evidence for it, and asking for a favour invites the reader to grant or deny one. After: \"My reorder-rate cut at Brightline maps directly to the inventory targets in your posting, and I can walk you through the numbers in 15 minutes.\" Confidence backed by a number asks for a meeting, not mercy."
+        },
+        {
+          "title": "Repeating the resume",
+          "body": "Before: \"As stated in my resume, I have five years of experience and a relevant degree.\" The reader has both documents open; the closing paragraph is the last place to recite them. After: \"Having led the two-person reporting team your posting describes, I know the pressure of a Monday-morning deadline — and I'd like to talk about how I ran it.\" The resume cannot say why you want this job; the close can."
+        },
+        {
+          "title": "Ending without a next step",
+          "body": "Before: \"I believe I would be a great fit for this role.\" A belief stated without an ask leaves the reader nothing to do. After: \"I'd welcome the chance to discuss the Operations Manager role at Meridian — I'm available for a call any afternoon next week.\" The fit claim survives, but now it points somewhere."
+        }
+      ]
+    },
+    {
+      "id": "templates",
+      "title": "Three closing templates to adapt",
+      "body": "Replace the bracketed parts with your own evidence and names. Each template already contains both moves — restated fit, then the ask — so resist adding paragraphs to them.",
+      "items": [
+        {
+          "title": "Confident and direct",
+          "body": "\"My [top result] answers [requirement from the posting] directly, and my work on [second proof] suggests I could do the same for [company]. I'd welcome the chance to discuss the [job title] role in a short call — I'm free from [availability].\"\n\nBest regards,\n[Full name]\n[Phone] · [Email]"
+        },
+        {
+          "title": "Career changer",
+          "body": "\"Moving from [old field] to [new field] is less of a leap than it looks: [one transferable skill or result] is the same capability your posting calls [phrase from the posting]. I'd love to show you how in a conversation about the [job title] role at [company].\"\n\nSincerely,\n[Full name]\n[Phone] · [Email]"
+        },
+        {
+          "title": "Short version for application emails",
+          "body": "\"In short: I [top result], which is the outcome [company] is hiring the [job title] to deliver. I'm available from [availability] for a call at the number below.\n\n[Full name]\n[Phone] · [Email]\"\n\nIn an email the closing paragraph doubles as the sign-off block, so keep it to two sentences and let the signature lines carry the rest."
+        }
+      ]
+    },
+    {
+      "id": "check-the-closing",
+      "title": "Check the ending before you send",
+      "body": "A closing reads different to you than to a stranger, so check it the way a stranger would. Paste the finished letter into the [free checker](/) — it runs in your browser, needs no sign-up, and the same structure and wording checks that score the rest of the letter reach the closing lines: whether the job title and company are named, whether weak phrases survive, whether the letter keeps to the length the checker expects.",
+      "items": [
+        {
+          "title": "Input",
+          "body": "\"Thank you for considering my application. I am confident I would be a great fit for this position and hope to hear from you soon.\""
+        },
+        {
+          "title": "What the check flags",
+          "body": "No job title and no company name anywhere in the closing, so the paragraph could belong to any application. \"Great fit\" is a claim without evidence, and \"hope to hear from you soon\" names no next step. Each note comes with the line it quotes, so the fix is a rewrite of that line, not of the letter."
+        },
+        {
+          "title": "Output, after one fix-and-recheck pass",
+          "body": "\"I'd welcome the chance to discuss how my pick-error reductions at Brightline transfer to the Operations Manager role at Meridian — I'm available for a call any afternoon next week.\" The fix-and-rescan loop is the point: fix the flagged lines, run the check again, and watch the closing pass the same checks the body already passes."
+        }
+      ]
+    },
+    {
+      "id": "fit-with-the-rest",
+      "title": "Make the ending agree with the rest of the letter",
+      "body": "The closing paragraph only restates what the body proved, so it inherits the body's quality. Align your evidence to the posting first — [the job-description match guide](/cover-letter-vs-job-description-match/) shows how to find the overlaps worth restating — and keep the whole letter inside the length a recruiter will actually read, which [the length guide](/how-long-should-a-cover-letter-be/) covers: a letter that runs long squeezes the close into a single rushed line. For the full build from greeting to close, the [step-by-step writing guide](/how-to-write-a-cover-letter/) walks all seven steps. Then check the letter whole, closing included, before it goes out."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Where do the contact details go in an application email?",
+      "answer": "In the signature block, directly beneath your name after the close. An email has no letter header to repeat, so name, phone and email on three lines replace it entirely — no postal address needed."
+    },
+    {
+      "question": "Is \"Best regards\" too formal for a casual startup?",
+      "answer": "If the posting itself is written casually, \"Best,\" or \"Thanks,\" works as the close. Keep your full name and the reply details unchanged either way — those are for the reader, not for tone."
+    },
+    {
+      "question": "Should the closing mention salary or notice period?",
+      "answer": "Availability yes, briefly — it makes the ask for an interview concrete. Salary no: raise it only when the posting asks for it or when the recruiter raises it first."
+    }
+  ]
+}
