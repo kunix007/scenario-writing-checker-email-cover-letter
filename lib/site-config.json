@@ -534,6 +534,17 @@
       "navLabel": "Addressing a Cover Letter",
       "lastModified": "2026-12-27",
       "canonical": "/how-to-address-a-cover-letter/"
+    },
+    {
+      "path": "/cover-letter-vs-resume/",
+      "contentKey": "cover-letter-vs-resume",
+      "role": "compare",
+      "title": "Cover Letter vs Resume: Differences & What Not to Repeat",
+      "description": "A direct cover letter vs resume comparison: purpose, length, tone, and what to never copy between them — with original examples and a free check for your letter.",
+      "index": true,
+      "navLabel": "Cover Letter vs Resume",
+      "lastModified": "2026-12-28",
+      "canonical": "/cover-letter-vs-resume/"
     }
   ],
   "nav": [
@@ -585,6 +596,10 @@
         {
           "label": "Letter vs Job Match",
           "href": "/cover-letter-vs-job-description-match/"
+        },
+        {
+          "label": "Cover Letter vs Resume",
+          "href": "/cover-letter-vs-resume/"
         },
         {
           "label": "Examples",
@@ -1467,6 +1482,10 @@
         {
           "label": "Letter vs Job Match",
           "href": "/cover-letter-vs-job-description-match/"
+        },
+        {
+          "label": "Cover Letter vs Resume",
+          "href": "/cover-letter-vs-resume/"
         },
         {
           "label": "Examples",

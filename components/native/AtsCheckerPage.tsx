@@ -93,6 +93,9 @@ export function AtsCheckerPage({ content, config }: { content: PageContent; conf
               Keywords pass the screener; the match keeps the reader. The{" "}
               <a href="/cover-letter-vs-job-description-match/">guide to aligning your letter with the job description</a>{" "}
               shows which of the posting's terms belong in your letter, and how to check the match before you send.
+              Not sure what belongs in the letter at all, next to the resume it travels with? The{" "}
+              <a href="/cover-letter-vs-resume/">cover letter vs resume guide</a> separates the two documents' jobs
+              before you write a word.
             </p>
           </div>
         </section>

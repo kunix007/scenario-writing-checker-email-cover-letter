@@ -1,0 +1,118 @@
+{
+  "title": "Cover Letter vs Resume: Differences & What Not to Repeat",
+  "description": "A direct cover letter vs resume comparison: purpose, length, tone, and what to never copy between them — with original examples and a free check for your letter.",
+  "h1": "Cover Letter vs Resume: What Each Is For",
+  "heroText": "The resume lists what you did; the cover letter argues why it matters to this employer. They share facts, never sentences. Write them as two documents, then [check the letter free](/) before you send — the checker runs in your browser with no sign-up.",
+  "ctas": [
+    {
+      "label": "Check my cover letter free",
+      "href": "/",
+      "primary": true
+    },
+    {
+      "label": "See how the letter is scored",
+      "href": "/cover-letter-checker-ats/"
+    }
+  ],
+  "sections": [
+    {
+      "id": "comparison-table",
+      "title": "The differences at a glance",
+      "body": "Four lines decide almost every choice between the two documents. Where the resume genuinely wins, the table says so — the point is not to defend the letter, but to keep each document doing its own job.",
+      "items": [
+        {
+          "title": "Purpose",
+          "body": "Resume: a complete, scannable record of roles, duties and results. Cover letter: an argument that the two or three most relevant of those results fit this specific job and company."
+        },
+        {
+          "title": "Length",
+          "body": "Resume: one to two pages of bullets, however many roles you have. Cover letter: 250–400 words, one page, four short paragraphs."
+        },
+        {
+          "title": "Tone",
+          "body": "Resume: fragment sentences, past-tense verbs, no \"I\". Cover letter: first person, addressed to a reader, allowed to explain motivation and connect ideas in full sentences."
+        },
+        {
+          "title": "Reuse",
+          "body": "Resume: facts are stated once and stay there. Cover letter: it should reference the same facts but rephrase them for the reader of this posting. Verbatim reuse is the mistake the next sections fix."
+        }
+      ]
+    },
+    {
+      "id": "worked-example",
+      "title": "One experience, written twice",
+      "body": "Take a single real experience — six months on a fulfilment team, a rewritten checklist, fewer picking errors. Written for the resume it is a bullet; written for the cover letter it is a paragraph. The same words cannot serve both readers.",
+      "items": [
+        {
+          "title": "As a resume bullet",
+          "body": "\"Cut pick errors 32% in six months by rewriting the fulfilment checklist and training 9 staff on it.\" Compact, quantified, no connective tissue — right for a reader scanning forty bullets in a minute."
+        },
+        {
+          "title": "As a cover letter paragraph",
+          "body": "\"Your posting asks for someone who can tighten warehouse quality without slowing throughput. At Brightline, pick errors were the bottleneck, so I rewrote the checklist the team used each shift and trained the nine pickers on it — errors fell 32% over six months. I would bring the same measure-first approach to your fulfilment targets.\" Longer, addressed to the posting, and it explains the reasoning the bullet had no room for."
+        },
+        {
+          "title": "Why the swap fails",
+          "body": "The bullet pasted into a letter reads as a fragment with no addressee. The paragraph pasted into a resume breaks the scanning pattern and repeats a number the bullet already states. Same facts, different jobs."
+        }
+      ]
+    },
+    {
+      "id": "common-mistake",
+      "title": "The most common mistake: pasting the resume into the letter",
+      "body": "Whole resume passages turn up in cover letters more than any other fault the checker flags. It usually starts as a time-saver — copy the summary, soften the verbs — and produces a letter that tells the reader nothing the page above it didn't.",
+      "items": [
+        {
+          "title": "What the reader looks for in the resume",
+          "body": "The full record: every relevant role, its dates, its scope, its numbers. The resume is where a fact is stated once, precisely, and left alone."
+        },
+        {
+          "title": "What the reader looks for in the letter",
+          "body": "Selection and reason: which of those facts matter for this posting, and why you want this job at this company. If the letter's third paragraph could move to any application unchanged, it is resume text wearing a greeting."
+        },
+        {
+          "title": "The quick test",
+          "body": "Read the letter and the resume side by side. Any sentence that appears in both, in nearly the same words, is a cut or a rewrite — and after cutting, paste the letter into the [free checker](/) to confirm the length and evidence still hold."
+        }
+      ]
+    },
+    {
+      "id": "what-not-to-repeat",
+      "title": "What never to repeat verbatim",
+      "body": "Quantified achievements are the most tempting thing to copy, because they are your best material. The rule: the number lives in the resume; the letter gives it context and motivation, in different words.",
+      "items": [
+        {
+          "title": "Before (copied)",
+          "body": "\"As my resume shows, I cut pick errors 32% in six months by rewriting the fulfilment checklist and training 9 staff on it.\" A signpost back to the resume, adding no reason to keep reading the letter."
+        },
+        {
+          "title": "After (context, not copy)",
+          "body": "\"The errors your posting mentions were the same ones slowing my last team, which is why I rebuilt our checklist before anything else — and the error rate fell by a third in half a year.\" Same achievement, new sentence, aimed at the posting's own words."
+        },
+        {
+          "title": "The pattern to reuse",
+          "body": "Name the requirement from the posting, tell the reasoning behind the result, and let the number arrive once, in prose. The resume keeps the exact figure and the full detail; the letter proves you understand what the number meant."
+        }
+      ]
+    },
+    {
+      "id": "reviewed-together",
+      "title": "How the two are read together",
+      "body": "A recruiter reads both, but not against each other: the resume is taken as the record, and the letter is judged against the job description — does it name the role, answer the top requirements, and read as written for this company. That is also how the check works: paste the letter and the posting, not the resume, and the notes point at what the description asks for. The [ATS-focused checker](/cover-letter-checker-ats/) explains exactly what is measured and why; the [checklist](/cover-letter-checklist/) covers the line items before you send. Whatever you change, end the same way: [paste the letter side into the free checker](/), fix the notes, and rescan until the pass count stops rising."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Do I need both documents?",
+      "answer": "When an application asks for both, send both — each is read for what the other cannot do, and skipping the letter removes your only chance to argue fit. When a posting asks for a letter alone, the letter carries the evidence too: name the roles and results in prose rather than bullets, and keep it within the same length."
+    },
+    {
+      "question": "Can the cover letter cover details missing from my resume?",
+      "answer": "It can explain, not supply. If a fact is important enough for the reader to weigh — a role, a date, a number — it belongs in the resume, where records are checked. The letter can frame a gap or connect an unusual path, but a detail that exists only in the letter is easy to miss and hard to verify."
+    },
+    {
+      "question": "Does the checker review my resume too?",
+      "answer": "No — it checks the cover letter only, along with application emails. There is no resume ATS score here. Paste the letter (and the job description for the fit check), and the notes address the letter alone."
+    }
+  ]
+}
