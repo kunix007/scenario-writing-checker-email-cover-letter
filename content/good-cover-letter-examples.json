@@ -1,0 +1,140 @@
+{
+  "title": "Good Cover Letter Examples: What Works & Why (Annotated)",
+  "description": "Annotated cover letter examples for referral, career-change and no-experience situations, with the reasons each one works — then score your own letter free.",
+  "h1": "Good Cover Letter Examples: What Works and Why",
+  "heroText": "Four letters, one for each common situation — applying with a referral, without one, changing careers, and applying with no work history. Each is annotated line by line for what makes it work, so you can borrow the moves rather than the words. When your own draft is ready, [score it free on the homepage](/) — the checker runs in your browser with no sign-up, and every note it gives quotes your own text.",
+  "ctas": [
+    {
+      "label": "Score my letter free",
+      "href": "/",
+      "primary": true
+    },
+    {
+      "label": "Examples by job title instead",
+      "href": "/cover-letter-examples/"
+    }
+  ],
+  "sections": [
+    {
+      "id": "what-makes-it-work",
+      "title": "What makes a cover letter good",
+      "body": "A good cover letter gives a skimming reader five things fast — and they are the same five things the free checker measures, so every example below can be verified rather than admired:\n\n**The job and company, named early.** A reader should know which opening the letter is for within the first two sentences. Letters that could be sent anywhere are read as mass mailings.\n\n**A specific opening line.** Not \"I am writing to apply for\" — that sentence appears in every letter on every desk. The first line should carry a fact, a referral, or a result.\n\n**Quantified achievements.** Adjectives are claims; numbers are evidence. The strongest letters put a figure on at least two accomplishments.\n\n**No weak phrases.** \"Hard worker\", \"team player\", \"passionate about\" — phrases anyone could write prove nothing and cost words.\n\n**Between 250 and 400 words.** That is the range the checker scores against: long enough to make a case, short enough to be skimmed in one sitting.\n\nThe examples below hit all five. Each annotation explains which check the line satisfies, so you can see the scoring engine's logic at work in real prose."
+    },
+    {
+      "id": "example-referral",
+      "title": "Example 1: Applying with a referral",
+      "body": "**The letter:**\n\n> Dear Ms. Okafor,\n\n> When Priya Shah, your Senior Accountant, told me about the Bookkeeper opening at Fernwell Foods, I checked the posting and recognised my last three years of work. At Ridgeline Supply I reconciled 400+ transactions a week across three entities and cut month-end close from 9 days to 5 by rebuilding the reconciliation template.\n\n> Your posting asks for someone comfortable with \"high-volume, multi-entity\" books — that is a precise description of the Ridgeline role, and Priya can speak to how I handled it. I'd welcome the chance to show how the same close-time gains would transfer to Fernwell's team.\n\n> Thank you for your time,\n> Daniel Reyes\n\n**Why it works, line by line:**",
+      "items": [
+        {
+          "title": "\"When Priya Shah, your Senior Accountant, told me about the Bookkeeper opening…\"",
+          "body": "This passes the specific-opening-line check twice over: it names the job and company in sentence one, and a named referral replaces the generic \"I am writing to apply\". An inside name is the strongest first line available to a applicant — it buys the second sentence."
+        },
+        {
+          "title": "\"I reconciled 400+ transactions a week… cut month-end close from 9 days to 5.\"",
+          "body": "Two quantified achievements inside the opening paragraph, where skimmers look first. Both numbers answer the posting's stated need rather than restating duties. This is exactly the quantified-achievements check, passed with room to spare."
+        },
+        {
+          "title": "\"Your posting asks for someone comfortable with 'high-volume, multi-entity' books.\"",
+          "body": "Quoting the posting's own language is the fit paragraph doing its job: the letter could not be sent to another company. It also front-loads the job-description keywords a keyword-matching check looks for — the [cover letter vs. job description match](/cover-letter-vs-job-description-match/) page shows how to find which phrases to quote."
+        },
+        {
+          "title": "\"Priya can speak to how I handled it.\"",
+          "body": "The referral is used for credibility, not as a substitute for evidence. The letter still proves with numbers; the referral vouches for them."
+        }
+      ]
+    },
+    {
+      "id": "example-no-referral",
+      "title": "Example 2: Applying without a referral",
+      "body": "**The letter:**\n\n> Dear Hiring Manager,\n\n> Last quarter, Harbor & Co. opened two new fulfilment centres in a single year — and your posting for Logistics Coordinator asks for exactly the kind of scaling support that rollout demanded. At Canal Street Goods I coordinated inbound freight for 12 suppliers, and when our warehouse moved sites I rebuilt the receiving schedule in two weeks with zero missed deliveries.\n\n> I don't have an inside connection at Harbor & Co., so I read the posting closely instead: it lists \"carrier negotiation\" first, and that was half my week at Canal Street. I reduced our inbound freight rate 14% by consolidating two underused carriers.\n\n> I'd appreciate the chance to discuss how that experience maps to the new centres.\n\n> Sincerely,\n> Amara Boyd\n\n**Why it works, line by line:**",
+      "items": [
+        {
+          "title": "\"Last quarter, Harbor & Co. opened two new fulfilment centres…\"",
+          "body": "Without a referral, the opening line must earn attention some other way — here, with a company-specific fact. It proves the applicant researched the company, which passes the specific-opening check by substance rather than by name-dropping. Notice the job and company are still named in the first two sentences, satisfying the first check."
+        },
+        {
+          "title": "\"I don't have an inside connection at Harbor & Co., so I read the posting closely instead.\"",
+          "body": "A risky line that works because it converts the missing referral into evidence of diligence. It also sets up the quoted requirement that follows. Use this move only if the next sentence immediately earns it."
+        },
+        {
+          "title": "\"carrier negotiation\" first, and that was half my week… reduced our inbound freight rate 14%.",
+          "body": "The posting's first-listed requirement is answered first, with a number. Matching your strongest quantified result to the posting's top requirement is the single highest-leverage edit most letters can make."
+        },
+        {
+          "title": "The hand-off",
+          "body": "This letter would pass all five checks. To see whether yours does, [paste it into the free checker](/) — every flagged line comes with a fix you can apply and a re-scan to confirm."
+        }
+      ]
+    },
+    {
+      "id": "example-career-change",
+      "title": "Example 3: Career change",
+      "body": "**The letter:**\n\n> Dear Mr. Alvarez,\n\n> After six years of teaching high-school maths, I'm applying for the Data Analyst role at Larkspur Health — because the work I was already doing inside the classroom is the work your posting describes. I built the school's attendance early-warning tracker in Sheets, which cut chronic absenteeism 18% across two years, and I analysed state assessment data for a department of 14 teachers.\n\n> Your posting asks for SQL and stakeholder reporting. I've completed SQL coursework through a university certificate programme, and reporting to non-technical stakeholders was my daily job: 14 teachers, two principals, and a district board.\n\n> The classroom taught me to find the signal in messy data. I'd like to do it at Larkspur, on data that matters at scale.\n\n> Regards,\n> Tom Whitfield\n\n**Why it works, line by line:**",
+      "items": [
+        {
+          "title": "\"After six years of teaching high-school maths, I'm applying for the Data Analyst role at Larkspur Health…\"",
+          "body": "Career-change letters live or die on the first sentence, and this one does three jobs at once: it names the old field without apologising for it, names the job and company, and frames the change as continuity (\"the work I was already doing inside the classroom\") rather than a leap."
+        },
+        {
+          "title": "\"cut chronic absenteeism 18%… a department of 14 teachers.\"",
+          "body": "The reframing rule: translate past experience into the target job's units. Absenteeism reduction and stakeholder counts are numbers a hiring manager for an analyst role can read, even though the context is a school. Untranslated teaching duties (\"planned lessons\", \"graded exams\") would fail the quantified-achievements check."
+        },
+        {
+          "title": "\"I've completed SQL coursework through a certificate programme…\"",
+          "body": "Name the gap once, factually, and pair it immediately with the adjacent strength — here, stakeholder communication, evidenced by headcount rather than adjectives. Career-change letters that hide the gap invite the reader to find it; letters that address it control the story."
+        },
+        {
+          "title": "The hand-off",
+          "body": "Career-change drafts most often fail on weak phrases left over from a resume-style voice. [Run yours through the checker](/) and rewrite each flagged line in the units of your new field — then re-scan to watch the passed items climb."
+        }
+      ]
+    },
+    {
+      "id": "example-no-experience",
+      "title": "Example 4: No experience (student or first job)",
+      "body": "**The letter:**\n\n> Dear Ms. Laurent,\n\n> The Marketing Assistant posting at Riverbend Press caught my eye for a simple reason: you need someone to grow the newsletter, and I've grown one. As editor of my university's Sustainability Society newsletter, I took it from 300 to 1,400 subscribers in a year by switching to a fortnightly format and running a sign-up drive at five campus events.\n\n> The posting mentions Canva and basic analytics. I've designed every issue of that newsletter in Canva for two years, and I track open rates monthly — our last issue opened at 41%.\n\n> I'm a second-year Communications student, graduating next spring, and I can work 15 hours a week during term. I'd love to bring the same growth to Riverbend's list.\n\n> Best regards,\n> Nadia Osei\n\n**Why it works, line by line:**",
+      "items": [
+        {
+          "title": "\"you need someone to grow the newsletter, and I've grown one.\"",
+          "body": "With no work history, the opening line must lead with the closest equivalent evidence. This one names the posting's core need and answers it in nine words, then proves it — job and company appear in the same first paragraph."
+        },
+        {
+          "title": "\"from 300 to 1,400 subscribers… a sign-up drive at five campus events.\"",
+          "body": "This is the no-experience move in its purest form: coursework, projects and volunteering replace work history, but only count if they carry concrete numbers. \"Ran a newsletter\" proves nothing; \"300 to 1,400\" proves growth."
+        },
+        {
+          "title": "\"I track open rates monthly — our last issue opened at 41%.\"",
+          "body": "The tools requirement from the posting is answered with usage evidence, not tool lists. Naming the metric the job will own (open rates) shows the applicant already thinks in the role's terms."
+        },
+        {
+          "title": "\"graduating next spring, and I can work 15 hours a week during term.\"",
+          "body": "Practical logistics stated plainly, once. Availability is a real question for student applicants; answering it unprompted removes a reason to set the letter aside."
+        },
+        {
+          "title": "The hand-off",
+          "body": "First-job letters most often lose points on length — padding to look substantial. [Score yours free](/) and cut to the 250–400 word range the checker scores against; shorter, evidenced letters read as more confident, not less."
+        }
+      ]
+    },
+    {
+      "id": "adapt-dont-copy",
+      "title": "How to adapt any example without copying it",
+      "body": "Hiring managers recognise recycled letters, and copied prose fails the one check no example can pass for you: specificity. Adapt with three moves instead.\n\n**Keep the structure, swap the evidence.** Each example above follows the same skeleton — named opening, two quantified results, posting-quoted fit, plain close. Keep the skeleton; replace every fact with your own.\n\n**Swap in the posting's own keywords.** Before writing, pull the job title, company name and repeated phrases from the posting, and use the posting's wording where it honestly applies to you. The job-description match page shows how to check your coverage systematically.\n\n**Run the fix-and-rescan loop.** Paste your adapted draft into the free checker, fix each flagged line using the suggested rewrite, and re-scan. Passed items accumulate visibly, so you can see the letter improving rather than guessing — stop when the score passes."
+    },
+    {
+      "id": "by-situation-or-by-job",
+      "title": "This page by situation, that page by job title",
+      "body": "The examples here are organised by your situation — with a referral, without one, changing careers, or starting out — because the moves that work differ more between situations than between roles. If you would rather start from your target job title and its industry-specific phrasing, the [cover letter examples](/cover-letter-examples/) page organises annotated examples by job title instead; the two pages share the same five checks and the same free checker."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Are the four letters on this page real?",
+      "answer": "They are realistic samples written for this page — names, companies and figures are invented, but every line is built to pass the same checks your letter is scored against, so the annotations describe genuine scoring behaviour rather than style preferences."
+    },
+    {
+      "question": "Can I use one of these letters as an application email instead?",
+      "answer": "Yes, with two changes: the subject line replaces the letter header, and the greeting moves to the top of the email body. The checker covers application emails as a separate scenario, so you can score the email form directly."
+    }
+  ]
+}

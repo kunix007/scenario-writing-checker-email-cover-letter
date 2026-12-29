@@ -556,6 +556,17 @@
       "navLabel": "Ending a Cover Letter",
       "lastModified": "2026-12-28",
       "canonical": "/how-to-end-a-cover-letter/"
+    },
+    {
+      "path": "/good-cover-letter-examples/",
+      "contentKey": "good-cover-letter-examples",
+      "role": "guide",
+      "title": "Good Cover Letter Examples: What Works & Why (Annotated)",
+      "description": "Annotated cover letter examples for referral, career-change and no-experience situations, with the reasons each one works — then score your own letter free.",
+      "index": true,
+      "navLabel": "Good Examples",
+      "lastModified": "2026-12-29",
+      "canonical": "/good-cover-letter-examples/"
     }
   ],
   "nav": [
@@ -627,6 +638,10 @@
         {
           "label": "Scoring methodology",
           "href": "/methodology/"
+        },
+        {
+          "label": "Good Examples",
+          "href": "/good-cover-letter-examples/"
         }
       ]
     }
@@ -1509,6 +1524,10 @@
         {
           "label": "Examples",
           "href": "/cover-letter-examples/"
+        },
+        {
+          "label": "Good Examples",
+          "href": "/good-cover-letter-examples/"
         },
         {
           "label": "Templates",
