@@ -106,7 +106,9 @@ export function CoverLetterVsJobMatchPage({ content, config }: { content: PageCo
               <a href="/cover-letter-checker-ats/">automated screening</a>, the ATS checker shows how your letter
               parses once the keywords are in place. And for the greeting that opens the matched letter, the{" "}
               <a href="/how-to-address-a-cover-letter/">salutation guide</a> picks how to address it and the first
-              sentence after.
+              sentence after. And to see the matched fit paragraph working in a finished letter, the{" "}
+              <a href="/good-cover-letter-examples/">annotated good cover letter examples</a> quote the posting
+              in four different situations.
             </p>
           </div>
         </section>
