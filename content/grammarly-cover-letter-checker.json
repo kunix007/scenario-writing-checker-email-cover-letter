@@ -1,0 +1,588 @@
+{
+  "title": "Grammarly Cover Letter Checker – What It Catches & a Free Alternative",
+  "description": "What the Grammarly cover letter checker actually catches in a cover letter, the tone and job-fit gaps it leaves open, two before-and-after rewrites, and a free posting-match check.",
+  "h1": "Grammarly Cover Letter Checker: What It Fixes, What It Misses",
+  "heroText": "A Grammarly cover letter checker pass is the fastest way to strip grammar and spelling faults out of an application — but correctness is the smallest half of what a letter has to prove. This page walks through what the checker genuinely fixes, shows two before-and-after rewrites, works one example of the job-fit gap it cannot see, and then runs a real letter through the free checker that scores fit against the posting: [check your letter free](/), no sign-up.",
+  "ctas": [
+    {
+      "label": "Check my cover letter free",
+      "href": "/",
+      "primary": true
+    },
+    {
+      "label": "See how the letter is scored",
+      "href": "/cover-letter-checker-ats/"
+    }
+  ],
+  "sections": [
+    {
+      "id": "what-it-checks",
+      "title": "What the Grammarly cover letter checker actually checks",
+      "body": "Paste a cover letter into Grammarly and it reads the text the way it reads any document: as prose to be corrected. The free tier catches misspellings, subject-verb disagreement, missing articles, doubled words and stray punctuation, and it flags long or tangled sentences with a clarity underline. What it never does is open the job description beside your letter. Every fit question — did you name the posting's hard requirements, did you mirror the employer's own vocabulary, does the second paragraph prove the claim in the first — sits outside its pass. The table below puts the two tools side by side on the checks that decide whether a letter survives screening.",
+      "table": {
+        "caption": "Cover letter checks: Grammarly's free tier against this site's free checker",
+        "columns": [
+          "What a letter needs",
+          "Grammarly free",
+          "This checker (free)"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Grammar, spelling, punctuation",
+              "Yes — underlines as you type or paste",
+              "Yes — listed with the line to fix"
+            ]
+          },
+          {
+            "cells": [
+              "Wordy or tangled sentences",
+              "Flagged; full-sentence rewrites are Premium",
+              "Yes — scored, with a shorter rewrite"
+            ]
+          },
+          {
+            "cells": [
+              "Tone read (confident, friendly, formal)",
+              "A label once the text is long enough",
+              "Yes — with what in the letter causes it"
+            ]
+          },
+          {
+            "cells": [
+              "Fit against the specific posting",
+              "No — it never reads the job description",
+              "Yes — exact missing posting terms"
+            ]
+          },
+          {
+            "cells": [
+              "Screening keywords an employer filters on",
+              "No",
+              "Yes — named term by term"
+            ]
+          },
+          {
+            "cells": [
+              "Letter structure: opening, proof, close",
+              "No",
+              "Yes — scored section by section"
+            ]
+          },
+          {
+            "cells": [
+              "Sign-up and cost",
+              "Account optional; rewrites behind Premium",
+              "None — runs in your browser"
+            ]
+          },
+          {
+            "question": "Does running the checker change or store my letter?",
+            "answer": "No. The checker reads the text you paste and the posting you paste beside it, scores them in the page, and shows the report on the same screen; nothing is uploaded to an account, nothing survives after you close the tab, and the only copy of your letter that exists is the one in your own file. That is also why it costs nothing to run before a draft is finished — a low score on a rough draft is free information, and the missing-terms report says exactly what the next revision should add."
+          }
+        ]
+      }
+    },
+    {
+      "id": "how-screening",
+      "title": "What actually screens a cover letter before a human reads it",
+      "body": "To see why a correctness pass alone over-promises, it helps to be precise about what happens to a letter after you press send. Screening is two stages, and the tools most applicants reach for first sit after both.",
+      "items": [
+        {
+          "title": "Stage one: the parse",
+          "body": "An applicant tracking system extracts plain text from your file and matches it against the posting's requirements. Everything graphical is invisible to it: two-column layouts, text inside images, decorative headers, skills bars. Letters are safer than resumes here because they are usually plain prose, but the same keyword filter applies — if the posting says the role is bilingual and the letter never carries that word, the letter scores as though the requirement were unmet, because as far as the machine can tell, it is."
+        },
+        {
+          "title": "Stage two: the six-second skim",
+          "body": "A human recruiter who does open the letter reads it the way you scan a menu: opener, the current-role proof, the close. Correctness faults cost trust at this stage — a misplaced \"manger\" for \"manager\" is small and memorable in the wrong way — but a flawless letter with no evidence loses to a slightly flawed one with proof. The skim ranks letters, it does not proofread them."
+        },
+        {
+          "title": "Where a grammar checker sits",
+          "body": "A grammar engine polishes the text that reaches stage two. It has no influence on stage one, because stage one compares the letter to a document the engine never opens. That is the structural reason a clean correctness score feels like a green light and behaves like a coin flip: it certifies the smallest of the three things a letter is judged on — the language, the evidence, and the fit."
+        }
+      ]
+    },
+    {
+      "id": "before-after",
+      "title": "Two sentences it rewrites, before and after",
+      "body": "Grammar corrections are easy to agree with and hard to picture, so here are two sentences a checker should suggest rewriting, shown whole. Both come from drafts job seekers actually send; both survive a spell check with nothing underlined, which is exactly why a human glance at a rewrite helps more than a clean correctness score. A Grammarly cover letter checker pass underlines none of the four drafts below — so the rewrites come from scoring the evidence each sentence carries, not from counting its faults.",
+      "items": [
+        {
+          "title": "Rewrite 1: the cut-and-paste opener",
+          "body": "Before: \"I am writing to express my interest in the position of Marketing Coordinator, which I saw advertised on your company careers page.\" After: \"Your marketing coordinator posting asks for three years of campaign work across email and paid social — that has been my job at a 40-person agency since 2024.\" The rewrite drops eleven words of throat-clearing and replaces them with the one fact a reader cannot get from the resume stack: the letter was written for this posting, and the writer checked the requirements first. The original sentence is grammatically flawless, which is why a correctness-only pass scores it full marks."
+        },
+        {
+          "title": "Rewrite 2: the unprovable adjective list",
+          "body": "Before: \"I am a hard-working, detail-oriented team player with excellent communication skills.\" After: \"As shift lead, I ran the Tuesday-to-Saturday rota for twelve staff and wrote the handover notes the morning team still uses.\" Every word of the original is spelled correctly and none of it can be verified; every word of the rewrite can be checked in a reference call. A checker that only judges language has no reason to touch the sentence. One that scores evidence flags the claim, suggests the swap, and shows the score move when you take it."
+        },
+        {
+          "title": "Rewrite 3: the hedge pile",
+          "body": "Before: \"I believe I would perhaps be a good fit for this role, as I feel my background might be relevant.\" After: \"My background fits the two requirements your posting names first: bilingual intake and two years of medical front-desk work.\" The original stacks four hedges — believe, perhaps, feel, might — and every one of them is grammatical, so a correctness engine leaves the pile standing. The tone label may drift toward \"tentative\", which is accurate and useless, because a label names the problem without supplying the sentence that fixes it. The rewrite deletes the hedges in one move and replaces the vacuum they were filling with the two facts the posting asked for."
+        },
+        {
+          "title": "Rewrite 4: the buried fact",
+          "body": "Before: \"During my three years at Brightline Logistics I handled many responsibilities, including, among other things, the weekly reporting.\" After: \"At Brightline Logistics I built the weekly volume report the operations director still opens every Monday.\" The fact was in the original sentence all along; the phrase \"many responsibilities\" was sitting on top of it, and \"including, among other things\" was hiding the door. Nothing was misspelled, so nothing was flagged. The rewrite promotes the concrete noun, deletes the list of filler, and adds the detail that makes the claim checkable — who reads the report, and how often."
+        },
+        {
+          "title": "What both rewrites share",
+          "body": "Each one trades a sentence about the writer for a sentence about the employer's problem. That is the substance behind the advice to \"be specific\": specificity is not a style preference, it is the reader's only proof. When you paste your own draft into the checker, the fixes it ranks first are almost always this same trade — a vague self-description exchanged for a scoped, checkable fact."
+        }
+      ]
+    },
+    {
+      "id": "job-fit-gap",
+      "title": "Worked example: the flawless letter Grammarly cannot fault",
+      "body": "Tone and job fit are the two failures a language checker is structurally blind to, because both live outside the sentence. Here is one worked end to end. The setting is a front-desk posting at a pediatric clinic; the applicant is a real candidate whose letter passes every correctness check and still loses the interview slot.",
+      "items": [
+        {
+          "title": "What the posting asks for",
+          "body": "\"Front Desk Coordinator — bilingual English/Spanish required for patient intake; scheduling experience in Epic (or a comparable EHR) preferred; two or more years of front-desk experience in a medical office.\" Three hard requirements, all screenable: the language pair, the records system, the years on a desk."
+        },
+        {
+          "title": "What the letter says",
+          "body": "\"Dear Hiring Team, I am delighted to apply for the Front Desk Coordinator role at Willow Pediatric Clinic. I have spent the past four years in customer-facing roles where organization, warmth and reliability mattered, and I would love to bring that energy to your front office. I am comfortable with scheduling software and pride myself on making every family feel welcome. Thank you for your consideration.\" Read it twice: there is no error in it. No subject-verb disagreement, no typo, no misplaced comma."
+        },
+        {
+          "title": "What Grammarly reports",
+          "body": "\"No issues found.\" The tone detector, given enough text, returns something like confident and friendly — which the letter is. Every signal the tool measures says send it. But the letter never claims Spanish, never names Epic or any records system, and quietly softens the posting's \"two or more years of front-desk experience in a medical office\" into \"customer-facing roles\". An applicant tracking system screening for the bilingual requirement discards the letter before a human reads a word of its pleasant prose."
+        },
+        {
+          "title": "What the fit check reports instead",
+          "body": "Pasting the same posting beside the same letter, the match report names what is missing in the posting's own words: bilingual patient intake (Spanish), Epic scheduling, and front-desk experience in a medical office. It then asks the question that repairs the letter: is any of it true? If the candidate took call-center calls in Spanish for two of those four years, that fact replaces the warmth sentence; if it is not true, the honest move is a different posting. Correctness tools cannot ask that question because they cannot see the posting. The gap is not a Grammarly bug — it is the boundary of what a grammar engine reads."
+        },
+        {
+          "title": "What the repaired letter says",
+          "body": "If the candidate did take Spanish-language intake calls for two of those four years, the middle paragraph becomes: \"As front desk coordinator at Plainview Family Dental I scheduled sixty or more patients a day in Dentrix, and I handled patient intake in Spanish and English; before that I spent two years at a multi-specialty clinic running the same Epic scheduling module Willow uses for referrals.\" Every posting term now appears in the employer's own words, and each is proved by a place and a number. Grammarly has nothing to say about this repair, before or after: there was never an error to find. The fix happened above the sentence, which is exactly the floor a grammar engine reaches."
+        },
+        {
+          "title": "What the gap costs",
+          "body": "The candidate in this example never learns what went wrong. The application portal confirms receipt; the ATS discards the letter against the bilingual filter; no reply arrives. Meanwhile every tool the candidate consulted reported success — spelling clean, tone confident, readability high. That combination, total silence from the correctness layer and total absence from the fit layer, is the most common failure mode in real applications, and it is invisible from the applicant's side until someone names the missing terms."
+        }
+      ]
+    },
+    {
+      "id": "walkthrough",
+      "title": "Running a letter through the free checker: six steps",
+      "body": "The practical path, start to finish, for a finished draft — about two minutes, no account, and the letter never leaves your browser. The pass differs from a Grammarly cover letter checker run in one structural way: the job description sits beside the letter, so every score is relative to a posting rather than to general English.",
+      "steps": [
+        {
+          "title": "Paste the finished letter",
+          "body": "Copy the whole letter — salutation through sign-off — into the checker on the homepage. Nothing uploads: the scoring runs on your device, so a draft containing your address and phone number stays where it is."
+        },
+        {
+          "title": "Read the score, then the top three fixes",
+          "body": "The report opens with a score and a ranked list. Work top-down: the first three fixes carry most of the weight, and they are usually the opener, an unproven claim, or a structure gap rather than a comma."
+        },
+        {
+          "title": "Apply the before-and-after rewrites",
+          "body": "Each flagged line comes with a suggested rewrite in the style of the two examples above. Take the ones that are true of you, edit them into your own voice, and skip any that would put words in your mouth — a letter that reads as borrowed reads as borrowed to the hiring manager too."
+        },
+        {
+          "title": "Paste the job description for the match report",
+          "body": "With the letter still in place, add the posting text. The match report lists the posting's hard requirements and marks each one present, paraphrased or missing — the check from the worked example above, on your own letter."
+        },
+        {
+          "title": "Close the gaps that are true",
+          "body": "For each missing term you can honestly claim, work the posting's phrase into a sentence that proves it: the language you used it in, the system you ran, the years at the desk. For gaps you cannot close, decide whether the posting's requirement is flexible before you spend the application."
+        },
+        {
+          "title": "Check the email that carries the letter",
+          "body": "Most applications travel as an email with the letter attached, and the email is judged first. \"Application\" as the whole subject line, or an attachment with two blank lines above it, wastes the attention the letter earned. The [email checker](/email-checker/) scores that short message — subject, greeting, first two lines, sign-off — on its own terms."
+        },
+        {
+          "title": "Decide the send",
+          "body": "Run the letter once more after the edits. If the remaining items are stylistic — a long sentence here, a softer verb there — send it; perfection past that point spends hours the search needs elsewhere. If anything structural remains — an unproved claim, a missing posting term you chose not to close — decide whether it is fixable tonight or whether this posting was the wrong target."
+        },
+        {
+          "title": "Re-check and watch the score move",
+          "body": "Run the letter again after editing. The score re-scores from the edited text, so the before-and-after numbers show exactly what your changes bought — the same letter, measured twice. When the remaining items are stylistic rather than structural, send it."
+        }
+      ]
+    },
+    {
+      "id": "five-fixes",
+      "title": "The five fixes that move a letter's score most",
+      "body": "After a few hundred drafts the same faults keep surfacing, and they are not distributed evenly in value. These five repairs, ranked roughly by how much score each buys per minute of work, account for most of the distance between a first draft and a send-ready one. None of them requires new information — four of the five only rearrange or delete what the draft already says.",
+      "items": [
+        {
+          "title": "1. Replace the opener's throat-clearing",
+          "body": "\"I am writing to apply for the position of X, which I saw advertised on Y\" announces nothing the subject line has not already said, and it spends the most-read sentence of the letter on it. Swap it for the one-line fit statement: the role, the single strongest reason you match it. This is usually the largest single jump a draft makes, simply because the opener is the sentence the skim weighs first."
+        },
+        {
+          "title": "2. Give one claim a number",
+          "body": "\"Strong communication skills\" and \"improved team communication\" are the same claim wearing different clothes. One number — a team of twelve, sixty patients a day, a 30 percent drop in missed handovers, a €40,000 budget — converts the adjective into evidence. You only need one per letter; the skim rewards the letter that proves one thing over the one that asserts five."
+        },
+        {
+          "title": "3. Name the posting's hardest requirement in its own words",
+          "body": "Open the posting, find the requirement listed first or marked essential, and use its exact phrase once, with proof attached. This serves stage one — the filter matches the term — and stage two at once, because the recruiter's own sentence coming back at them reads as attention to detail. Paraphrasing it carefully, or skipping it, achieves neither."
+        },
+        {
+          "title": "4. Delete the paragraph that restates the resume",
+          "body": "The letter's whole job is what the resume cannot say: why this workplace, why now, what the numbers mean in their setting. A paragraph that walks the same chronology the attached resume walks wastes the six-second skim on the least surprising text you own. Cut it to one sentence, or let the resume do its job."
+        },
+        {
+          "title": "5. Close with availability, not gratitude",
+          "body": "\"Thank you for your consideration of my application\" ends the letter without asking for anything. \"I can start within two weeks and am glad to take a scheduling call any afternoon\" ends it with a concrete next step the reader can act on. Gratitude is fine in one clause; availability is what a busy recruiter actually wants to know and rarely finds stated."
+        }
+      ]
+    },
+    {
+      "id": "where-grammarly-wins",
+      "title": "Where Grammarly is genuinely the right tool",
+      "body": "None of the above makes Grammarly the wrong product; it makes it the wrong sole check for a cover letter. For the writing that surrounds an application it is the faster instrument, and its live underlines catch faults the moment they are typed rather than after a paste-in pass.",
+      "items": [
+        {
+          "title": "Everyday writing around the search",
+          "body": "LinkedIn messages to recruiters, follow-up emails, thank-you notes after interviews: short texts where correctness is nearly the whole job and a typing-time underline beats a separate scoring pass. Grammarly's browser extension follows that writing wherever it happens."
+        },
+        {
+          "title": "Second-language self-editing",
+          "body": "For a writer whose first language is not English, article and preposition corrections are the most valuable feedback a tool can give, and Grammarly gives them continuously. That benefit is real and no posting-match feature replaces it."
+        },
+        {
+          "title": "English dialect consistency",
+          "body": "A letter for a London employer should not mix British and American spellings; Grammarly pins one dialect across the document, which stops a draft alternating \"organised\" and \"organized\" — a small fault that reads as carelessness precisely because it is inconsistent."
+        },
+        {
+          "title": "Full-sentence rewrites — useful elsewhere, risky here",
+          "body": "Premium's headline feature, the whole-sentence rewrite, earns its keep on prose where style is the point: an essay, a report, a blog post. On a cover letter it drifts toward smooth generic English — fluent sentences that could belong to any applicant for any job. A letter whose sentences could all be swapped into a rival's letter and survive is a letter that proves nothing, which is why this page scores evidence rather than polishing diction."
+        },
+        {
+          "title": "Team and classroom accounts",
+          "body": "Shared style guides, brand-tone enforcement and dashboards for a writing team are a genuine Grammarly strength, and if your daily work is marketing copy or client correspondence, the subscription is a reasonable buy. That strength simply answers a different question from the one a one-off applicant has, which is fit for one posting, tonight, for free."
+        }
+      ]
+    },
+    {
+      "id": "what-this-adds",
+      "title": "What this checker adds for cover letters specifically",
+      "body": "The free checker on this site was built for one document type, and the features follow from that narrowness: it scores the letter against the posting rather than against general English, and it re-scores after your edits so improvement is a number, not an impression.",
+      "items": [
+        {
+          "title": "The posting beside the letter",
+          "body": "Match scoring reads the job description with the letter, which is the entire difference in the worked example above: missing requirements surface in the employer's own words, and every present one is confirmed rather than assumed."
+        },
+        {
+          "title": "A score that moves when you edit",
+          "body": "Because the letter is re-scored from scratch each run, a before-and-after pair of scores measures your rewrite honestly. Editing blind — sending the fourth draft because it feels finished — is the habit the score replaces."
+        },
+        {
+          "title": "The application email checked separately",
+          "body": "Most applications arrive as an email body with the letter attached, and the two need different things: the letter proves fit, the email earns the open. The [email checker](/email-checker/) scores that short message on its own terms instead of treating it as a letter that failed to be long enough."
+        },
+        {
+          "title": "Nothing stored, nothing signed up",
+          "body": "A draft letter is full of the things you would not paste into a random web form: employer names, dates that locate you, sometimes a manager's name. This checker runs in the browser, scores on the spot and keeps no copy, and it never asks for an account before showing a result — the score arrives whether you sign in or not."
+        }
+      ]
+    },
+    {
+      "id": "industry-variants",
+      "title": "The same check, three industries",
+      "body": "Fit is not one requirement; it changes shape by field. The scoring is the same engine in each case — posting terms beside the letter, evidence per sentence — but what counts as the hardest requirement, and the way a letter usually fails it, differs. Three examples from the fields applicants ask about most.",
+      "items": [
+        {
+          "title": "Nursing",
+          "body": "A nursing posting screens on licence, unit and load: RN, the specific floor — med-surg, ICU, telemetry — patient ratios, the charting system. Letters fail by unit vagueness: years of \"nursing experience\" that never name a unit read as any-hospital boilerplate. The [nursing cover letter examples](/nursing-cover-letter-examples/) page shows annotated letters that name unit, bed count and ratio in the first paragraph."
+        },
+        {
+          "title": "Career change",
+          "body": "Here the fit gap is structural: the posting's vocabulary does not appear in your old job title, so the letter has to translate. A project coordinator becoming a customer-success manager maps stakeholder updates to account communication and escalations to retention saves. The [career change cover letter](/career-change-cover-letter/) guide walks that mapping sentence by sentence, because a generic grammar pass cannot do it — there is no error to underline, only an unmapped term."
+        },
+        {
+          "title": "Retail, hospitality and care work",
+          "body": "The requirements are schedule and reliability, and letters fail by vagueness rather than by grammar: \"flexible schedule\" asserts less than \"available Tuesday to Saturday, plus holiday cover\". Name the days, the seasons or the overnight rotations you can genuinely cover, and the letter beats dozens of otherwise identical applications — no clause ever needed rewriting to get there."
+        }
+      ]
+    },
+    {
+      "id": "tone-labels",
+      "title": "What the tone label catches about a cover letter — and what it misreads",
+      "body": "Once a document runs long enough, Grammarly attaches a tone label — words like confident, dispassionate or formal — inferred from sentence-level signals: adverb density, exclamation marks, hedging verbs. On a cover letter that label deserves suspicion, because the register a letter needs is narrow and the detector was not tuned for it. Two letters that both say 'excited' can sit at opposite ends of the warmth scale for reasons no sentence-level statistic reaches.",
+      "items": [
+        {
+          "title": "Warmth by adjective reads as filler",
+          "body": "Consider the two openings a tone label cannot tell apart. 'I am truly excited and passionate about this opportunity' carries three warmth adjectives and zero evidence, while 'Last Saturday I ran the intake desk at the food bank your executive director volunteers with' carries none and is unmistakably warm. The detector scores the first higher. A hiring manager scores the second higher — concrete proof is what warmth is made of in an application."
+        },
+        {
+          "title": "The intensity dial points the wrong way",
+          "body": "Where tone suggestions are offered, they tend to push letters toward intensifiers — 'highly', 'extremely', 'deeply' — because intensity correlates with emotional language in the statistical sense. A letter that already shows its commitment through named actions gains nothing from shouting; the added adverbs crowd the sentences that carry proof. Declining these suggestions is not ignoring the tool; it is knowing which of its opinions a letter can afford."
+        },
+        {
+          "title": "What a label is genuinely useful for",
+          "body": "There is one real use: the label is a quick tripwire for letters written in the wrong register altogether — an internal memo tone ('as discussed, please find my details below') or a text-message tone ('Hi! So I saw your ad…'). If the label comes back drastically cooler or more casual than you intended, something structural has gone wrong with the draft, and that signal is worth acting on even when the label itself is noisy."
+        }
+      ]
+    },
+    {
+      "id": "over-correction",
+      "title": "A second worked example: the letter corrected into blandness",
+      "body": "Correctness is not the only failure mode. Here is what happens on the other side of the dial. A team-lead applicant for a helpdesk posting drafts a strong letter, runs it through a checker, and accepts all twenty-three suggestions in one click. The result passes every automated test — and reads like a template, because the corrections trimmed exactly the details that made the letter hers.",
+      "items": [
+        {
+          "title": "Before: the sentence with the numbers in it",
+          "body": "Her draft said: 'I rebuilt the Tuesday rota after two engineers quit, and escalations fell from nine a week to two.' The suggested polish was: 'I effectively and efficiently reorganized the Tuesday schedule following team transitions.' Both sentences are grammatical. The first contains a cause, a count and a measured result; the second could have been written by anyone about anything. The edit was not wrong — it was a downgrade the tool had no way to see."
+        },
+        {
+          "title": "Why flattening happens",
+          "body": "Rewrite engines optimise toward generic well-formedness: common collocations, even sentence length, reduced ambiguity. Those are real virtues in a user manual. A hiring letter trades on the opposite — the specific noun, the number only you could write, the slightly uneven rhythm of a person recounting something that actually happened. Accepting every suggestion systematically erodes the second set in favour of the first."
+        },
+        {
+          "title": "The two-click rule",
+          "body": "So the working habit is: accept correctness suggestions wholesale — misspellings, agreement, punctuation — and treat every rewrite that touches a claim or a number as a proposal to judge, not a correction to apply. If a rewrite keeps your figures and your verbs, take it. If it trades them for polish, decline it and fix the grammar around them instead. Ten seconds per suggestion is a fair price for keeping the letter yours."
+        }
+      ]
+    },
+    {
+      "id": "free-vs-premium",
+      "title": "Free or Premium: which tier a cover letter actually needs",
+      "body": "The pricing question comes up on every application forum, so it deserves a direct answer. Grammarly's free tier covers correctness — spelling, grammar, punctuation — plus basic clarity flags, which is most of what a one-page letter needs. The paid plan adds full-sentence rewrites, tone-adjustment suggestions and a plagiarism comparison. Whether the subscription earns its keep depends on how many documents you write, not on how important this one letter is.",
+      "items": [
+        {
+          "title": "What the free pass already covers",
+          "body": "For a 350-word letter, the free tier will surface every misspelling, most agreement errors, doubled words and stray commas, and it will underline the occasional tangled sentence. That is the correctness pass, and correctness is table stakes: it gets a letter from embarrassing to clean. The Grammarly cover letter checker does its most defensible work here."
+        },
+        {
+          "title": "What Premium adds and when it matters",
+          "body": "Full-sentence rewrites and tone suggestions become valuable at volume — a hundred applications, a thesis, client emails every day — where they genuinely save hours. They add least on a single carefully drafted letter, where you are already re-reading every line. The plagiarism comparison, meanwhile, answers a question a cover letter rarely raises: it checks overlap with published web text, and the risk in a cover letter is not accidental overlap but generic phrasing that no database flags."
+        },
+        {
+          "title": "The honest arithmetic",
+          "body": "A monthly subscription costs roughly what a paperback does; if you are job hunting for months and writing daily, the convenience is real. But if you are polishing one letter for one posting, the marginal gain over the free pass is small — and it is smaller than the gain from one extra check no subscription offers: laying your letter beside the posting and naming what is missing."
+        }
+      ]
+    },
+    {
+      "id": "readability",
+      "title": "The numbers worth watching in a letter, correctness aside",
+      "body": "Alongside its underlines, Grammarly reports a performance score out of 100, a word count, a reading-time estimate and readability grades. These figures are easy to over-read on a cover letter, because the document's constraints are unusual: it is short, it is skimmed in half a minute, and it answers one specific posting. Here is what each measure is actually telling you.",
+      "items": [
+        {
+          "title": "Length: the window that matters",
+          "body": "A strong cover letter lands between roughly 250 and 400 words — long enough for three or four paragraphs of evidence, short enough that the second paragraph gets read. Grammarly's word count is a fine referee for this: if your letter runs past 500, the tool that scores correctness is also quietly telling you the document has drifted toward essay territory. Trim by merging paragraphs that make the same point twice."
+        },
+        {
+          "title": "Score: high is necessary, not sufficient",
+          "body": "A performance score above 90 mostly certifies correctness — the same faults the underlines caught, now aggregated. Chasing the last few points by rewriting healthy sentences is the blandness trap from the worked example above. Treat the score as a floor, not a target: anything in the high nineties is fine, and the points you give up by keeping your own verbs were never the ones being measured."
+        },
+        {
+          "title": "Reading time: not the same as attention",
+          "body": "The reading-time estimate assumes a full read-through of every word, which is not what happens to applications. Recruiters skim the opening, the current role and the close. Write so that a thirty-second skim of the first sentence of each paragraph still lands your three strongest claims — then the measured reading time stops mattering at all."
+        }
+      ]
+    },
+    {
+      "id": "privacy",
+      "title": "What happens to your draft when you paste it in",
+      "body": "A cover letter is not a term paper. It names a specific employer, a hiring manager, dates that locate you in a job search, sometimes salary expectations. Before pasting it into any web tool — this one included — it is worth knowing where the text goes and which settings govern it.",
+      "items": [
+        {
+          "title": "What a letter carries that other documents do not",
+          "body": "An essay is generic; a letter is addressed. Names, workplace details and the fact that you are job hunting are all identifying, and once pasted, the text lives on someone else's servers under their retention policy. The cautious habit is to keep tools whose data policy you have not read away from drafts that name real employers — and to prefer tools that never upload the text at all."
+        },
+        {
+          "title": "Settings worth a minute",
+          "body": "Grammarly's account settings include controls over whether your text may be used for product improvement and how long it is retained; they are worth opening once before you paste anything sensitive. Business and education accounts differ from personal ones. None of this makes the tool unsafe by default — it means the default is a decision someone else made, and the minute it takes to check is cheaper than guessing."
+        },
+        {
+          "title": "The browser-only alternative",
+          "body": "This site's checker takes the other design bet: the letter and the posting are scored in your own browser, nothing is transmitted or stored, and there is no account to configure. That is not a privacy guarantee you must take on faith — it is verifiable: load the page, open your network inspector, run a check, and watch for requests. Whatever you conclude, the point stands: know where your draft goes before it goes there."
+        }
+      ]
+    },
+    {
+      "id": "checking-routine",
+      "title": "A send-day routine that runs each check once",
+      "body": "None of the checks above substitutes for the others, and running them in the wrong order wastes effort — there is little sense polishing sentences in a paragraph you are about to cut for missing the posting's core requirement. Here is the order that minimises rework on the day a letter goes out.",
+      "items": [
+        {
+          "title": "Draft against the posting, not against a blank page",
+          "body": "Before any tool sees the letter, the posting's top three requirements should each have a sentence of evidence mapped to them. This is the step no checker performs for you, and it determines everything downstream: a letter that misses the core requirement gets rewritten, not polished."
+        },
+        {
+          "title": "Correctness pass",
+          "body": "Run the grammar and spelling check — Grammarly's free tier, your editor's built-in proofreader, whichever you trust — and accept the mechanical fixes. Do not edit structure yet; the letter is still allowed to change shape."
+        },
+        {
+          "title": "Fit pass",
+          "body": "Run the posting-match check on this site: paste the posting, paste the letter, and read the list of requirements marked present, paraphrased or missing. Fix the missing ones with new evidence sentences, not by renaming old ones."
+        },
+        {
+          "title": "Read it aloud, then sleep on it",
+          "body": "Read the letter aloud once — your ear catches rhythm problems no score reports — then leave it overnight if the deadline allows. The defects that survive the distance of a day are the real ones."
+        },
+        {
+          "title": "Final skim as the recipient",
+          "body": "Last pass, thirty seconds, reading only the first sentence of each paragraph, the way a skimming recruiter will. If those few sentences alone tell the story — who you are, what you can prove, what you are asking — the letter is ready to send."
+        }
+      ]
+    },
+    {
+      "id": "non-native-writers",
+      "title": "Writing in a second language: where a correctness pass helps most",
+      "body": "For a writer whose first language is not English, a grammar checker earns its keep faster than anywhere else, because the faults it catches are the ones hardest to self-detect. Article errors that never register to a reader of Romance or Slavic languages, prepositions that translate literally from Mandarin or Portuguese, a plural where the idiom wants a singular — these slip past three readings by the same eyes. But even here the tool has a documented ceiling, and it sits exactly where second-language writers need the most help: producing not merely correct sentences but natural ones.",
+      "items": [
+        {
+          "title": "The ceiling: collocation",
+          "body": "The free engine will leave \"make a decision about my career objectives\" untouched — every word is spelled right and the grammar holds — while a fluent writer produces \"decide what I want from my career\". Collocation, which words naturally travel together, is learned from reading millions of sentences, and the free tier corrects toward it only occasionally; the systematic rewrites sit behind the subscription. A second-language writer who accepts every free suggestion can still ship prose a recruiter recognises as translated."
+        },
+        {
+          "title": "The fix this checker adds",
+          "body": "Because the fit check reads the posting, it does something a language tool cannot: it hands you the employer's own phrasing to borrow. \"Assisted with the fulfillment of customer orders\" becomes \"picked, packed and shipped orders\" because the posting itself says order fulfillment and warehouse throughput — native-sounding vocabulary supplied by the document you are answering rather than by the writer's ear."
+        },
+        {
+          "title": "Where the tone label misleads",
+          "body": "Formality scores drift on second-language prose in ways that reflect translation habits, not tone. A letter carried over sentence-by-sentence from a culture with more ceremonial business registers reads formal, and the label rewards it, while the hiring manager reads distance. The repair is structural, not linguistic: fewer sentences admiring the company's reputation, more sentences answering the posting's second requirement."
+        }
+      ]
+    },
+    {
+      "id": "interview-echo",
+      "title": "The letter is the interview's first question",
+      "body": "Every claim a cover letter makes schedules a question the candidate will later have to answer out loud. A checker can score how the claim reads; it cannot know whether the writer survives the follow-up. That gap matters when polishing, because polish has a failure mode of its own: a sentence edited to sound more impressive can quietly promise more than the writer can defend.",
+      "items": [
+        {
+          "title": "The echo test",
+          "body": "Read each sentence of your final draft and ask what an interviewer would say next. \"I increased regional sales forty percent\" earns \"how?\" — and a writer who can answer with territory size, product line and the two quarters involved has written a good sentence. \"I drove transformative growth across key accounts\" earns the same question and, for most writers, no answer: the polish deleted the evidence that made the claim defensible. A fit check keeps the number in front of you while you edit; a correctness engine never asks the question at all."
+        },
+        {
+          "title": "What no checker should let you do",
+          "body": "No tool should talk you into a claim you cannot support. The free checker's rewrite suggestions score the evidence a sentence carries, so the score drops when specificity disappears — but the truth of the fact stays with you. If a posting requirement is one you cannot map, the honest edits are a different posting or a transferable-evidence angle, never a phrasing that implies the requirement was met."
+        }
+      ]
+    },
+    {
+      "id": "reject-reuse",
+      "title": "One letter per posting: why the recycled draft keeps failing",
+      "body": "The failure mode a correctness pass makes cheaper is batch sending. Once spelling and grammar cost nothing to fix, nothing stops a job seeker from firing one serviceable letter at forty postings — and the polish that used to distinguish a careful applicant now marks everyone as identical. Recycled letters fail for a reason no grammar engine can see: they were written for a different job.",
+      "items": [
+        {
+          "title": "How reuse actually reads",
+          "body": "A hiring manager on the third application of the morning meets the same paragraph about being passionate about innovation with the company name swapped, and the swap shows — \"I have long admired your commitment to sustainable logistics\" reads strangely when the employer sells medical software. Reuse is not a style fault; it is missing evidence, and the score that exposes it is the fit score, because the previous posting's vocabulary is exactly what the new posting's report lists as absent."
+        },
+        {
+          "title": "The cheap repair",
+          "body": "Keep a master document holding only the blocks that genuinely transfer — the opening proof of your current role, the close — and rewrite just what each posting names first. Run every variant through the fit check against its own posting, and the missing-terms report tells you which two sentences that version needed. Five minutes per application, and that is the entire difference between a letter that reads tailored and one that reads forwarded."
+        }
+      ]
+    },
+    {
+      "id": "free-alternatives",
+      "title": "What your word processor already catches",
+      "body": "An honest comparison includes the tools already on your machine. Microsoft Word and Google Docs both underline misspellings, both flag doubled words and basic agreement errors, and both cost nothing beyond the document itself. For a writer whose only question is \"are there typos?\", they answer it — and paying for a separate correctness pass on top of them buys marginally deeper grammar at most.",
+      "items": [
+        {
+          "title": "What the word processor cannot do",
+          "body": "The built-in editors have no posting, no score and no memory of your document's argument. They cannot notice that paragraph two claims management experience while paragraph four admits you have never supervised anyone; they cannot rank which of five weak sentences to fix first; and their suggestions are single words, not a shorter rewrite of a tangled one. The clarity complaints a dedicated checker groups into one underline, a word processor scatters or misses entirely."
+        },
+        {
+          "title": "The sequence that costs nothing extra",
+          "body": "Draft in your word processor and accept its squiggles: that is the correctness half, free. Then paste the near-final text into the fit checker with the posting beside it: that is the evidence half, also free, no account. Whichever paid language tool sits between those two steps is buying convenience and a second opinion on style — worthwhile for some writers, and never a substitute for either half."
+        }
+      ]
+    },
+    {
+      "id": "email-body",
+      "title": "When the letter is the email body",
+      "body": "Plenty of applications never produce an attachment at all: the recruiting inbox, the small-company address, the referral that asks you to write to a person directly — all of these get the cover letter pasted straight into the message. Short-form letters obey the same evidence rules as full-page ones, but the medium adds failure modes of its own, and a correctness tool watches none of them.",
+      "items": [
+        {
+          "title": "Formatting the paste destroys",
+          "body": "Bold headers, custom spacing and a decorative name line survive a PDF and die in an email client. What lands in the inbox is plain text, with your line breaks preserved or not depending on the recipient's settings. A letter checked as a document and then pasted is a different artefact; read the pasted version the way the recruiter will meet it — as unstyled text — and cut any sentence whose weight depended on being bold."
+        },
+        {
+          "title": "The subject line is part of the letter",
+          "body": "The site's email checker treats the whole message as one document — subject, greeting, body, sign-off — because a hiring manager reads them in that order. \"Application: your name, the role\" outperforms a clever subject the way a plain first sentence outperforms a florid one: it costs the reader nothing to place you. The fit score runs on the same posting vocabulary whether the letter arrived as a page or as a message, so a short letter earns its check the same way."
+        },
+        {
+          "title": "Length behaves differently in an inbox",
+          "body": "A one-page letter reads in about ninety seconds on paper; the same word count in a message reads longer, because nothing frames it as a document. Trim the pasted version by a paragraph from the top — most often the one explaining how you found the posting — and keep the evidence blocks intact. The structure check still applies: greeting, proof, close."
+        }
+      ]
+    },
+    {
+      "id": "quantified-claims",
+      "title": "The third rewrite: numbers where adjectives were",
+      "body": "A correctness engine reads \"significantly improved efficiency\" and \"cut processing time by 40%\" identically — both are grammatical, both are spelled correctly, neither earns an underline. A hiring manager does not read them identically: the first is a claim without a measurement, and unmeasured claims are the sentences a recruiter skims past. The substitution below shows the same move in two more industries.",
+      "items": [
+        {
+          "title": "Operations",
+          "body": "Before: \"I was responsible for warehouse operations and significantly improved efficiency during my time there.\" After: \"I resequenced the pick path across a 12,000-square-foot warehouse, cutting average order dispatch time from 46 to 31 minutes over one quarter.\" The rewrite keeps every fact and adds the two a reader can verify: the scale of the site and the size of the change. Grammarly scores both versions flawlessly; only one survives the recruiter's skim."
+        },
+        {
+          "title": "Customer support",
+          "body": "Before: \"Passionate about delivering excellent customer service in fast-paced environments.\" After: \"Handled 60-70 tickets a day on a shared queue, held a 4.6/5 satisfaction rating for two consecutive years, and wrote the escalation playbook the evening team still uses.\" The adjective version could open any application on any desk; the quantified one could open only this one — which is exactly the gap a posting-match check scores and a correctness pass cannot see."
+        }
+      ]
+    },
+    {
+      "id": "career-change",
+      "title": "A second walk-through: the career-change letter",
+      "body": "Fit scoring earns its keep on the sideways move, where a correctness pass is quietest. A primary-school teacher applying for a corporate learning-designer role writes fluent, faultless prose, and Grammarly underlines none of it. The gap is translation: ten years of classroom work has to reappear in the employer's own vocabulary — needs analysis, curriculum design, facilitation, cohort management — before any screener connects the two.",
+      "items": [
+        {
+          "title": "The posting sets the target",
+          "body": "The learning-designer posting lists five requirements: instructional design, e-learning authoring, stakeholder interviews, pilot testing and adoption tracking. None of those phrases appears anywhere in the teacher's draft, so a keyword screen scores the letter zero for five, however well it reads."
+        },
+        {
+          "title": "The rewrite moves the evidence, not the facts",
+          "body": "Before: \"During my decade of teaching, I planned engaging lessons and supported students of all abilities.\" After: \"I designed and piloted a 12-week numeracy curriculum for mixed-ability cohorts, interviewed teachers to define requirements, and tracked adoption across four year groups — the same needs-analysis and pilot-testing loop your posting describes.\" Every claim is still true; only the nouns changed."
+        },
+        {
+          "title": "The checker's part in it",
+          "body": "Run the rewritten letter through the free checker and the posting's five terms return as present or paraphrased, with the fit score and the before-and-after delta to prove the rewrite moved them. Grammarly's pass on either version returns identical clean results — the difference between them is invisible to a correctness engine, and it is the difference between screening out and a callback."
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "question": "Is Grammarly good for cover letters?",
+      "answer": "For grammar, spelling and sentence clarity, yes — its free tier catches real faults in a cover letter, and its underlines are the quickest self-edit available. It is not a complete cover letter check: it never reads the job description, so it cannot tell you that the posting's bilingual requirement or named records system never appeared in your letter. Treat it as the correctness pass, then run a fit check against the posting before you send. Two cautions: keep one dialect — a letter mixing British and American spellings reads as careless even when every individual word is correct — and reread the words a swipe keyboard most often mangles, because managers becomes management and led becomes lead without ever raising an underline."
+    },
+    {
+      "question": "Does the Grammarly cover letter checker compare my letter to the job description?",
+      "answer": "No. It analyses the letter's language only — grammar, clarity and, on long enough text, a tone label. Job-description matching requires reading a second document, and the product has no field for one. If the screening terms of the posting are what you are worried about, that is the check to run separately: the free matcher on this site lists each posting requirement as present, paraphrased or missing, in the posting's own words."
+    },
+    {
+      "question": "Can I check a cover letter with Grammarly for free?",
+      "answer": "Yes. Paste the letter at grammarly.com or into the web editor without an account and the free tier underlines correctness and basic clarity issues — a doubled word, a missing article, a subject-verb disagreement. The limits are the rewrites: shorter suggestions stay free, while full-sentence rewrites sit behind the Premium subscription, and neither tier ever reads the posting. For a one-off application the free pass plus a posting-match check covers what a cover letter actually needs."
+    },
+    {
+      "question": "What file format should a checked cover letter be sent in?",
+      "answer": "Whatever the posting asks for — PDF when it is silent, because the layout you checked is the layout the recruiter opens. But do not let the export be the last step: paste the exported text once and reread it, because PDF extraction can merge lines, drop a bullet or turn an em dash into a question mark. An applicant tracking system reads the extracted text, not the styled page; if the extraction mangles the letter, no amount of grammar polishing on the original saves it."
+    },
+    {
+      "question": "Should I follow up after applying, and does the letter matter then?",
+      "answer": "A short follow-up a week later is normal and welcome; a rewritten letter attached to it is not. The follow-up is three sentences: the role, the date applied, one new fact — a certification earned, a portfolio piece shipped, a reference confirmed. Keep the same vocabulary the posting used, because a follow-up often lands in the same screening pipeline as the original. No checker is needed for three sentences, but the same rule holds: name the requirement, not your enthusiasm."
+    },
+    {
+      "question": "Will a letter that passes Grammarly get past an ATS?",
+      "answer": "Not necessarily, and the worked example above is the reason: applicant tracking systems filter on the posting's requirements — keywords such as a language pair, a records system, a certification — not on grammatical correctness. A letter can be faultless and still be discarded for never naming the requirement being screened. Correct grammar keeps a letter credible once a human reads it; the posting's own terms are what get it read."
+    },
+    {
+      "question": "What does this free checker do that Grammarly does not?",
+      "answer": "Three things, all cover-letter-specific: it reads the job description beside your letter and names the exact missing requirements; it scores structure — opening, proof, close — rather than only sentences; and it re-scores after your edits, so you see the before-and-after number rather than guessing whether the fourth draft is better. It also runs in your browser with no sign-up, and it checks the short application email as its own document."
+    },
+    {
+      "question": "How many of Grammarly's suggestions should I accept on a cover letter?",
+      "answer": "All of the correctness ones — spelling, agreement, punctuation, doubled words — and roughly none of the rewrites that touch your evidence. The rule from the worked example above: if a suggested rewrite keeps your numbers and your specific verbs, it is a polish worth taking; if it replaces them with generic phrasing, decline it and clean up the grammar around the sentence instead. A letter that keeps its figures but ships with one scruffy sentence beats a flawless letter that could belong to anyone."
+    },
+    {
+      "question": "Does Grammarly write cover letters for you?",
+      "answer": "Its generative features will draft one from a prompt, and the result is grammatical, well-organised and interchangeable with every other letter it has written that day. The draft does not know the posting you are answering, so it cannot contain the one thing a letter exists to carry: mapped evidence. If you use a generator at all, treat its output as a shape to overwrite — keep the paragraph order, replace every claim with your own — then run the fit check that knows what the posting actually asks for."
+    },
+    {
+      "question": "Is it safe to paste a cover letter into Grammarly?",
+      "answer": "It is a mainstream product with published data policies, and millions of documents go through it daily; the honest answer is less about safety and more about awareness. Pasted text is processed on the company's servers, your account settings govern retention and product-improvement use, and a letter is more identifying than most documents you will paste — employer names, a manager's name, the fact of your job search. Open the settings once, or use a checker that scores in your browser and transmits nothing. Either way, make the choice deliberately."
+    },
+    {
+      "question": "Why does the same letter score differently against two postings?",
+      "answer": "Because the second document changed, not the letter. The checker reads your sentences against whichever posting you paste, so a paragraph that earns full credit for vendor selection in a procurement role scores as a gap in a compliance role that wanted audit preparation. The letter is the constant; the requirement list is the variable. That is why one polished letter sent to ten postings underperforms ten small edits: swap the closing paragraph, rename your top three proof points in each posting's words, and the fit score — and the screener behind it — treats the letter as written for that role. Run every variant against its own posting before sending; the recheck takes seconds and shows which edits moved the number."
+    },
+    {
+      "question": "What Grammarly score should a cover letter aim for?",
+      "answer": "The high nineties, and then stop chasing it. The score aggregates correctness, clarity and engagement signals, so a clean, readable letter reaches it naturally — but the last points are won by edits that can flatten voice, as the second worked example above shows. The number that actually predicts callbacks is not in Grammarly at all: it is the share of the posting's requirements your letter names in evidence. Score the correctness with whichever tool you like; score the fit with a checker that reads the posting. Then spend what is left on the page itself: single spacing, a legible 11-point font, one-inch margins, no page numbers, and a filename that reads surname-cover-letter-role rather than final_version3. None of that changes the score; all of it changes whether the human who opens the file keeps reading past the first line. Chasing the last three points toward the rewrite button is the worse trade, because the rewrite swaps your evidence for fluency: a 98 in generic sentences loses to a 94 that names the records system, the cohort size and the quarter of the rollout. Stop when correctness is clean and the posting's terms are present, and spend the remaining minutes on the fit recheck instead of a fourth polish, where marginal readability gains cost real specificity."
+    }
+  ]
+}

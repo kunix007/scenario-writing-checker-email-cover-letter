@@ -589,6 +589,17 @@
       "navLabel": "Nursing Cover Letter Examples",
       "lastModified": "2027-01-01",
       "canonical": "/nursing-cover-letter-examples/"
+    },
+    {
+      "path": "/grammarly-cover-letter-checker/",
+      "contentKey": "grammarly-cover-letter-checker",
+      "role": "compare",
+      "title": "Grammarly Cover Letter Checker – What It Catches & a Free Alternative",
+      "description": "What the Grammarly cover letter checker actually catches in a cover letter, the tone and job-fit gaps it leaves open, two before-and-after rewrites, and a free posting-match check.",
+      "index": true,
+      "navLabel": "Grammarly comparison",
+      "lastModified": "2027-01-01",
+      "canonical": "/grammarly-cover-letter-checker/"
     }
   ],
   "nav": [
@@ -1550,6 +1561,10 @@
         {
           "label": "Cover Letter vs Resume",
           "href": "/cover-letter-vs-resume/"
+        },
+        {
+          "label": "Grammarly Cover Letter Checker",
+          "href": "/grammarly-cover-letter-checker/"
         },
         {
           "label": "Examples",
