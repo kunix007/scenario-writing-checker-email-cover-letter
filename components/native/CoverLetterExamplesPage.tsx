@@ -156,7 +156,9 @@ export function CoverLetterExamplesPage({ content, config }: { content: PageCont
               sample picked by your situation rather than your job title — a referral, a career change, no
               experience — the{" "}
               <a href="/good-cover-letter-examples/">annotated good cover letter examples</a> explain what
-              makes each one work.
+              makes each one work. If you are changing careers, the{" "}
+              <a href="/career-change-cover-letter/">career change cover letter example</a> opens already
+              written and loaded in the free checker, ready to edit and rescore against the job description.
             </p>
           </div>
         </section>

@@ -127,8 +127,10 @@ export function GoodCoverLetterExamplesPage({ content, config }: { content: Page
             <p className="ss-body">
               These four letters are chosen by situation; the{" "}
               <a href="/cover-letter-examples/">cover letter examples directory</a> collects samples by job title
-              instead, so you can also read one written for the exact role you are applying to. And when your own
-              draft quotes the posting, the{" "}
+              instead, so you can also read one written for the exact role you are applying to. The
+              career-change letter above also opens as a{" "}
+              <a href="/career-change-cover-letter/">career change cover letter example</a> you can edit and
+              rescore in place. And when your own draft quotes the posting, the{" "}
               <a href="/cover-letter-vs-job-description-match/">cover letter vs. job description match guide</a>{" "}
               shows how to check every requirement is covered before you send it.
             </p>

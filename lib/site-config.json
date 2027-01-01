@@ -567,6 +567,17 @@
       "navLabel": "Good Examples",
       "lastModified": "2026-12-29",
       "canonical": "/good-cover-letter-examples/"
+    },
+    {
+      "path": "/career-change-cover-letter/",
+      "contentKey": "career-change-cover-letter",
+      "role": "tool_variant",
+      "title": "Career Change Cover Letter – Example + Free Scorer",
+      "description": "Write a career change cover letter that proves your transferable results. Annotated example you can edit and rescore in the free checker, no sign-up.",
+      "index": true,
+      "navLabel": "Career Change Letter",
+      "lastModified": "2027-01-01",
+      "canonical": "/career-change-cover-letter/"
     }
   ],
   "nav": [
@@ -634,6 +645,10 @@
         {
           "label": "Templates",
           "href": "/cover-letter-templates/"
+        },
+        {
+          "label": "Career Change Letter",
+          "href": "/career-change-cover-letter/"
         },
         {
           "label": "Scoring methodology",
@@ -1532,6 +1547,10 @@
         {
           "label": "Templates",
           "href": "/cover-letter-templates/"
+        },
+        {
+          "label": "Career Change Letter",
+          "href": "/career-change-cover-letter/"
         },
         {
           "label": "Scoring methodology",

@@ -20,6 +20,10 @@ export type CheckToolProps = {
   requireJob?: boolean;
   /** False while sales are not live: the result-moment offer stays hidden. */
   salesLive?: boolean;
+  /** Initial box contents for a variant page (e.g. the career-change page's
+   * preloaded example letter and its matching posting). The sample action
+   * and the empty "Undo" state are untouched by it. */
+  preset?: { draft: string; job: string };
 };
 
 /** A real letter of the kind visitors bring, with its target job, for the
@@ -52,9 +56,14 @@ type RewriteRow = { lineNo: number; before: string; after: string; accepted: boo
 type PlanReadout = { tier: string; used: number; limit: number; reset: string };
 type LimitInfo = { used: number; limit: number; reset: string };
 
-export default function CheckToolPanel({ t, requireJob = true, salesLive = true }: CheckToolProps) {
-  const [draft, setDraft] = useState(OPEN_DRAFT);
-  const [job, setJob] = useState(OPEN_JOB);
+export default function CheckToolPanel({
+  t,
+  requireJob = true,
+  salesLive = true,
+  preset,
+}: CheckToolProps) {
+  const [draft, setDraft] = useState(preset?.draft ?? OPEN_DRAFT);
+  const [job, setJob] = useState(preset?.job ?? OPEN_JOB);
   const [phase, setPhase] = useState<Phase>("idle");
   const [progress, setProgress] = useState(0);
   const [result, setResult] = useState<CheckResult | null>(null);

@@ -143,7 +143,9 @@ export function CoverLetterTemplatesPage({ content, config }: { content: PageCon
               applied in full: the annotated <a href="/cover-letter-examples/">cover letter examples</a>{" "}
               mark the exact sentences that lose points in five finished letters, and the{" "}
               <a href="/how-to-write-a-cover-letter/">step-by-step guide to writing a cover letter</a>{" "}
-              explains what each paragraph is for before you fill it in.
+              explains what each paragraph is for before you fill it in. For a letter that switches fields, the{" "}
+              <a href="/career-change-cover-letter/">career change cover letter example</a> applies this
+              template to a real transition inside the free checker, so you can edit it and rescore as you go.
             </p>
           </div>
         </section>

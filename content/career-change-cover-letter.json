@@ -1,0 +1,161 @@
+{
+  "title": "Career Change Cover Letter – Example + Free Scorer",
+  "description": "Write a career change cover letter that proves your transferable results. Annotated example you can edit and rescore in the free checker, no sign-up.",
+  "h1": "Career Change Cover Letter: Example You Can Edit & Score",
+  "heroText": "The checker on this page is preset for career changers: a full sample letter and a matching job description are already loaded. Read the annotated score, replace both boxes with your own draft and the posting you're answering, and check again — free, no sign-up, and the check runs on your own device.",
+  "ctas": [
+    {
+      "label": "Score my career change letter",
+      "href": "/career-change-cover-letter/#checker",
+      "primary": true
+    },
+    {
+      "label": "More annotated cover letter examples",
+      "href": "/cover-letter-examples/"
+    }
+  ],
+  "sections": [
+    {
+      "id": "annotated-example",
+      "title": "The preloaded example, line by line",
+      "body": "The scorer at the top of this page ships with a career change cover letter example already loaded: Sam Rivera, a retail store manager applying for a Customer Success Manager role at Brightline Software, checked against a matching job description. Below, the same career change cover letter sample appears line by line with the scorer's logic annotated onto it — which sentence proves the switch, which one proves a result, which words it picks up from the posting. A static sample page can only show you the letter; this is the part it can't show: what each line is doing to the score. Edit the letter inside the tool and watch the findings change as you go. When you want letters for other situations annotated the same way, the [cover letter examples](/cover-letter-examples/) page collects them.",
+      "items": [
+        {
+          "title": "The opening line — the pivot",
+          "body": "“After seven years running a retail floor where retention and escalation were daily work, I'm applying for the Customer Success Manager role at Brightline Software.” Two jobs in one sentence: it names the role and the company, which the structure check looks for, and it states the switch without apologizing for it — the old career appears only as evidence that the new one fits. Compare “I am writing to apply for…”, which the opening-line check flags as a wasted sentence."
+        },
+        {
+          "title": "Proof sentence one — onboarding",
+          "body": "“I rebuilt the onboarding schedule for new staff, cutting first-year turnover from 34% to 19%.” This is the transferable, quantified core of the letter: an old-role result expressed in the posting's own vocabulary. The keyword check rewards it because “onboarding” matches the description, and the quantified-result check passes it because there's a number attached."
+        },
+        {
+          "title": "Proof sentence two — retention",
+          "body": "“When the loyalty program stalled, I retrained the floor team on it, and repeat purchases rose 12% in six months.” Another old duty turned into a result with an outcome and a timeframe, mapped to the posting's renewal-and-retention requirement. This is the shape the quantified-result check scans every proof paragraph for."
+        },
+        {
+          "title": "Proof sentence three — escalation",
+          "body": "“I handled 60+ customer escalations a week and closed 92% of them myself.” Volume plus resolution rate: it answers the posting's churn-reduction requirement with a scale the recruiter can picture. Three mapped results is a healthy load for a switcher — two starts to feel thin, four starts reading like a list."
+        },
+        {
+          "title": "The motivation paragraph",
+          "body": "“I'm moving to customer success because keeping customers through problems — not despite them — is the part of the job I'd do for free. Brightline's focus on mid-market onboarding is exactly where I've spent my career.” That is the honest one-line reason for switching the letter needs, plus one company-specific sentence so it couldn't be pasted into a letter to anyone else."
+        },
+        {
+          "title": "The close",
+          "body": "“My resume has the detail; I'd welcome twenty minutes to talk about how Harbor & Main's playbook maps to Brightline's renewals.” A close that asks for a specific next step. The structure check treats a missing call to action as a finding — letters that fade out on “thank you for your consideration” lose points here."
+        }
+      ]
+    },
+    {
+      "id": "what-switchers-must-prove",
+      "title": "What a career change cover letter has to prove",
+      "body": "A career change cover letter has to answer the two questions a recruiter asks in the first ten seconds: why are you leaving your old field, and why should we believe you can do this job? The checker on this page is built around the same two. Its structure check reads your draft as four paragraph jobs, and its job-description keyword check compares your wording with the posting you paste beside it. Switcher letters fail in predictable ways — the reason for the switch is missing or defensive, and the proof is made of old duties instead of results the new employer recognizes. For what strong letters share regardless of background, the [good cover letter examples](/good-cover-letter-examples/) page covers the common ground; this section sticks to what switching adds.",
+      "items": [
+        {
+          "title": "An honest one-line reason",
+          "body": "Not a confession, not an essay. One sentence naming the pull toward the new field, placed where the structure check reads for “why you + the role”. The reason line in a career change cover letter does a second job too: a letter that never says why it's switching leaves the recruiter guessing, and guesswork reads as flight risk."
+        },
+        {
+          "title": "Transferable results, not transferable duties",
+          "body": "“Communication skills” and “strong work ethic” transfer to every job, which is why they prove nothing. What transfers is a result from the old role that the new employer would pay for, with a number or a concrete outcome on it: a retention rate you moved, a volume you handled, a process you rebuilt. The quantified-result check flags every proof-paragraph claim that carries neither."
+        },
+        {
+          "title": "The mapping, made explicit",
+          "body": "Don't make the recruiter do the translating. Pair each old result with the posting's requirement in the posting's own words — an onboarding result under an onboarding requirement, escalation volume under a churn-reduction line. This is also what the keyword check scores: a transferable skills cover letter written in the old industry's vocabulary scores poorly even when the substance underneath is strong."
+        },
+        {
+          "title": "The new posting's keywords",
+          "body": "Switchers lean on old-industry terms: a teacher writes about “differentiated instruction” when the posting says “curriculum design”, a nurse writes about “patient throughput” when the posting says “operations”. List the words the description repeats, then spend them — one or two in the opening, the rest in the proof paragraph. A career change cover letter that skips this scores badly on the keyword check even when every result is genuine, because the posting terms simply never appear."
+        }
+      ]
+    },
+    {
+      "id": "what-to-cut",
+      "title": "What to cut from your old career",
+      "body": "Most career change cover letter drafts run long because they carry old-career luggage the new employer can't use. The scorer's length window for a letter is 250–400 words, and duty sentences are usually the first thing over the side. Cut anything that (a) wouldn't appear in the new job description, or (b) has no result attached. Three patterns cover most of it — each fix below shows a before and an after.",
+      "items": [
+        {
+          "title": "Responsibility lists",
+          "body": "Before: “Responsible for scheduling, inventory, staff training and vendor relations.” After: “Trained a 14-person floor team on a new point-of-sale system, cutting register errors by a third.” A list proves you had a job; one quantified result proves you were good at it. Pick the single duty the posting cares about and rewrite it into the after-form — the rest of the list can go."
+        },
+        {
+          "title": "Internal jargon and tool names",
+          "body": "Before: “Owned the WISMO queue in Zendesk during peak season.” After: “Ran the team that resolved 40+ where-is-my-order cases a day through peak season, without a backlog.” The recruiter at the new company can't score what they can't decode, and the keyword check will simply find no match. Translate the acronyms, keep the volume."
+        },
+        {
+          "title": "Unquantified tenure statements",
+          "body": "Before: “I have over a decade of experience in retail operations.” After: “Across eleven years in retail operations, I cut shrinkage every quarter for three years running.” Years alone are tenure; years attached to a repeated result are evidence. The quantified-result check reads the before-sentence as an empty claim no matter how senior it sounds."
+        }
+      ]
+    },
+    {
+      "id": "opening-lines",
+      "title": "Three openings that work for switchers",
+      "body": "The opening-line check looks for the role, the company and your strongest fit in the first sentence, and flags openers like “I am writing to apply for the position advertised”. When you're changing careers the opener carries extra weight: it has to frame the switch before the recruiter decides the letter is a mismatch. Any changing careers cover letter lives or dies on its first two sentences, so pick the opener that matches the proof you actually have — not the one that sounds most impressive.",
+      "items": [
+        {
+          "title": "The pivot statement",
+          "body": "“After seven years managing a retail floor where retention and escalation were daily work, I'm applying for the Customer Success Manager role at Brightline Software.” Old field in six words, as relevant evidence; new role and company named; done. It passes the check because role and company are both present and the old career is framed as qualification, not history."
+        },
+        {
+          "title": "The shared-skill opening",
+          "body": "“De-escalating an angry customer and rebuilding their trust is the same job whether the product is a hotel stay or an analytics platform — which is why I'm applying for the Customer Success role at Brightline.” It leads with the transferable skill itself, so the recruiter meets the fit before the switch. It passes the same check: role present, company present, strongest fit in first position."
+        },
+        {
+          "title": "The target-role commitment",
+          "body": "“The first thing I'd do as Brightline's onboarding coordinator is rebuild your renewal reminders — the way I did for a 220-room hotel that cut no-shows by a fifth.” The riskiest and strongest of the three: it commits to work in the new role before explaining the past. It passes because the role is named and the sentence is a claim of fit, not a request for consideration."
+        }
+      ]
+    },
+    {
+      "id": "paragraph-self-check",
+      "title": "Paragraph-by-paragraph self-check",
+      "body": "Before sending, walk your draft through the four paragraph jobs the structure check uses — whether it's a career change cover letter or a straight progression, the skeleton is the same. Fix them in this order: the opening decides whether the proof ever gets read. If the skeleton itself is what you're missing, the [cover letter templates](/cover-letter-templates/) page lays out the same four-part shape in fill-in form. When all four pass your own read, paste the draft into the scorer above with the real job description and let the checks find what your eye forgives.",
+      "items": [
+        {
+          "title": "Opening — why you and the role",
+          "body": "One sentence naming the role and the company plus your strongest fit. Career change cover letter openings fail here most often: they bury the switch in paragraph three, or spend the whole first sentence on the old job. If the reader learns what you're applying for after the first line, restructure."
+        },
+        {
+          "title": "Proof — transferable results",
+          "body": "Two or three results from the old role, each with a number or a concrete outcome, each phrased in the posting's vocabulary. The test: if a sentence could stay unchanged in a letter for your old career, it isn't proof for this one."
+        },
+        {
+          "title": "Motivation — why this field and this company",
+          "body": "One honest line on the switch, one company-specific line. If the motivation paragraph could be pasted into a letter to that company's closest competitor, the company-specific half is missing — and so is the sentence that tells the recruiter you didn't spray this letter everywhere."
+        },
+        {
+          "title": "Close — a call to action",
+          "body": "Ask for the specific next step: a conversation, twenty minutes, a portfolio walkthrough. A close that only thanks the reader leaves the last impression as a formality, and the structure check scores it that way."
+        }
+      ]
+    },
+    {
+      "id": "score-your-draft",
+      "title": "Score your own draft now",
+      "body": "You've watched the career change cover letter above get scored line by line; now do it to yours. Paste your draft into the checker at the top of this page, replace the preloaded job description with the posting you're answering, and score it. Fix what each finding quotes — findings point at exact sentences, not whole paragraphs — then rescore and watch the passed items climb. This page's tool is the site's [cover letter checker](/) with career-change presets loaded; the same engine scores any letter against any posting, as many times as you need."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Is the career change cover letter check on this page free?",
+      "answer": "Yes. The checker runs as rules inside your browser: no sign-up, no usage count, and your draft stays on your device. You can score and rescore as many times as the fix-and-rescore loop takes."
+    },
+    {
+      "question": "Should I send the letter in the email body instead of as an attachment?",
+      "answer": "If the posting allows it, a tight email often beats an attachment nobody opens — but an email is judged on extra lines a letter doesn't have. The same engine's email variant at /email-checker/ is preset to check the subject line, greeting and sign-off as well as the body."
+    },
+    {
+      "question": "What if I don't have hard numbers from my old job?",
+      "answer": "Estimate the volumes you honestly handled — cases per week, people trained, events run — or use a concrete outcome instead of a numeral: a process you rebuilt, a launch you delivered, a backlog you cleared. The quantified-result check accepts a concrete outcome; what it flags is a claim with neither a number nor an outcome attached."
+    },
+    {
+      "question": "Can the checker write the letter for me?",
+      "answer": "No. It scores the draft you paste in and points each finding at the exact sentence to fix, so the letter stays yours. There is no generator on this page or behind it."
+    },
+    {
+      "question": "I haven't picked a specific posting yet — should I still paste a job description?",
+      "answer": "Yes, paste the closest real posting for your target role. The keyword check needs a target to score against; a letter checked against nothing comes back generic, and a generic letter is exactly what a career change application can't afford to send."
+    }
+  ]
+}
