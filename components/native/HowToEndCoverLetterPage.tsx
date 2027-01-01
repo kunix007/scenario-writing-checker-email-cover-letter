@@ -91,8 +91,10 @@ export function HowToEndCoverLetterPage({ content, config }: { content: PageCont
               <a href="/cover-letter-vs-job-description-match/">job-description match guide</a> shows how to
               find the evidence worth restating, and the{" "}
               <a href="/how-long-should-a-cover-letter-be/">letter length guide</a> keeps the whole page to
-              the length a recruiter reads. When the draft goes out as an application email, run it through
-              the <a href="/email-checker/">email checker</a> before you send.
+              the length a recruiter reads, and the full{\" \"}
+              <a href=\"/how-to-write-a-cover-letter/\">how to write a cover letter</a> guide walks the
+              whole letter end to end. When the draft goes out as an application email, run it through
+              the <a href=\"/email-checker/\">email checker</a> before you send.
             </p>
           </div>
         </section>

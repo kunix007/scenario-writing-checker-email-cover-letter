@@ -182,7 +182,9 @@ export function HowLongShouldCoverLetterBePage({
               <a href="/how-to-address-a-cover-letter/">how to address a cover letter</a> picks the salutation and
               the first sentence after it, and the{" "}
               <a href="/cover-letter-vs-job-description-match/">job description match guide</a> lines the rest of
-              the letter up with the posting.
+              the letter up with the posting, and the full{\" \"}
+              <a href="/how-to-write-a-cover-letter/">how to write a cover letter</a> guide walks the
+              whole letter end to end.
             </p>
           </div>
         </section>
