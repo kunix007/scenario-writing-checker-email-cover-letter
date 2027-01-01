@@ -578,6 +578,17 @@
       "navLabel": "Career Change Letter",
       "lastModified": "2027-01-01",
       "canonical": "/career-change-cover-letter/"
+    },
+    {
+      "path": "/nursing-cover-letter-examples/",
+      "contentKey": "nursing-cover-letter-examples",
+      "role": "guide",
+      "title": "Examples of Nursing Cover Letters – Editable + Free Score",
+      "description": "See a full nursing cover letter example annotated line by line, then edit it in place and score your own draft free in the browser. No sign-up.",
+      "index": true,
+      "navLabel": "Nursing Cover Letter Examples",
+      "lastModified": "2027-01-01",
+      "canonical": "/nursing-cover-letter-examples/"
     }
   ],
   "nav": [
@@ -649,6 +660,10 @@
         {
           "label": "Career Change Letter",
           "href": "/career-change-cover-letter/"
+        },
+        {
+          "label": "Nursing Cover Letter Examples",
+          "href": "/nursing-cover-letter-examples/"
         },
         {
           "label": "Scoring methodology",
@@ -1551,6 +1566,10 @@
         {
           "label": "Career Change Letter",
           "href": "/career-change-cover-letter/"
+        },
+        {
+          "label": "Nursing Cover Letter Examples",
+          "href": "/nursing-cover-letter-examples/"
         },
         {
           "label": "Scoring methodology",

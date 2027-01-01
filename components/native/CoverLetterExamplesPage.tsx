@@ -159,6 +159,9 @@ export function CoverLetterExamplesPage({ content, config }: { content: PageCont
               makes each one work. If you are changing careers, the{" "}
               <a href="/career-change-cover-letter/">career change cover letter example</a> opens already
               written and loaded in the free checker, ready to edit and rescore against the job description.
+              And for a hospital application, the{" "}
+              <a href="/nursing-cover-letter-examples/">nursing cover letter examples</a> annotate a full
+              registered-nurse letter and load it into the same free checker.
             </p>
           </div>
         </section>

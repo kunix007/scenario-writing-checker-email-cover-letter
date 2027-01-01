@@ -133,7 +133,9 @@ export function HowToWriteCoverLetterPage({ content, config }: { content: PageCo
               the <a href="/email-checker/">email checker</a> before you send. And once the draft mirrors the
               posting's own words, the{" "}
               <a href="/cover-letter-vs-job-description-match/">job-description match guide</a> shows how to
-              check the match the way a recruiter reads it.
+              check the match the way a recruiter reads it. For a hospital unit, the{" "}
+              <a href="/nursing-cover-letter-examples/">examples of nursing cover letters</a> show the same
+              steps landed in a full registered-nurse letter you can edit and rescore.
             </p>
           </div>
         </section>

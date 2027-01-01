@@ -87,6 +87,16 @@ export function EmailCheckerPage({ content, config }: { content: PageContent; co
             </div>
           </section>
         ) : null}
+        <section id="related" className="ss-section">
+          <div className="ss-container">
+            <p className="ss-body">
+              The letter attached to that application email gets scored by the same checks. For hospital
+              applications, the annotated <a href="/nursing-cover-letter-examples/">nursing cover letter
+              examples</a> pair a full registered-nurse letter with the free browser checker, so both
+              documents pass before you send.
+            </p>
+          </div>
+        </section>
         <section className="ss-closing field-band">
           <div className="ss-container ss-closing-inner">
             <h2>{content.ctas?.[0]?.label ?? t.checkReady}</h2>

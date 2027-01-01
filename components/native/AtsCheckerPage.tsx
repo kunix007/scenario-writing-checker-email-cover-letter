@@ -95,7 +95,10 @@ export function AtsCheckerPage({ content, config }: { content: PageContent; conf
               shows which of the posting's terms belong in your letter, and how to check the match before you send.
               Not sure what belongs in the letter at all, next to the resume it travels with? The{" "}
               <a href="/cover-letter-vs-resume/">cover letter vs resume guide</a> separates the two documents' jobs
-              before you write a word.
+              before you write a word. A nursing application faces both screens — the parser first, then the
+              nurse manager's four-proof scan: the{" "}
+              <a href="/nursing-cover-letter-examples/">nursing cover letter examples</a> work through them
+              with a full annotated letter you can edit and rescore.
             </p>
           </div>
         </section>
