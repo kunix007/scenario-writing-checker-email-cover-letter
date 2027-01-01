@@ -6,6 +6,7 @@
 import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
 import { CheckTool } from "./CheckTool";
 import { InlineText } from "@/components/site/InlineText";
+import { BodyText } from "@/components/site/BodyText";
 import { uiStringsFor } from "@/lib/ui-strings";
 import type { PageContent, PageSection, SiteConfig } from "@/lib/content";
 
@@ -26,7 +27,7 @@ I would welcome the chance to talk about how my post-operative experience and co
 Sincerely,
 Dana Reyes, RN`;
 
-const PRESET_JOB = `Registered Nurse — Medical-Surgical Unit (32 beds), Riverside Community Hospital. We are seeking a Registered Nurse for our 32-bed Medical-Surgical unit. Requirements: current unrestricted Ohio RN license; current BLS and ACLS certification; strong post-operative monitoring experience. Preferred: experience leading fall-prevention or evidence-based practice work, preceptorship, and participation in a shared-governance or unit council. Our medical-surgical team is on a journey toward magnet designation, and every nurse serves on the unit's shared-governance council. Schedule: three 12-hour shifts per week, rotating weekends.`;
+const PRESET_JOB = `Registered Nurse — Medical-Surgical Unit (32 beds), Riverside Community Hospital. Requirements: current unrestricted Ohio RN license; current BLS and ACLS certification; strong post-operative monitoring experience. Preferred: experience leading fall-prevention or evidence-based practice work, preceptorship, and participation in a shared-governance or unit council. Our medical-surgical team is on a journey toward magnet designation, and every nurse serves on the unit's shared-governance council. Schedule: three 12-hour shifts per week, rotating weekends.`;
 
 // The copy's tool-page closing section renders once, at the end, by this id;
 // every other section stays in the body in the copy's own order.
@@ -59,9 +60,7 @@ export function NursingCoverLetterExamplesPage({
         ))}
         {section.title ? <h2>{section.title}</h2> : null}
         {section.body ? (
-          <p className="ss-body">
-            <InlineText text={section.body} linkPaths={LINK_PATHS} />
-          </p>
+          <BodyText text={section.body} />
         ) : null}
         {section.items?.length ? (
           <div className="ss-cards">
