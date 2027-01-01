@@ -89,6 +89,7 @@ export function CareerChangeCoverLetterPage({
             {content.heroText ? <p className="hero-lede"><InlineText text={content.heroText} /></p> : null}
             <div className="hero-tool">
               <span id="checker" className="ss-anchor" aria-hidden="true" />
+              <span id="check" className="ss-anchor" aria-hidden="true" />
               <CheckTool
                 t={t}
                 requireJob={true}
@@ -124,13 +125,8 @@ export function CareerChangeCoverLetterPage({
         {closing ? renderSection(closing) : null}
         <section className="ss-closing field-band">
           <div className="ss-container ss-closing-inner">
-            <h2>{content.ctas?.[0]?.label ?? t.checkReady}</h2>
-            <a className="btn btn-primary" href="#checker">{content.ctas?.[0]?.label ?? t.checkReady}</a>
-            {content.ctas?.[1] ? (
-              <p className="hero-aside-link">
-                <a href={content.ctas[1].href}>{content.ctas[1].label}</a>
-              </p>
-            ) : null}
+            <h2>{t.checkFree}</h2>
+            <a className="btn btn-primary" href="#check">{t.checkFree}</a>
           </div>
         </section>
         </article>
