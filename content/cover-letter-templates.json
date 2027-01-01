@@ -19,12 +19,32 @@
     {
       "id": "copy-this-letter",
       "title": "Copy this cover letter template",
-      "body": "Paste this cover letter template into your draft, then replace every bracket. Keep your own facts; the checker scores the finished letter free in your browser.\n\n[Your name]\n[City, phone, email]\n[Date]\n\nDear [Hiring manager's name, or Hiring Manager],\n\nI am applying for the [role] at [company]. In my last role I [one result with a number that matches the posting's first requirement], and I want to do the same work here.\n\nTwo results that fit this job: I [result one, with a number], and I [result two, with a number]. Both came from work close to what the posting asks for, not from a generic list of duties.\n\nYour posting says you need someone who can \"[one phrase copied from the job description]\". I did that when I [one true example]. That is the fit I want to talk through.\n\nI would welcome 20 minutes to discuss [one concrete next step, such as the March migration]. Thank you for reading.\n\nSincerely,\n[Your name]\n\nWhen the brackets are gone, [score the finished letter](/) against the job description before you send it."
+      "body": "This generic professional cover letter fits a standard written application: a PDF upload, an ATS form or a printed letter. Paste it into your draft, then replace every bracket. Keep your own facts; the checker scores the finished letter free in your browser.",
+      "items": [
+        {
+          "title": "Generic professional cover letter",
+          "body": "[Your name]\n[City, phone, email]\n[Date]\n\nDear [Hiring manager's name, or Hiring Manager],\n\nI am applying for the [role, e.g. Marketing Manager] at [company]. In my last role I [one result with a number that matches the posting's first requirement, e.g. grew newsletter signups 40%], and I want to do the same work here.\n\nTwo results that fit this job: I [result one, with a number], and I [result two, with a number]. Both came from work close to what the posting asks for, not from a generic list of duties.\n\nYour posting says you need someone who can \"[one phrase copied from the job description]\". I did that when I [one true example]. That is the fit I want to talk through.\n\nI would welcome 20 minutes to discuss [one concrete next step, such as the March migration]. Thank you for reading.\n\nSincerely,\n[Your name]\n\nKeep as written:\nthe greeting, the five-paragraph order and the closing ask. Replace every bracket with a fact only you can write — a named result with a number, not a promise.",
+          "cta": {
+            "label": "Paste this draft into the free checker",
+            "href": "/"
+          }
+        }
+      ]
     },
     {
       "id": "email-template",
       "title": "Cover letter template for an email application",
-      "body": "Use this shorter cover letter template when the employer asks you to apply by email. The subject line is the header; do not repeat your full address block in the body.\n\nSubject: [Role] application — [Your name]\n\nDear [Name or Hiring Manager],\n\nI am applying for the [role]. I [one result with a number]. Your posting asks for \"[one phrase from the job description]\", which I did when I [one true example].\n\nI have attached the letter and resume as PDF. I would welcome 20 minutes this week to discuss [one next step].\n\nThank you,\n[Your name]\n[Phone]\n\nAfter you fill it, run the same draft through the [free email checker](/email-checker/) so tone, length and the ask are scored before you hit send."
+      "body": "Use this shorter cover letter template when the employer asks you to apply by email. The subject line is the header; do not repeat your full address block in the body.",
+      "items": [
+        {
+          "title": "Short application email",
+          "body": "Subject: [Role] application — [Your name]\n\nDear [Name or Hiring Manager],\n\nI am applying for the [role, e.g. Project Coordinator]. I [one result with a number, e.g. ran a twelve-person Saturday service for six years]. Your posting asks for \"[one phrase from the job description]\", which I did when I [one true example].\n\nI have attached the letter and resume as PDF. I would welcome 20 minutes this week to discuss [one next step].\n\nThank you,\n[Your name]\n[Phone]\n\nKeep as written:\nthe subject line pattern and the single ask. Two short paragraphs are enough in an inbox; recruiters read it on a phone.",
+          "cta": {
+            "label": "Paste this draft into the free email checker",
+            "href": "/email-checker/"
+          }
+        }
+      ]
     },
     {
       "id": "the-skeleton",
@@ -77,12 +97,22 @@
       ]
     },
     {
-      "id": "why-this-shape",
-      "title": "Why this shape works",
-      "body": "Recruiters skim. The skeleton puts the three facts they look for — the role, the proof, the ask — in the first, second and last paragraphs, where a 30-second read finds them. Guides from university career centres, such as [UC Berkeley's](https://career.berkeley.edu/applications/cover-letter/), teach the same parts under the same order. Filling this template yourself keeps the letter yours, unlike drafting tools that write generic sentences for you (Teal's free checker, read 25 Dec 2026, drafts from a resume and job description on paid AI credits)."
+    "id": "why-this-shape",
+    "title": "Why this shape works",
+    "body": "Recruiters skim. The skeleton puts the three facts they look for — the role, the proof, the ask — in the first, second and last paragraphs, where a 30-second read finds them. Guides from university career centres, such as [UC Berkeley's](https://career.berkeley.edu/applications/cover-letter/), teach the same parts under the same order. Filling this template yourself keeps the letter yours, unlike drafting tools that write generic sentences for you (Teal's free checker, read 25 Dec 2026, drafts from a resume and job description on paid AI credits).",
+    "image": {
+      "src": "/images/how-it-works-paste.jpg",
+      "alt": "Hands typing a cover letter on a laptop keyboard",
+      "credit": "Israel Torres via Pexels",
+      "sourceUrl": "https://www.pexels.com/photo/hands-on-laptop-keyboard-17810854/"
     }
+  }
   ],
   "faq": [
+    {
+      "question": "How do I adapt a cover letter template?",
+      "answer": "Keep the five paragraphs and change what fills them. The posting's first two requirement lines name what to prove, so swap the numbers in paragraph 2 for results that answer them, quote a different phrase from each posting in paragraph 3, mirror the posting's verbs, and hold the 250–400 word length. Then score the finished draft in the free checker before you send it."
+    },
     {
       "question": "Can I use one template for every application?",
       "answer": "The structure, yes; the content, no. Keep the five paragraphs and change the role, company, results and the phrase you quote from each posting. Reuse becomes visible when two recruiters at the same company compare notes."
@@ -119,6 +149,14 @@
       {
         "@type": "FAQPage",
         "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "How do I adapt a cover letter template?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Keep the five paragraphs and change what fills them. The posting's first two requirement lines name what to prove, so swap the numbers in paragraph 2 for results that answer them, quote a different phrase from each posting in paragraph 3, mirror the posting's verbs, and hold the 250–400 word length."
+            }
+          },
           {
             "@type": "Question",
             "name": "Can I use one template for every application?",

@@ -14,8 +14,9 @@ const manifest = imageManifest as Record<string, ManifestEntry>;
 const PICTURE_SIZES = "(min-width: 760px) 660px, calc(100vw - 48px)";
 
 /** A section's photograph from the plan's asset manifest: avif/webp variants
- *  with the original jpg as fallback, sized to the reading measure. */
-function SectionImage({ image }: { image: PageImage }) {
+ *  with the original jpg as fallback, sized to the reading measure. Exported
+ *  for the other article pages that render section images. */
+export function SectionImage({ image }: { image: PageImage }) {
   const entry = manifest[image.src];
   if (!entry) return null;
   const srcSet = (format: string) =>

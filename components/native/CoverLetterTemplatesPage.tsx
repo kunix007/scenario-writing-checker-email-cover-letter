@@ -1,26 +1,32 @@
-// The /cover-letter-templates/ page: four copyable cover letter templates,
-// one per situation, each annotated with the lines that stay fixed and the
-// bracketed lines to replace. Same shell, type, measure and section system
-// as /cover-letter-examples/; every word comes from
-// content/cover-letter-templates.json. Each template item's body is the
-// letter (kept as its own pre block so the line breaks read as a letter)
-// followed by the "Keep as written:" annotation; the split here is also
-// what the copy button copies — the letter, never the annotation.
+// The /cover-letter-templates/ page: two copyable cover letter templates
+// (a generic professional letter and a short application email), the
+// five-paragraph skeleton, the four adaptation moves and the shape rationale.
+// Same shell, type, measure and section system as /cover-letter-examples/;
+// every word comes from content/cover-letter-templates.json. Each template
+// item's body is the letter (kept as its own pre block so the line breaks
+// read as a letter) followed by the "Keep as written:" annotation; the split
+// here is also what the copy button copies — the letter, never the
+// annotation — and each card closes with the cta back to the free checker.
 
 import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
 import { InlineText } from "@/components/site/InlineText";
 import { CopyTemplateButton } from "@/components/site/CopyTemplateButton";
+import { SectionImage } from "@/components/native/AboutPage";
 import type { PageContent, PageSection, SiteConfig } from "@/lib/content";
 
 type SectionItem = NonNullable<PageSection["items"]>[number];
 
+/** Sections whose items render as copyable template cards (letter + note + checker CTA). */
+const TEMPLATE_SECTIONS = new Set(["copy-this-letter", "email-template"]);
+
+/** The NOTE_MARKER line: what follows it is the annotation, not the letter. */
 const NOTE_MARKER = "\n\nKeep as written:";
 
-/** The four templates as equal-width cards: copy control beside the letter. */
+/** One copyable template card: letter, copy button, note, then the cta back to the checker. */
 function TemplateCards({ section }: { section: PageSection }) {
   const items = section.items ?? [];
   return (
-    <div className="ss-cards">
+    <div className="ss-cards" data-columns="1">
       {items.map((item: SectionItem) => {
         const body = item.body ?? "";
         const cut = body.indexOf(NOTE_MARKER);
@@ -34,6 +40,11 @@ function TemplateCards({ section }: { section: PageSection }) {
             {note ? (
               <p className="template-note">
                 <InlineText text={note} />
+              </p>
+            ) : null}
+            {item.cta?.href ? (
+              <p className="template-cta">
+                <a href={item.cta.href}>{item.cta.label}</a>
               </p>
             ) : null}
           </div>
@@ -79,7 +90,32 @@ export function CoverLetterTemplatesPage({ content, config }: { content: PageCon
                   <InlineText text={section.body} />
                 </p>
               ) : null}
-              {section.id === "templates" ? <TemplateCards section={section} /> : null}
+              {TEMPLATE_SECTIONS.has(section.id) ? <TemplateCards section={section} /> : null}
+              {section.image ? <SectionImage image={section.image} /> : null}
+              {section.steps?.length ? (
+                <ol className="ss-steps">
+                  {section.steps.map((step) => (
+                    <li key={step.title}>
+                      <h3>{step.title}</h3>
+                      <p>
+                        <InlineText text={step.body} />
+                      </p>
+                    </li>
+                  ))}
+                </ol>
+              ) : null}
+              {section.items?.length && !TEMPLATE_SECTIONS.has(section.id) ? (
+                <div className="article-items">
+                  {section.items.map((item: SectionItem) => (
+                    <div key={item.title} className="article-item">
+                      <h3>{item.title}</h3>
+                      <p>
+                        <InlineText text={item.body ?? ""} />
+                      </p>
+                    </div>
+                  ))}
+                </div>
+              ) : null}
             </div>
           </section>
         ))}
