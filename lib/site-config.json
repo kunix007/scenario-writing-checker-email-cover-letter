@@ -600,6 +600,17 @@
       "navLabel": "Grammarly comparison",
       "lastModified": "2027-01-01",
       "canonical": "/grammarly-cover-letter-checker/"
+    },
+    {
+      "path": "/ats-check-for-cover-letter/",
+      "contentKey": "ats-check-for-cover-letter",
+      "role": "tool_variant",
+      "title": "ATS Check for Cover Letter – Free Itemized Pass/Fail Before You Send",
+      "description": "Run an ATS check for cover letter drafts before you send: paste your letter, see every item pass or fail, and fix what fails. Free, in your browser, no sign-up.",
+      "index": true,
+      "navLabel": "ATS check for cover letters",
+      "lastModified": "2027-01-02",
+      "canonical": "/ats-check-for-cover-letter/"
     }
   ],
   "nav": [
