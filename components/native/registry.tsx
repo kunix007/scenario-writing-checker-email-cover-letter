@@ -9,6 +9,7 @@ import AboutPage from "./AboutPage";
 import ContactPage from "./ContactPage";
 import CookiesPage from "./CookiesPage";
 import AtsCheckerPage from "./AtsCheckerPage";
+import AtsCheckForCoverLetterPage from "./AtsCheckForCoverLetterPage";
 import CoverLetterExamplesPage from "./CoverLetterExamplesPage";
 import CoverLetterTemplatesPage from "./CoverLetterTemplatesPage";
 import CoverLetterFormatPage from "./CoverLetterFormatPage";
@@ -30,6 +31,7 @@ import PricingPage from "./PricingPage";
 import PrivacyPage from "./PrivacyPage";
 import RefundPage from "./RefundPage";
 import RefundsPage from "./RefundsPage";
+import StudentCoverLetterSamplePage from "./StudentCoverLetterSamplePage";
 import TermsPage from "./TermsPage";
 
 // AUTO-COMPOSED by the per-route native authoring pass — entries are
@@ -45,6 +47,7 @@ export type NativeRouteProps = {
 export const nativeRoutes: Record<string, ComponentType<NativeRouteProps>> = {
   "/": HomePage,
   "/about/": AboutPage,
+  "/ats-check-for-cover-letter/": AtsCheckForCoverLetterPage,
   "/contact/": ContactPage,
   "/cookies/": CookiesPage,
   "/cover-letter-checker-ats/": AtsCheckerPage,
@@ -69,6 +72,7 @@ export const nativeRoutes: Record<string, ComponentType<NativeRouteProps>> = {
   "/privacy/": PrivacyPage,
   "/refund/": RefundPage,
   "/refunds/": RefundsPage,
+  "/student-cover-letter-sample/": StudentCoverLetterSamplePage,
   "/terms/": TermsPage,
 };
 
