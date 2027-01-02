@@ -611,6 +611,20 @@
       "navLabel": "ATS check for cover letters",
       "lastModified": "2027-01-02",
       "canonical": "/ats-check-for-cover-letter/"
+    },
+    {
+      "path": "/student-cover-letter-sample/",
+      "contentKey": "student-cover-letter-sample",
+      "role": "guide",
+      "title": "Student Cover Letter Sample – Editable Example, Scored Free",
+      "description": "A student cover letter sample with no work experience, written to be edited: swap in your coursework, projects and numbers, then score the letter free before you send it.",
+      "index": true,
+      "canonical": "/student-cover-letter-sample/",
+      "navLabel": "Student Cover Letter Sample",
+      "routeArchetype": "article_guide",
+      "indexPolicy": "index",
+      "publicExposure": true,
+      "lastModified": "2027-01-02"
     }
   ],
   "nav": [
