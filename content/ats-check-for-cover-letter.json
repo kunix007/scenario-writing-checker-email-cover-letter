@@ -1,0 +1,160 @@
+{
+  "title": "ATS Check for Cover Letter – Free Itemized Pass/Fail Before You Send",
+  "description": "Run an ATS check for cover letter drafts before you send: paste your letter, see every item pass or fail, and fix what fails. Free, in your browser, no sign-up.",
+  "h1": "ATS Check for Cover Letter",
+  "heroText": "Paste your letter into the checker below — an editable example is already loaded — and this ATS check for cover letter drafts returns an itemized report where every line passes or fails, with the fix written out. Free, in your browser, no sign-up.",
+  "ctas": [
+    {
+      "label": "Open the full free checker",
+      "href": "/",
+      "primary": true
+    },
+    {
+      "label": "See how the score works",
+      "href": "/methodology/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "why-an-ats-check",
+      "title": "Why run an ATS check on your cover letter before you send",
+      "body": "Most mid-size and large employers filter applications through an applicant tracking system before a recruiter reads a word, and the cover letter is parsed alongside the resume. An ATS check for cover letter drafts answers one question before you press send: will this letter survive the machine? The check runs the same five measurements a screener weighs — keyword match against the posting, structure a parser can walk, length that fits one page, wording free of empty claims, and tone that reads like a person. What makes the check useful is the reporting shape. You do not get a vague score and a pat on the back; you get an itemized list where every item is marked pass or fail, and every failing item quotes the exact line that caused it. That matters because ATS problems are rarely spread evenly through a letter. Usually one or two sentences cost most of the points: an opener nobody wrote about you, a claim anyone could make, a missing number where the posting asked for proof. An itemized report points at those sentences directly, so the fix is a rewrite of one line rather than a redraft of the whole letter. The check on this page runs entirely in your browser: your letter and the job description are never uploaded, no account is required, and the report appears in a few seconds."
+    },
+    {
+      "id": "what-the-check-reports",
+      "title": "What this ATS check for cover letter drafts reports",
+      "body": "An ATS check for cover letter drafts is only as useful as its report is specific. The engine grades five marks out of twenty each and prints what it found on every one, so the total score is a sum you can audit line by line — each item passes or fails on its own, never as an impression.",
+      "items": [
+        {
+          "title": "Keyword match",
+          "body": "The check compares your letter to the job description you paste beside it and lists the posting's key terms. Each matched term counts toward the score; each missing term is named in the posting's own words, so you can work it in where it is honestly true about you."
+        },
+        {
+          "title": "Structure",
+          "body": "A parser expects a greeting it can find, a first paragraph that names the role, more than one paragraph, and a sign-off. The check reports each of those as its own line — pass or fail — so a missing sign-off never hides inside a general impression."
+        },
+        {
+          "title": "Length",
+          "body": "Letters between 250 and 400 words fit on one page and survive a skimming read. The check counts your words and paragraphs and tells you which way to move: add one concrete example with a number, or cut the weakest paragraph."
+        },
+        {
+          "title": "Wording",
+          "body": "Duty language — responsible for, worked on, helped with — describes the job you had, not what you changed. The check quotes each duty phrase and rewrites the pattern toward results: what changed, by how much, for whom."
+        },
+        {
+          "title": "Tone",
+          "body": "Empty claims like team player or hard worker match nothing in a posting and prove less. The check flags each one and asks for the act that shows it instead, so the letter sounds like a person rather than a form."
+        }
+      ]
+    },
+    {
+      "id": "read-the-results",
+      "title": "How to read the itemized pass/fail results",
+      "body": "The report reads like a margin marked on a manuscript: your score out of 100 on the left, the five marks with their own scores beside it, and the findings listed under each failing line. Three reading habits get the most out of an ATS check for cover letter drafts. First, start at the lowest mark, not the top of the page — the summary line names the one or two marks costing the most points, and fixing those moves the score most. Second, treat each failing item as an edit to one sentence, not a verdict on the letter; a finding quotes your own words when a single line is the problem, so you know exactly where to look. Third, recheck after every round of fixes. The report shows the before and after scores side by side, and items you fixed turn into passes, so you can watch the letter improve instead of guessing whether your edit helped. That loop — paste, read the itemized results, fix the named lines, recheck — takes under a minute per round, because nothing is uploaded and the scoring runs on your own device. Most letters reach a clean report in two or three rounds."
+    },
+    {
+      "id": "run-the-check",
+      "title": "Run the check in four steps",
+      "body": "The whole loop runs in under a minute, and the preloaded example means you can see a full report before you type anything.",
+      "steps": [
+        {
+          "title": "Paste your cover letter",
+          "body": "The letter box sits at the top of this page, already holding an editable example. Select it all and paste your own draft over it, or edit the example line by line — every word in the box is yours to change."
+        },
+        {
+          "title": "Paste the job description",
+          "body": "Copy the full posting into the second box. The keyword match reads it to find the terms the posting itself uses, so a fuller posting gives sharper findings."
+        },
+        {
+          "title": "Press check and read the itemized results",
+          "body": "Each of the five marks reports its own pass or fail, and each failing item names the line that caused it. The summary at the top of the report points at where to start."
+        },
+        {
+          "title": "Fix, recheck, and compare",
+          "body": "Rewrite the quoted lines, press check again, and the before and after scores appear together so you can confirm each fix landed."
+        }
+      ]
+    },
+    {
+      "id": "preloaded-example",
+      "title": "Start from the preloaded example",
+      "body": "The letter box on this page does not open empty. A complete example cover letter and a matching job description are already loaded, so the first press of the check button produces a full itemized report immediately. The example is deliberately imperfect: it carries the classic failures an ATS check for cover letter drafts exists to catch — an empty claim, a stretch of duty language, a length that runs short — beside a few genuine strengths, so the report shows passes and fails side by side and you can see how each is reported differently. Treat it as a worked demonstration. Read the failing items first and find the exact sentence each one quotes; then read the passing items and notice what they have in common: a named role in the first paragraph, a real sign-off, a shape a parser can walk. When you are ready to check your own letter, select everything in the letter box and paste your draft over the example, then do the same in the job description box. The boxes are ordinary editable text — nothing about the example is locked — and the check button scores whatever is in the boxes at the moment you press it. Your own report replaces the example's, and the undo link brings the example back if you want it again."
+    },
+    {
+      "id": "fix-and-recheck",
+      "title": "Fix the failing items and recheck",
+      "body": "A failing item becomes a passing one through the fix printed under it, and most fixes are one sentence long. Where the report flags an empty claim, replace the claim with something you did and a number: briefed twelve sales reps weekly, cut month-end close from nine days to five. Where it flags duty language, rewrite toward the result — what changed, by how much, for whom. Where it flags a missing keyword, check whether you honestly did the thing the posting names, and use the posting's own word for it. Where it flags length, add one concrete example rather than padding adjectives; padded letters simply fail the tone check next. After each round, run the ATS check for cover letter drafts again and compare the two scores. The comparison is the point: it tells you which edits actually moved the measurement and which flagged lines you can accept as they are. Stop when the remaining findings are ones you have read and chosen to keep — a letter whose author can explain every remaining line is ready to send, whatever the last few points say."
+    },
+    {
+      "id": "closing-ats",
+      "title": "Check your letter now",
+      "body": "The tool is at the top of this page, with the example already loaded. When your own letter passes every item, the [cover letter checklist](/cover-letter-checklist/) walks the rest of the pre-send routine, and the [free cover letter checker](/) on the home page scores the same letter against the same posting with line-by-line fixes and a before/after score on every recheck."
+    }
+  ],
+  "faq": [
+    {
+      "question": "What does an ATS check for cover letter drafts actually test?",
+      "answer": "Five measurements, itemized: keyword match against the job description you paste, structure a parser can walk — greeting, the role named early, more than one paragraph, a sign-off — length in the 250–400 word range, wording free of duty language and stock openers, and tone free of empty claims. Every item reports pass or fail and quotes the line that caused a failure."
+    },
+    {
+      "question": "Do all employers screen applications with an ATS?",
+      "answer": "Not all, but most mid-size and large employers do, and many recruiters search their systems for letters and resumes by keyword. A letter that parses cleanly and uses the posting's terms works in both worlds: it survives the machine and still reads well to the human who opens it next."
+    },
+    {
+      "question": "Is my letter uploaded anywhere when I run the check?",
+      "answer": "No. The scoring runs entirely in your browser on your own device — the letter and the job description never leave it, and no account or sign-up is involved. The only feature that sends text to the site's server is a paid cloud rewrite of a named line, and it runs only when you ask for one."
+    },
+    {
+      "question": "Why does the report show passes as well as failures?",
+      "answer": "So you know what not to touch. A report of only failures cannot tell you which half of the letter is already working, and rewriting working lines is how good letters get worse. The passes also show the standard: a named role in the first paragraph and a real sign-off are the moves the failing items are asking you to copy."
+    },
+    {
+      "question": "Can I check an application email here too?",
+      "answer": "Yes — the checker on this page is the same engine the whole site uses, and it reads application emails as well as letters. For a dedicated pass on email-specific lines, the [email checker](/email-checker/) grades the subject line, greeting and shorter structure an inbox expects before you press send."
+    },
+    {
+      "question": "What should I do after every item passes?",
+      "answer": "Send it, then run the same check on the next application with its own posting — the keyword match restarts for each job description, so a letter that passed for one role can miss terms in the next. The [cover letter checklist](/cover-letter-checklist/) walks the rest of the pre-send routine, attachment and subject line included."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "ATS Check for Cover Letter",
+        "applicationCategory": "BusinessApplication",
+        "operatingSystem": "Web",
+        "url": "https://letterfit.net/ats-check-for-cover-letter/",
+        "description": "An itemized ATS check for cover letter drafts: paste your letter and the job description and every item reports pass or fail, with the fix for each failure.",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "What does an ATS check for cover letter drafts actually test?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Five measurements, itemized: keyword match, structure, length, wording and tone. Every item reports pass or fail and quotes the line that caused a failure."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is my letter uploaded anywhere when I run the check?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. The scoring runs entirely in your browser; only a paid cloud rewrite sends a named line to the server, and only when you ask for one."
+            }
+          }
+        ]
+      }
+    ]
+  }
+}
